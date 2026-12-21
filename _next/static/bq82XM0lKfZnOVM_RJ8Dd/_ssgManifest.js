@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Fog\u002F[card]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()

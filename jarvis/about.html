@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#03090d" />
+<title>About JARVIS | how Joseph Leung's AI voice assistant works</title>
+<meta name="description" content="What JARVIS does, how to run it in two minutes on your Claude subscription, and who built it: Joseph Leung, a student founder from Richmond Hill, Ontario." />
+<meta name="author" content="Joseph Leung" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://idontreallyknow-20.github.io/jarvis/about" />
+<link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="./favicon-32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+<link rel="manifest" href="./site.webmanifest" />
+<link rel="author" href="https://idontreallyknow-20.github.io/" />
+
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="JARVIS by Joseph Leung" />
+<meta property="og:locale" content="en_CA" />
+<meta property="og:title" content="About JARVIS | how Joseph Leung's AI voice assistant works" />
+<meta property="og:description" content="A voice assistant that runs on your Claude subscription and draws its memory as a holographic graph. Here's how it works and how to run it." />
+<meta property="og:url" content="https://idontreallyknow-20.github.io/jarvis/about" />
+<meta property="og:image" content="https://idontreallyknow-20.github.io/jarvis/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="The JARVIS memory graph around its dial, with the caption: an AI voice assistant with a memory you can see, by Joseph Leung" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="About JARVIS | how Joseph Leung's AI voice assistant works" />
+<meta name="twitter:description" content="A voice assistant that runs on your Claude subscription and draws its memory as a holographic graph." />
+<meta name="twitter:image" content="https://idontreallyknow-20.github.io/jarvis/og-image.png" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "@id": "https://idontreallyknow-20.github.io/jarvis/about#webpage",
+      "url": "https://idontreallyknow-20.github.io/jarvis/about",
+      "name": "About JARVIS",
+      "inLanguage": "en-CA",
+      "isPartOf": { "@id": "https://idontreallyknow-20.github.io/jarvis/#website" },
+      "about": { "@id": "https://idontreallyknow-20.github.io/jarvis/#app" },
+      "author": { "@id": "https://idontreallyknow-20.github.io/#joseph" },
+      "primaryImageOfPage": "https://idontreallyknow-20.github.io/jarvis/jarvis-memory-graph.webp",
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "JARVIS", "item": "https://idontreallyknow-20.github.io/jarvis/" },
+          { "@type": "ListItem", "position": 2, "name": "About", "item": "https://idontreallyknow-20.github.io/jarvis/about" }
+        ]
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://idontreallyknow-20.github.io/#joseph",
+      "name": "Joseph Leung",
+      "alternateName": "Joseph Wah Sing Leung",
+      "url": "https://idontreallyknow-20.github.io/",
+      "jobTitle": "Founder, Daily Brief HQ and NerfChess",
+      "homeLocation": { "@type": "Place", "name": "Richmond Hill, Ontario, Canada" },
+      "knowsAbout": ["Chess", "Calisthenics", "Startups", "Artificial intelligence", "Web development"],
+      "sameAs": [
+        "https://www.linkedin.com/in/joseph-leung-21b3473bb/",
+        "https://github.com/idontreallyknow-20",
+        "https://ratings.fide.com/profile/2636654",
+        "https://www.chess.ca/en/ratings/p/?id=167606",
+        "https://www.chess.com/member/squeakycrab",
+        "https://lichess.org/@/BigTrustedCrabby",
+        "https://lichess.org/@/UltraAddict2010",
+        "https://dailybriefhq.com",
+        "https://dailybriefhq.com/about",
+        "https://nerfchess.com"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://idontreallyknow-20.github.io/jarvis/#app",
+      "name": "JARVIS",
+      "url": "https://idontreallyknow-20.github.io/jarvis/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (web browser)",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CAD" },
+      "sameAs": "https://github.com/idontreallyknow-20/jarvis",
+      "screenshot": "https://idontreallyknow-20.github.io/jarvis/jarvis-memory-graph.webp",
+      "creator": { "@id": "https://idontreallyknow-20.github.io/#joseph" }
+    }
+  ]
+}
+</script>
+<link rel="preload" href="./fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="./site.css" />
+<style>
+  body{font-size:18px;line-height:1.6}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;max-width:1180px;margin:0 auto;padding:0 32px}
+  main{max-width:1180px;margin:0 auto;padding:0 32px}
+  h1{margin:clamp(28px,6vw,72px) 0 0;max-width:15ch;font-size:clamp(36px,6.2vw,82px);line-height:1.02;font-weight:480;font-stretch:112%;letter-spacing:-.028em;text-wrap:balance}
+  .lead{max-width:56ch;margin:28px 0 0;font-size:clamp(18px,1.7vw,21px);line-height:1.55;color:var(--soft)}
+  figure{margin:clamp(32px,5vw,56px) 0 0}
+  figure img{display:block;width:100%;height:auto;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  figcaption{margin-top:12px;font-size:15px;color:var(--soft)}
+  section{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px 40px;margin-top:clamp(64px,9vw,120px)}
+  h2{margin:0;font-size:clamp(25px,2.5vw,33px);line-height:1.12;font-weight:500;font-stretch:112%;letter-spacing:-.018em;text-wrap:balance}
+  section>div{max-width:680px}
+  p{margin:0 0 18px}
+  dl{margin:0}
+  dl>div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 24px;padding:18px 0;border-top:1px solid var(--line)}
+  dl>div:first-child{padding-top:2px;border-top:0}
+  dt{font-weight:600}
+  dd{margin:0;color:var(--soft)}
+  .read>div{grid-template-columns:76px minmax(0,1fr);align-items:center}
+  .read svg{display:block;width:76px;height:52px;grid-row:span 2}
+  .read dt{align-self:end}.read dd{align-self:start}
+  ol,ul{margin:0 0 18px;padding-left:1.25em}
+  li{margin-bottom:14px;padding-left:.3em}
+  li::marker{color:var(--soft)}
+  .cmd{margin:10px 0 4px;font-size:15px}
+  :not(pre)>code{font-size:.88em;overflow-wrap:anywhere}
+  .links{display:flex;flex-wrap:wrap;gap:6px 24px;padding:0;list-style:none}
+  .links li{margin:0;padding:0}
+  footer{max-width:1180px;margin:clamp(64px,9vw,120px) auto 0;padding:22px 32px 40px;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
+  footer a{color:var(--soft)}
+  @media (max-width:760px){
+    body{font-size:17px}
+    header.top,main,footer{padding-left:18px;padding-right:18px}
+    section{grid-template-columns:minmax(0,1fr)}
+    dl:not(.read)>div{grid-template-columns:minmax(0,1fr)}
+    figure{margin-left:-18px;margin-right:-18px}
+    figcaption{padding:0 18px}
+    .cmd{font-size:13px}
+  }
+</style>
+</head>
+<body>
+  <header class="top">
+    <a class="wordmark" href="./" aria-label="JARVIS home">JARVIS</a>
+    <a class="btn" href="./">Open JARVIS</a>
+  </header>
+
+  <main>
+    <h1>A voice assistant with a memory you can see</h1>
+    <p class="lead">JARVIS is a free, open-source AI voice assistant built by Joseph Leung. You talk, it answers out loud, and everything said becomes a point in a 3D graph, linked to what you've said before.</p>
+
+    <figure>
+      <picture>
+        <source media="(max-width:760px)" srcset="./jarvis-memory-graph-640.webp" width="1000" height="900" />
+        <img src="./jarvis-memory-graph.webp" width="1600" height="800" decoding="async"
+          alt="The JARVIS memory graph: amber dots and cyan rings floating around a central dial, joined by curved lines, with a few memories labelled." />
+      </picture>
+      <figcaption>The graph with the demo's sample memories. <a href="./">Turn it yourself</a>, no setup needed.</figcaption>
+    </figure>
+
+    <section id="read">
+      <h2>How to read the graph</h2>
+      <div><dl class="read">
+        <div><svg viewBox="0 0 76 52" aria-hidden="true"><circle cx="38" cy="26" r="6" fill="var(--amber)"/><circle cx="38" cy="26" r="12" fill="none" stroke="var(--amber)" stroke-opacity=".6" stroke-dasharray="15.8 3.05"/></svg><dt>Solid dot</dt><dd>Something you said.</dd></div>
+        <div><svg viewBox="0 0 76 52" aria-hidden="true"><circle cx="38" cy="26" r="10" fill="none" stroke="var(--cyan)" stroke-width="2" stroke-dasharray="10.05 2.51"/><circle cx="38" cy="26" r="2.2" fill="var(--cyan)"/><circle cx="18" cy="18" r="1.2" fill="var(--cyan)" fill-opacity=".8"/><circle cx="22" cy="38" r="1.2" fill="var(--cyan)" fill-opacity=".8"/><circle cx="54" cy="12" r="1.2" fill="var(--cyan)" fill-opacity=".8"/><circle cx="58" cy="33" r="1.2" fill="var(--cyan)" fill-opacity=".8"/><circle cx="46" cy="45" r="1.2" fill="var(--cyan)" fill-opacity=".8"/><circle cx="27" cy="8" r="1.2" fill="var(--cyan)" fill-opacity=".8"/><circle cx="61" cy="22" r="1.2" fill="var(--cyan)" fill-opacity=".8"/></svg><dt>Ring</dt><dd>Something JARVIS said. A mark is cut into one arc for each of its links, and the specks around it are its words, one each up to 40.</dd></div>
+        <div><svg viewBox="0 0 76 52" aria-hidden="true"><path d="M10 40Q36 2 66 36" fill="none" stroke="var(--cyan)" stroke-width="2"/><circle cx="10" cy="40" r="5" fill="var(--amber)"/><circle cx="66" cy="36" r="6" fill="none" stroke="var(--cyan)" stroke-width="2" stroke-dasharray="10.05 2.51"/><circle cx="66" cy="36" r="2.2" fill="var(--cyan)"/></svg><dt>Solid line</dt><dd>The two memories have a topic word in common. The more they share, the brighter the line. Point at a line to read which words.</dd></div>
+        <div><svg viewBox="0 0 76 52" aria-hidden="true"><path d="M10 40Q36 2 66 36" fill="none" stroke="var(--cyan)" stroke-width="1.2" stroke-dasharray="4 4" stroke-opacity=".8"/><circle cx="10" cy="40" r="5" fill="var(--amber)"/><circle cx="66" cy="36" r="5" fill="var(--amber)"/></svg><dt>Dashed line</dt><dd>No shared word. One was simply said right after the other.</dd></div>
+        <div><svg viewBox="0 0 76 52" aria-hidden="true"><line x1="38.0" y1="9.0" x2="38.0" y2="4.1" stroke="var(--amber)" stroke-width="1.5" stroke-opacity="1"/><line x1="40.2" y1="9.1" x2="41.0" y2="2.9" stroke="var(--amber)" stroke-width="1.5" stroke-opacity="1"/><line x1="42.4" y1="9.6" x2="43.5" y2="5.5" stroke="var(--cyan)" stroke-width="1.5" stroke-opacity="1"/><line x1="44.5" y1="10.3" x2="46.6" y2="5.1" stroke="var(--amber)" stroke-width="1.5" stroke-opacity="1"/><line x1="46.5" y1="11.3" x2="50.0" y2="5.2" stroke="var(--cyan)" stroke-width="1.5" stroke-opacity="1"/><line x1="48.3" y1="12.5" x2="51.3" y2="8.6" stroke="var(--amber)" stroke-width="1.5" stroke-opacity="1"/><line x1="50.0" y1="14.0" x2="54.0" y2="10.0" stroke="var(--amber)" stroke-width="1.5" stroke-opacity="1"/><line x1="51.5" y1="15.7" x2="55.4" y2="12.7" stroke="var(--cyan)" stroke-width="1.5" stroke-opacity="1"/><line x1="52.7" y1="17.5" x2="58.2" y2="14.3" stroke="var(--amber)" stroke-width="1.5" stroke-opacity="1"/><line x1="53.7" y1="19.5" x2="57.6" y2="17.9" stroke="var(--cyan)" stroke-width="1.5" stroke-opacity="1"/><line x1="54.4" y1="21.6" x2="59.8" y2="20.2" stroke="var(--amber)" stroke-width="1.5" stroke-opacity="1"/><line x1="54.9" y1="23.8" x2="61.8" y2="22.9" stroke="var(--amber)" stroke-width="1.5" stroke-opacity="1"/><line x1="55.0" y1="26.0" x2="59.9" y2="26.0" stroke="var(--cyan)" stroke-width="1.5" stroke-opacity="1"/><line x1="54.9" y1="28.2" x2="60.4" y2="28.9" stroke="var(--amber)" stroke-width="1.5" stroke-opacity="1"/><line x1="54.4" y1="30.4" x2="59.2" y2="31.7" stroke="var(--cyan)" stroke-width="1.5" stroke-opacity="1"/><line x1="53.7" y1="32.5" x2="59.5" y2="34.9" stroke="var(--amber)" stroke-width="1.5" stroke-opacity="1"/><line x1="52.7" y1="34.5" x2="56.4" y2="36.6" stroke="var(--amber)" stroke-width="1.5" stroke-opacity="1"/><line x1="51.5" y1="36.3" x2="52.1" y2="36.8" stroke="var(--cyan)" stroke-width="0.8" stroke-opacity="0.5"/><line x1="50.0" y1="38.0" x2="50.6" y2="38.6" stroke="var(--cyan)" stroke-width="0.8" stroke-opacity="0.5"/><line x1="48.3" y1="39.5" x2="48.8" y2="40.1" stroke="var(--cyan)" stroke-width="0.8" stroke-opacity="0.5"/><line x1="46.5" y1="40.7" x2="46.9" y2="41.4" stroke="var(--cyan)" stroke-width="0.8" stroke-opacity="0.5"/><line x1="44.5" y1="41.7" x2="44.8" y2="42.4" stroke="var(--cyan)" stroke-width="0.8" stroke-opacity="0.5"/><line x1="42.4" y1="42.4" x2="42.6" y2="43.2" stroke="var(--cyan)" stroke-width="0.8" stroke-opacity="0.5"/><line x1="40.2" y1="42.9" x2="40.3" y2="43.6" stroke="var(--cyan)" stroke-width="0.8" stroke-opacity="0.5"/><line x1="38.0" y1="43.0" x2="38.0" y2="43.8" stroke="var(--cyan)" stroke-width="0.8" stroke-opacity="0.5"/><line x1="35.8" y1="42.9" x2="35.7" y2="43.6" stroke="var(--cyan)" stroke-width="0.8" stroke-opacity="0.5"/><line x1="33.6" y1="42.4" x2="33.4" y2="43.2" stroke="var(--cyan)" stroke-width="0.8" stroke-opacity="0.5"/><line x1="31.5" y1="41.7" x2="31.2" y2="42.4" stroke="var(--cyan)" stroke-width="0.8" stroke-opacity="0.5"/><line x1="29.5" y1="40.7" x2="29.1" y2="41.4" stroke="var(--cyan)" stroke-width="0.8" stroke-opacity="0.5"/><line x1="27.7" y1="39.5" x2="27.2" y2="40.1" stroke="var(--cyan)" stroke-width="0.8" stroke-opacity="0.5"/><line x1="26.0" y1="38.0" x2="25.4" y2="38.6" stroke="var(--cyan)" stroke-width="0.8" stroke-opacity="0.5"/><line x1="24.5" y1="36.3" x2="23.9" y2="36.8" stroke="var(--cyan)" stroke-width="0.8" stroke-opacity="0.5"/><line x1="23.3" y1="34.5" x2="22.6" y2="34.9" stroke="var(--cyan)" stroke-width="0.8" stroke-opacity="0.5"/><line x1="22.3" y1="32.5" x2="21.6" y2="32.8" stroke="var(--cyan)" stroke-width="0.8" stroke-opacity="0.5"/><line x1="21.6" y1="30.4" x2="20.8" y2="30.6" stroke="var(--cyan)" stroke-width="0.8" stroke-opacity="0.5"/><line x1="21.1" y1="28.2" x2="20.4" y2="28.3" stroke="var(--cyan)" stroke-width="0.8" stroke-opacity="0.5"/><line x1="21.0" y1="26.0" x2="20.2" y2="26.0" stroke="var(--cyan)" stroke-width="0.8" stroke-opacity="0.5"/><line x1="21.1" y1="23.8" x2="20.4" y2="23.7" stroke="var(--cyan)" stroke-width="0.8" stroke-opacity="0.5"/><line x1="21.6" y1="21.6" x2="20.8" y2="21.4" stroke="var(--cyan)" stroke-width="0.8" stroke-opacity="0.5"/><line x1="22.3" y1="19.5" x2="21.6" y2="19.2" stroke="var(--cyan)" stroke-width="0.8" stroke-opacity="0.5"/><line x1="23.3" y1="17.5" x2="22.6" y2="17.1" stroke="var(--cyan)" stroke-width="0.8" stroke-opacity="0.5"/><line x1="24.5" y1="15.7" x2="23.9" y2="15.2" stroke="var(--cyan)" stroke-width="0.8" stroke-opacity="0.5"/><line x1="26.0" y1="14.0" x2="25.4" y2="13.4" stroke="var(--cyan)" stroke-width="0.8" stroke-opacity="0.5"/><line x1="27.7" y1="12.5" x2="27.2" y2="11.9" stroke="var(--cyan)" stroke-width="0.8" stroke-opacity="0.5"/><line x1="29.5" y1="11.3" x2="29.1" y2="10.6" stroke="var(--cyan)" stroke-width="0.8" stroke-opacity="0.5"/><line x1="31.5" y1="10.3" x2="31.2" y2="9.6" stroke="var(--cyan)" stroke-width="0.8" stroke-opacity="0.5"/><line x1="33.6" y1="9.6" x2="33.4" y2="8.8" stroke="var(--cyan)" stroke-width="0.8" stroke-opacity="0.5"/><line x1="35.8" y1="9.1" x2="35.7" y2="8.4" stroke="var(--cyan)" stroke-width="0.8" stroke-opacity="0.5"/><circle cx="38" cy="26" r="14" fill="none" stroke="var(--cyan)" stroke-opacity=".6"/></svg><dt>Dial</dt><dd>The last 96 memories in order, clockwise from the top. A longer tick is a longer message. Press the middle to talk.</dd></div>
+        <div><svg viewBox="0 0 76 52" aria-hidden="true"><path d="M8 42L56 14" stroke="var(--amber)" stroke-opacity=".3"/><path d="M26 31.5L42 22.2" stroke="#fff" stroke-width="2"/><circle cx="8" cy="42" r="5" fill="var(--amber)"/><circle cx="58" cy="13" r="8" fill="none" stroke="var(--cyan)"/></svg><dt>Moving light</dt><dd>A memory being used for the answer, travelling to the dial. With Claude connected, these are the past messages sent along with your question.</dd></div>
+      </dl></div>
+    </section>
+
+    <section id="features">
+      <h2>What it does</h2>
+      <div><dl>
+        <div><dt>Talk</dt><dd>Speak or type. JARVIS answers in a short reply using Claude and reads it aloud in your browser's voice.</dd></div>
+        <div><dt>Build</dt><dd>Say a change and Claude Code makes it in a real project folder on your machine, with only file read and edit access.</dd></div>
+        <div><dt>Memory</dt><dd>Messages are kept in your browser and drawn as the graph. Search them, open one to see what it's linked to and why, or delete them all.</dd></div>
+        <div><dt>Demo</dt><dd>With nothing connected, the page opens on made-up sample memories and answers with a word search. No AI model is involved, and nothing you type there is saved.</dd></div>
+      </dl></div>
+    </section>
+
+    <section id="run">
+      <h2>Run it in two minutes</h2>
+      <div>
+        <p>You need <a href="https://nodejs.org" rel="noopener">Node 18+</a> and <a href="https://claude.com/claude-code" rel="noopener">Claude Code</a> signed in with a Claude Pro or Max plan. No API key.</p>
+        <ol>
+          <li>Get the code and start the bridge, the small local server that talks to Claude:
+            <pre class="cmd" tabindex="0"><code>git clone https://github.com/idontreallyknow-20/jarvis
+cd jarvis
+node bridge/server.mjs</code></pre></li>
+          <li><a href="./">Open JARVIS</a> in Chrome or Edge, press Connect Claude, then Connect.</li>
+          <li>Press <b>Space</b> or tap the dial, and talk.</li>
+        </ol>
+        <p>For Build mode, point the bridge at a project: <code>PROJECT_DIR=/path/to/project node bridge/server.mjs</code></p>
+        <p>Prefer an API key? Press Connect Claude and paste one from console.anthropic.com. Talk mode then works without the bridge.</p>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <h2>Privacy and safety</h2>
+      <div><ul>
+        <li>Your memories, chat history and settings are saved only in your browser's local storage.</li>
+        <li>To get a reply, JARVIS sends Claude what you say plus up to the last 12 messages, through the bridge or your API key. Voice input uses your browser's own speech recognition, which may process audio on the browser maker's servers.</li>
+        <li>The bridge only listens on <code>127.0.0.1</code> and only accepts requests from localhost and this site, so other websites can't drive it.</li>
+        <li>Build mode can read and edit files but can't run commands unless you turn that on. Keep your project in git so every change is easy to review.</li>
+      </ul></div>
+    </section>
+
+    <section id="builder">
+      <h2>Built by Joseph Leung</h2>
+      <div>
+        <p>I'm <a href="https://idontreallyknow-20.github.io/" rel="author">Joseph Leung</a> (full name Joseph Wah Sing Leung), a Grade 11 student in Richmond Hill, Ontario. I'm a retired national-level chess player, I train calisthenics, and I write <a href="https://dailybriefhq.com" rel="noopener">Daily Brief HQ</a>, a newsletter on the economy and AI. I build projects like JARVIS on the way to starting companies.</p>
+        <p>I wanted an assistant that felt like the one in the films and actually remembered things, so I built one that shows you its memory instead of hiding it.</p>
+        <ul class="links">
+          <li><a href="https://idontreallyknow-20.github.io/" rel="author">Joseph's site</a></li>
+          <li><a href="https://dailybriefhq.com" rel="noopener">Daily Brief HQ</a></li>
+          <li><a href="https://nerfchess.com" rel="noopener">NerfChess</a></li>
+          <li><a href="https://github.com/idontreallyknow-20" rel="noopener me">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/joseph-leung-21b3473bb/" rel="noopener me">LinkedIn</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>Built by <a href="https://idontreallyknow-20.github.io/" rel="author">Joseph Leung</a>. <a href="./">Open JARVIS</a> or read the <a href="https://github.com/idontreallyknow-20/jarvis" rel="noopener">source on GitHub</a>.</footer>
+</body>
+</html>

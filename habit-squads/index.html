@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Habit Squads | a habit tracker by Joseph Leung</title>
+  <meta name="description" content="Habit Squads is a free habit tracker built by Joseph Leung. Track daily habits, keep streaks alive, earn XP, and stay accountable with a small squad of friends.">
+  <meta name="author" content="Joseph Leung">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://idontreallyknow-20.github.io/habit-squads/">
+  <meta name="theme-color" content="#962c1e">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Habit Squads">
+  <meta property="og:title" content="Habit Squads | a habit tracker by Joseph Leung">
+  <meta property="og:description" content="Track daily habits, keep streaks alive, earn XP, and stay accountable with a small squad of friends.">
+  <meta property="og:url" content="https://idontreallyknow-20.github.io/habit-squads/">
+  <meta property="og:image" content="https://idontreallyknow-20.github.io/habit-squads/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Habit Squads, a habit tracker by Joseph Leung">
+  <meta property="og:locale" content="en_CA">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Habit Squads | a habit tracker by Joseph Leung">
+  <meta name="twitter:description" content="Track daily habits, keep streaks alive, earn XP, and stay accountable with a small squad of friends.">
+  <meta name="twitter:image" content="https://idontreallyknow-20.github.io/habit-squads/og-image.png">
+
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="manifest" href="./app/manifest.json">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://idontreallyknow-20.github.io/#joseph",
+        "name": "Joseph Leung",
+        "alternateName": "Joseph Wah Sing Leung",
+        "url": "https://idontreallyknow-20.github.io",
+        "jobTitle": "Founder",
+        "homeLocation": { "@type": "Place", "name": "Richmond Hill, Ontario, Canada" },
+        "knowsAbout": ["Chess", "Calisthenics", "Startups", "Web development"],
+        "sameAs": [
+          "https://www.linkedin.com/in/joseph-leung-21b3473bb/",
+          "https://github.com/idontreallyknow-20",
+          "https://www.chess.com/member/squeakycrab",
+          "https://lichess.org/@/BigTrustedCrabby",
+          "https://lichess.org/@/UltraAddict2010",
+          "https://ratings.fide.com/profile/2636654",
+          "https://www.chess.ca/en/ratings/p/?id=167606",
+          "https://dailybriefhq.com",
+          "https://dailybriefhq.com/about",
+          "https://nerfchess.com"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://idontreallyknow-20.github.io/habit-squads/#website",
+        "url": "https://idontreallyknow-20.github.io/habit-squads/",
+        "name": "Habit Squads",
+        "inLanguage": "en-CA",
+        "creator": { "@id": "https://idontreallyknow-20.github.io/#joseph" },
+        "publisher": { "@id": "https://idontreallyknow-20.github.io/#joseph" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://idontreallyknow-20.github.io/habit-squads/#app",
+        "name": "Habit Squads",
+        "url": "https://idontreallyknow-20.github.io/habit-squads/app/",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Any (web browser)",
+        "browserRequirements": "Requires JavaScript",
+        "description": "A habit tracker with streaks, XP, achievements, workout logging, and squads for group accountability.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CAD" },
+        "image": "https://idontreallyknow-20.github.io/habit-squads/og-image.png",
+        "creator": { "@id": "https://idontreallyknow-20.github.io/#joseph" },
+        "author": { "@id": "https://idontreallyknow-20.github.io/#joseph" }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preload" href="./fonts/zalando-sans-expanded.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/zalando-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./wall/wall.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <section class="wall hero" aria-labelledby="hero-title">
+      <header class="top">
+        <a class="brand" href="./" data-paint>Habit Squads</a>
+        <nav aria-label="Primary">
+          <a href="#features">Features</a>
+          <a href="#how">How it works</a>
+          <a href="#about">About</a>
+          <a class="keep" href="./app/">Open the app</a>
+        </nav>
+      </header>
+
+      <div class="say">
+        <h1 id="hero-title" data-paint><span>Build habits </span><span>with your squad.</span></h1>
+        <div class="lede">
+          <p>Habit Squads tracks your daily habits, keeps your streak alive, and turns consistency into XP. Team up with a few friends and nobody gets to skip a day quietly.</p>
+          <div class="go"><a class="btn" href="./app/">Open the app</a><a href="#how">How it works</a></div>
+        </div>
+      </div>
+
+      <div class="squad" role="group" aria-label="A sample squad's last seven days. Each handprint is a day someone did their habits.">
+        <span class="day" style="--r:-1;--c:0">Mon</span>
+        <span class="day" style="--r:-1;--c:1">Tue</span>
+        <span class="day" style="--r:-1;--c:2">Wed</span>
+        <span class="day" style="--r:-1;--c:3">Thu</span>
+        <span class="day" style="--r:-1;--c:4">Fri</span>
+        <span class="day" style="--r:-1;--c:5">Sat</span>
+        <span class="day now" style="--r:-1;--c:6">Today</span>
+        <div class="who" style="--r:0;--c:-1"><b data-paint>You</b><span>12 days</span></div>
+        <span class="cell on h0" data-r="0" data-c="0" style="--r:0;--c:0"><i></i></span>
+        <span class="cell on h0" data-r="0" data-c="1" style="--r:0;--c:1"><i></i></span>
+        <span class="cell on h0" data-r="0" data-c="2" style="--r:0;--c:2"><i></i></span>
+        <span class="cell on h0" data-r="0" data-c="3" style="--r:0;--c:3"><i></i></span>
+        <span class="cell on h0" data-r="0" data-c="4" style="--r:0;--c:4"><i></i></span>
+        <span class="cell on h0" data-r="0" data-c="5" style="--r:0;--c:5"><i></i></span>
+        <span class="cell today h0" data-r="0" data-c="6" style="--r:0;--c:6"><i></i><em>Press</em></span>
+        <div class="who" style="--r:1;--c:-1"><b data-paint>Maya</b><span>23 days</span></div>
+        <span class="cell on h1" data-r="1" data-c="0" style="--r:1;--c:0"><i></i></span>
+        <span class="cell on h1" data-r="1" data-c="1" style="--r:1;--c:1"><i></i></span>
+        <span class="cell on h1" data-r="1" data-c="2" style="--r:1;--c:2"><i></i></span>
+        <span class="cell on h1" data-r="1" data-c="3" style="--r:1;--c:3"><i></i></span>
+        <span class="cell on h1" data-r="1" data-c="4" style="--r:1;--c:4"><i></i></span>
+        <span class="cell on h1" data-r="1" data-c="5" style="--r:1;--c:5"><i></i></span>
+        <span class="cell on h1" data-r="1" data-c="6" style="--r:1;--c:6"><i></i></span>
+        <div class="who" style="--r:2;--c:-1"><b data-paint>Daniel</b><span>9 days</span></div>
+        <span class="cell on h2" data-r="2" data-c="0" style="--r:2;--c:0"><i></i></span>
+        <span class="cell on h2" data-r="2" data-c="1" style="--r:2;--c:1"><i></i></span>
+        <span class="cell on h2" data-r="2" data-c="2" style="--r:2;--c:2"><i></i></span>
+        <span class="cell on h2" data-r="2" data-c="3" style="--r:2;--c:3"><i></i></span>
+        <span class="cell on h2" data-r="2" data-c="4" style="--r:2;--c:4"><i></i></span>
+        <span class="cell on h2" data-r="2" data-c="5" style="--r:2;--c:5"><i></i></span>
+        <span class="cell on h2" data-r="2" data-c="6" style="--r:2;--c:6"><i></i></span>
+        <div class="who" style="--r:3;--c:-1"><b data-paint>Sam</b><span>2 days</span></div>
+        <span class="cell on old h3" data-r="3" data-c="0" style="--r:3;--c:0"><i></i></span>
+        <span class="cell on old h3" data-r="3" data-c="1" style="--r:3;--c:1"><i></i></span>
+        <span class="cell on old h3" data-r="3" data-c="2" style="--r:3;--c:2"><i></i></span>
+        <span class="cell h3" data-r="3" data-c="3" style="--r:3;--c:3"><i></i></span>
+        <span class="cell on h3" data-r="3" data-c="4" style="--r:3;--c:4"><i></i></span>
+        <span class="cell on h3" data-r="3" data-c="5" style="--r:3;--c:5"><i></i></span>
+        <span class="cell h3" data-r="3" data-c="6" style="--r:3;--c:6"><i></i></span>
+      </div>
+      <div class="tell">
+        <p id="tell" role="status">Every handprint is a day someone showed up. Sam missed one.</p>
+        <p class="note">Sample squad. Free, runs in your browser, sign up with an email.</p>
+      </div>
+    </section>
+
+    <section class="floor" id="features" aria-labelledby="features-title">
+      <h2 id="features-title">Everything you need to show up daily</h2>
+      <p class="sub">Do the thing, check it off, watch the numbers move.</p>
+      <div class="tour">
+        <ul>
+          <li data-screen="squad" class="is-now"><h3>Squads</h3><p>Start a squad, invite friends with a code, and share habits. There is a weekly leaderboard and a squad chat.</p></li>
+          <li data-screen="member"><h3>No quiet skips</h3><p>Tap anyone on the leaderboard and you see their habits for today, done or pending. They can do the same to you.</p></li>
+          <li data-screen="today"><h3>Streaks that stick</h3><p>Daily, weekly, or target habits, like 8 glasses of water. Your streak and consistency score update the second you check in.</p></li>
+          <li data-screen="xp"><h3>XP and levels</h3><p>Harder habits and longer streaks earn more XP. Everyone starts at Bronze and levels up from there.</p></li>
+          <li data-screen="awards"><h3>Achievements</h3><p>Hit consistency milestones to unlock badges and XP multipliers.</p></li>
+          <li data-screen="analytics"><h3>Analytics</h3><p>A heatmap of your month, your longest streak and your weakest category, so you know which habit to fix first.</p></li>
+        </ul>
+        <figure class="phone">
+          <div>
+            <img data-screen="squad" src="./screens/squad.webp" width="780" height="1560" alt="Squad page in the app, with the weekly goal and leaderboard" class="is-now" loading="lazy" decoding="async">
+            <img data-screen="member" src="./screens/member.webp" width="780" height="1560" alt="A squad member's page in the app, with none of today's three habits done" loading="lazy" decoding="async">
+            <img data-screen="today" src="./screens/today.webp" width="780" height="1560" alt="Today screen in the app, with habits checked off" loading="lazy" decoding="async">
+            <img data-screen="xp" src="./screens/xp.webp" width="780" height="1560" alt="Level and XP progress in the app" loading="lazy" decoding="async">
+            <img data-screen="awards" src="./screens/awards.webp" width="780" height="1560" alt="Achievements in the app" loading="lazy" decoding="async">
+            <img data-screen="analytics" src="./screens/analytics.webp" width="780" height="1560" alt="Analytics in the app" loading="lazy" decoding="async">
+          </div>
+          <figcaption>The app, with sample data</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="floor" id="how" aria-labelledby="how-title">
+      <div class="split">
+        <div>
+          <h2 id="how-title">How it works</h2>
+          <p class="sub">Two minutes to set up. After that it's one tap a day.</p>
+        </div>
+        <ol class="steps">
+          <li><h3>Pick your why</h3><p>Choose what you're building toward (discipline, health, study, focus) and Habit Squads suggests a starting setup.</p></li>
+          <li><h3>Add a few habits</h3><p>Start with two or three. Set a schedule, difficulty, and an optional reminder.</p></li>
+          <li><h3>Bring your squad</h3><p>Create or join a squad with friends. Shared habits and a weekly leaderboard do the rest.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="floor" id="about" aria-labelledby="about-title">
+      <div class="split">
+        <h2 id="about-title">Built by Joseph Leung</h2>
+        <div class="bio">
+          <p>Habit Squads is built by <a href="https://idontreallyknow-20.github.io">Joseph Leung</a> (Joseph Wah Sing Leung), a student founder from Richmond Hill, Ontario. He's a retired national-level chess player and a calisthenics athlete, which is where the obsession with daily reps comes from. He also writes <a href="https://dailybriefhq.com">Daily Brief HQ</a>, a newsletter, and builds startups on the side of school.</p>
+          <p>He made Habit Squads because tracking habits alone is easy to quit, and quitting in front of your friends is not.</p>
+          <div class="links">
+            <a href="https://idontreallyknow-20.github.io">More about Joseph</a>
+            <a href="https://github.com/idontreallyknow-20" rel="me">GitHub</a>
+            <a href="https://www.linkedin.com/in/joseph-leung-21b3473bb/" rel="me">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="wall last">
+    <section class="say" aria-labelledby="cta-title">
+      <h2 id="cta-title" data-paint>Your streak starts today</h2>
+      <p>Open the app, add one habit, and check it off before bed.</p>
+      <a class="btn" href="./app/">Open Habit Squads</a>
+    </section>
+    <footer>
+      <p>© 2026 Habit Squads. Built by <a href="https://idontreallyknow-20.github.io">Joseph Leung</a></p>
+      <nav aria-label="Footer">
+        <a href="./app/">App</a>
+        <a href="https://dailybriefhq.com">Daily Brief HQ</a>
+        <a href="https://nerfchess.com">NerfChess</a>
+        <a href="https://github.com/idontreallyknow-20" rel="me">GitHub</a>
+      </nav>
+    </footer>
+  </div>
+  <script src="./wall/wall.js" defer></script>
+</body>
+</html>

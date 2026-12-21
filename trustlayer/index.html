@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>TrustLayer Pricing Model | The Boardroom 2026, built by Joseph Leung</title>
+<meta name="description" content="Interactive pricing model for TrustLayer, a translation service pitched at The Boardroom 2026. Change any assumption and see ARR, margin and break-even move." />
+<meta name="author" content="Joseph Leung" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://idontreallyknow-20.github.io/trustlayer/" />
+<meta name="theme-color" content="#DEE7F4" />
+<meta name="color-scheme" content="light" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="TrustLayer Pricing Model" />
+<meta property="og:url" content="https://idontreallyknow-20.github.io/trustlayer/" />
+<meta property="og:title" content="TrustLayer Pricing Model by Joseph Leung" />
+<meta property="og:description" content="Don't take our word for it. Change the assumptions and break the model yourself." />
+<meta property="og:image" content="https://idontreallyknow-20.github.io/trustlayer/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="TrustLayer pricing model, base case from the pitch: $21.3M modelled ARR, 57% margin, 14 customers to break even" />
+<meta property="og:locale" content="en_CA" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="TrustLayer Pricing Model by Joseph Leung" />
+<meta name="twitter:description" content="Don't take our word for it. Change the assumptions and break the model yourself." />
+<meta name="twitter:image" content="https://idontreallyknow-20.github.io/trustlayer/og.png" />
+<meta name="twitter:image:alt" content="TrustLayer pricing model, base case from the pitch: $21.3M modelled ARR, 57% margin, 14 customers to break even" />
+<link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://idontreallyknow-20.github.io/#joseph",
+      "name": "Joseph Leung",
+      "alternateName": ["Joseph Wah Sing Leung", "Wah Sing (Joseph) Leung"],
+      "url": "https://idontreallyknow-20.github.io",
+      "description": "Founder of Daily Brief HQ and NerfChess, retired national-level chess player and Grade 11 student in Richmond Hill, Ontario.",
+      "homeLocation": { "@type": "Place", "name": "Richmond Hill, Ontario, Canada" },
+      "sameAs": [
+        "https://www.linkedin.com/in/joseph-leung-21b3473bb/",
+        "https://github.com/idontreallyknow-20",
+        "https://dailybriefhq.com",
+        "https://dailybriefhq.com/about",
+        "https://nerfchess.com",
+        "https://www.chess.com/member/squeakycrab",
+        "https://lichess.org/@/BigTrustedCrabby",
+        "https://lichess.org/@/UltraAddict2010",
+        "https://ratings.fide.com/profile/2636654",
+        "https://www.chess.ca/en/ratings/p/?id=167606"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://idontreallyknow-20.github.io/trustlayer/#website",
+      "url": "https://idontreallyknow-20.github.io/trustlayer/",
+      "name": "TrustLayer Pricing Model",
+      "inLanguage": "en-CA",
+      "creator": { "@id": "https://idontreallyknow-20.github.io/#joseph" }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://idontreallyknow-20.github.io/trustlayer/#app",
+      "name": "TrustLayer Pricing Model",
+      "url": "https://idontreallyknow-20.github.io/trustlayer/",
+      "description": "Interactive unit-economics model for TrustLayer, a risk-based translation service pitched at The Boardroom 2026. Recalculates ARR, margin, break-even and CAC payback as assumptions change.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "image": "https://idontreallyknow-20.github.io/trustlayer/og.png",
+      "creator": { "@id": "https://idontreallyknow-20.github.io/#joseph" },
+      "author": { "@id": "https://idontreallyknow-20.github.io/#joseph" },
+      "isPartOf": { "@id": "https://idontreallyknow-20.github.io/trustlayer/#website" }
+    }
+  ]
+}
+</script>
+<link rel="preload" href="./fonts/besley-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="./fonts/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+<style>
+@font-face { font-family: "Besley"; src: url("./fonts/besley-latin-wght-normal.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Libre Franklin"; src: url("./fonts/libre-franklin-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --paper: #DEE7F4;
+  --sheet: #EDF2FA;
+  --ink: #101B4A;
+  --ink-2: #434F7C;
+  --blue: #2440C4;
+  --rule: #A9B8D8;
+  --red: #B8172F;
+  --mark: #FFE24A;
+  --slab: "Besley", Rockwell, "Roboto Slab", Georgia, serif;
+  --sans: "Libre Franklin", "Franklin Gothic Medium", Arial, sans-serif;
+  --gx: 20px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 110px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 15px/1.5 var(--sans); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+h1, h2, h3, p, dl, dd { margin: 0; font-weight: 400; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+a { color: inherit; text-decoration-color: var(--blue); text-underline-offset: 3px; }
+a:hover { color: var(--blue); }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+::selection { background: var(--mark); color: var(--ink); }
+b { font-weight: 650; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Results. On a phone only the figures stick; on a desktop the whole bar does. */
+.top { display: contents; }
+.head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: calc(14px + env(safe-area-inset-top)) var(--gx) 4px; }
+h1 { font-size: 15px; line-height: 1.3; }
+h1 b { display: block; font: 700 18px/1.2 var(--slab); }
+.acts { display: flex; gap: 16px; }
+.acts button { font-size: 14px; font-weight: 550; padding: 8px 0; white-space: nowrap; text-decoration: underline; text-decoration-color: var(--rule); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.acts button:hover:not(:disabled) { text-decoration-color: var(--blue); color: var(--blue); }
+.acts button:disabled { color: var(--ink-2); text-decoration: none; cursor: default; }
+.figs { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 2px solid var(--ink); padding: 8px var(--gx) 9px; }
+.figs dl { display: flex; justify-content: space-between; gap: 10px; }
+.figs dl > div { display: flex; flex-direction: column; min-width: 0; }
+.figs dt { order: 2; font-size: 12px; line-height: 1.3; color: var(--ink-2); white-space: nowrap; }
+.figs .long { display: none; }
+.figs dd.v { font: 600 clamp(19px, 5.9vw, 25px)/1.15 var(--slab); letter-spacing: -.015em; white-space: nowrap; }
+.figs .v span { display: inline-block; line-height: 1; padding: 1px 4px 0; margin: 2px 0 3px -4px; transition: background-color .2s; }
+.figs .off .v span { background: var(--mark); }
+.figs small { font: 500 12px/0 var(--sans); letter-spacing: 0; margin-left: 2px; }
+.figs .d { order: 3; font-size: 12px; line-height: 1.3; min-height: 1.3em; color: var(--ink); white-space: nowrap; }
+
+.main { padding: 0 var(--gx); }
+.say { padding-top: 20px; }
+.say h2 { font: 600 clamp(27px, 7.6vw, 34px)/1.12 var(--slab); letter-spacing: -.02em; text-wrap: balance; }
+.say p { margin-top: 10px; max-width: 76ch; color: var(--ink-2); text-wrap: pretty; }
+.say p b { color: var(--ink); }
+h3 { font: 650 17px/1.3 var(--slab); }
+
+.strip { display: block; width: 100%; height: 9px; margin-top: 1px; }
+
+/* The staircase */
+.fig { margin: 24px 0 0; }
+.fig > .cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 24px; align-items: baseline; }
+.key { display: flex; gap: 16px; font-size: 13px; color: var(--ink-2); }
+.key span { display: inline-flex; align-items: center; gap: 6px; }
+.key svg { width: 18px; height: 14px; display: block; flex: none; }
+.sub { text-wrap: pretty; font-size: 14px; color: var(--ink-2); }
+.sub b { color: var(--ink); }
+#stair { display: block; width: 100%; height: auto; margin-top: 4px; overflow: visible; }
+#stair text { font-family: var(--sans); font-size: 13px; fill: var(--ink); }
+#stair .nm { font-weight: 600; font-size: 14px; }
+#stair .pr { font-family: var(--slab); font-weight: 600; font-size: 20px; letter-spacing: -.01em; }
+#stair .in { font-weight: 550; }
+#stair .on { fill: #fff; }
+#stair .halo { stroke: var(--paper); stroke-width: 6px; stroke-linejoin: round; paint-order: stroke; }
+#stair .mut { fill: var(--ink-2); }
+#stair .grip rect.hit { fill: transparent; }
+#stair .grip { cursor: ns-resize; touch-action: none; }
+#stair .grip .bar { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.5; }
+#stair .grip:hover .bar, #stair .grip.on .bar { fill: var(--mark); }
+
+/* Every customer */
+#crowd { display: block; width: 100%; height: auto; margin-top: 10px; }
+.tally { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 10px; font-size: 14px; color: var(--ink-2); }
+.tally span { display: inline-flex; align-items: center; gap: 7px; }
+.tally svg { width: 20px; height: 14px; flex: none; }
+.tally b { color: var(--ink); }
+#beNote { margin-top: 6px; }
+
+/* Assumptions */
+.inputs { margin-top: 36px; }
+.group { margin-top: 18px; }
+.group > .gh { border-bottom: 2px solid var(--ink); padding-bottom: 5px; }
+.ctl { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 14px; padding: 9px 0 3px; border-bottom: 1px solid var(--rule); }
+.ctl label { font-weight: 550; line-height: 1.3; }
+.ctl .hint { grid-column: 1; font-size: 13px; line-height: 1.35; color: var(--ink-2); }
+.ctl .base { white-space: nowrap; }
+.ctl .base button { font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; margin-left: 7px; padding: 6px 4px; margin-block: -6px; }
+.ctl.changed .what { display: none; }
+.num { grid-column: 2; grid-row: 1 / span 2; display: inline-flex; align-items: baseline; justify-content: flex-end; font: 600 19px/1.2 var(--slab); border-bottom: 1.5px solid var(--rule); padding: 3px 4px; }
+.num:hover { border-bottom-color: var(--ink); }
+.num:focus-within { border-bottom-color: var(--blue); outline: 2px solid var(--blue); }
+.changed .num { background: var(--mark); border-bottom-color: var(--ink); }
+.num input { width: 3.4ch; border: 0; outline: 0; padding: 0; border-radius: 0; background: transparent; text-align: right; }
+.num input.w5 { width: 3.6em; }
+.num input.w9 { width: 5.6em; }
+.num .suf { font-size: 15px; margin-left: 1px; }
+input[type=range] { grid-column: 1 / -1; -webkit-appearance: none; appearance: none; width: 100%; height: 38px; margin: 0; background: transparent; --p: 0; --b: 0; --t: 14px; touch-action: pan-y; cursor: pointer; }
+input[type=range]::-webkit-slider-runnable-track { height: 14px; background:
+  linear-gradient(var(--ink), var(--ink)) calc(var(--b) * (100% - var(--t)) + var(--t) / 2 - 1px * var(--b)) 0 / 2px 14px no-repeat,
+  linear-gradient(var(--blue), var(--blue)) 0 5px / calc(var(--p) * 100%) 4px no-repeat,
+  linear-gradient(var(--rule), var(--rule)) 0 5px / 100% 4px no-repeat; }
+input[type=range]::-moz-range-track { height: 14px; background:
+  linear-gradient(var(--blue), var(--blue)) 0 5px / calc(var(--p) * 100%) 4px no-repeat,
+  linear-gradient(var(--rule), var(--rule)) 0 5px / 100% 4px no-repeat; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 24px; margin-top: -5px; border-radius: 2px; background: var(--blue); border: 2px solid var(--paper); cursor: grab; }
+input[type=range]::-moz-range-thumb { width: 10px; height: 20px; border-radius: 2px; background: var(--blue); border: 2px solid var(--paper); cursor: grab; }
+input[type=range]:hover::-webkit-slider-thumb { background: var(--ink); }
+input[type=range]:active::-webkit-slider-thumb { cursor: grabbing; background: var(--ink); }
+input[type=range]:focus-visible { outline-offset: -6px; }
+#mixnote { color: var(--red); font-weight: 550; font-size: 13px; min-height: 1.5em; padding-top: 3px; }
+
+/* Ranking */
+.under { margin-top: 48px; }
+.pick { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 14px 0 8px; border: 0; padding: 0; }
+.pick label { position: relative; cursor: pointer; padding: 8px 0 4px; border-bottom: 3px solid transparent; font-weight: 550; color: var(--ink-2); }
+.pick input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.pick label:hover { color: var(--ink); }
+.pick label:has(:checked) { color: var(--ink); border-bottom-color: var(--blue); }
+.pick label:has(:focus-visible) { outline: 2px solid var(--blue); outline-offset: 3px; }
+.rk { list-style: none; margin: 0; padding: 0; }
+.rk li { padding: 5px 0 7px; border-bottom: 1px solid var(--rule); }
+.rk button { font-weight: 550; text-align: left; padding: 5px 0; }
+.rk button:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.plot { position: relative; height: 24px; margin: 0 94px; }
+.plot::before { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--ink); }
+.plot i { position: absolute; top: 5px; height: 14px; }
+.plot .up { background: var(--blue); }
+.plot .dn { background: repeating-linear-gradient(0deg, var(--red) 0 2px, transparent 2px 4px); }
+.plot span { position: absolute; top: 1px; font-size: 13px; line-height: 22px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.plot span em { font-style: normal; color: var(--ink-2); font-size: 12px; }
+.rknote { margin-top: 10px; }
+
+.held { margin-top: 44px; }
+table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 14px; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 550; padding: 7px 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+thead th { border-bottom: 2px solid var(--ink); font-size: 13px; line-height: 1.3; }
+td { padding: 7px 0 7px 8px; border-bottom: 1px solid var(--rule); text-align: right; }
+thead th + th { text-align: right; padding-left: 8px; }
+td { white-space: nowrap; }
+@media (max-width: 480px) { table { font-size: 13px; } thead th { font-size: 12px; } td, thead th + th { padding-left: 5px; } }
+.held p { font-size: 14px; color: var(--ink-2); max-width: 66ch; }
+footer { margin-top: 48px; padding: 18px var(--gx) calc(28px + env(safe-area-inset-bottom)); border-top: 2px solid var(--ink); font-size: 14px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 6px 40px; }
+footer a { color: var(--ink); }
+.printonly { display: none; }
+
+@media (max-width: 374px) {
+  .figs dl { gap: 5px; }
+  .figs dd.v { font-size: clamp(17px, 5.6vw, 20px); }
+  .figs dt, .figs .d { font-size: 11px; letter-spacing: -.01em; }
+}
+@media (min-width: 620px) {
+  :root { --gx: 32px; }
+  .figs .short { display: none; } .figs .long { display: inline; }
+  .figs dd.v { font-size: 30px; }
+  .figs dt { font-size: 13px; }
+}
+@media (min-width: 1000px) {
+  :root { --gx: clamp(28px, 3vw, 56px); }
+  html { scroll-padding-top: 120px; }
+  .top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: clamp(28px, 4vw, 72px); align-items: start; position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 2px solid var(--ink); padding: 12px var(--gx) 6px; }
+  .head { display: contents; }
+  h1 { padding-top: 6px; }
+  h1 b { font-size: 22px; }
+  .figs { position: static; border: 0; padding: 0; order: 1; }
+  .figs dl { justify-content: flex-start; gap: clamp(20px, 4.6vw - 26px, 72px); }
+  .acts { order: 2; padding-top: 4px; }
+  .strip { display: none !important; }
+  .main { display: grid; grid-template-columns: minmax(0, 1fr) clamp(430px, 34vw, 580px); column-gap: clamp(36px, 4vw, 80px); align-items: start; }
+  .say { padding-top: 22px; }
+  .say h2 { font-size: clamp(30px, 2.7vw, 46px); }
+  /* sticks by its bottom edge when it is taller than the window, so the charts stay beside the sliders */
+  .col { align-self: stretch; }
+  .argue { position: sticky; top: min(92px, calc(100vh - var(--ah, 800px) - 14px)); }
+  .fig { margin-top: 18px; }
+  .inputs { margin-top: 0; padding-top: 20px; }
+  .inputs .group { margin-top: 11px; }
+  .ctl { grid-template-columns: minmax(0, 1.5fr) minmax(110px, 1fr) 116px; padding: 4px 0; column-gap: 16px; }
+  .ctl label { font-size: 14.5px; }
+  .ctl .hint { font-size: 12.5px; }
+  .ctl input[type=range] { grid-column: 2; grid-row: 1 / span 2; }
+  .num { grid-column: 3; }
+  .under { grid-column: 1; margin-top: 56px; }
+  .held { grid-column: 2; margin-top: 56px; }
+  .rk li { display: grid; grid-template-columns: 210px 1fr; align-items: center; padding: 3px 0; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media print {
+  @page { size: letter portrait; margin: 9mm 11mm; }
+  body { font-size: 11px; line-height: 1.35; --paper: #fff; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .acts, .strip, .grip, input[type=range], .ctl .base button, .pick, .grp-hint, #status, .under > .sub:not(.rknote), .ctl .what, .ctl .hint [id^="cnt"] { display: none !important; }
+  .top { display: block; position: static; border-bottom: 2px solid var(--ink); padding: 0 0 6px; }
+  .head { display: block; padding: 0; }
+  h1 { padding: 0; font-size: 12px; }
+  h1 b { display: inline; font-size: 14px; }
+  .figs { position: static; border: 0; padding: 5px 0 0; }
+  .figs dl { justify-content: space-between; gap: 20px; }
+  .figs dd.v { font-size: 25px; }
+  .figs dt, .figs .d { font-size: 11px; }
+  .figs .short { display: none; }
+  .figs .long { display: inline; }
+  .figs .d:empty { display: none; }
+  .main { display: grid; grid-template-columns: 1.15fr 1fr; column-gap: 26px; padding: 0; }
+  .col, .inputs { grid-column: 1 / -1; }
+  .argue { position: static; }
+  .say { padding-top: 10px; }
+  .say h2 { font-size: 19px; }
+  .say p { margin-top: 3px; max-width: none; }
+  .fig { margin-top: 9px; break-inside: avoid; }
+  h3 { font-size: 13px; }
+  .sub, .tally, .key, .held p { font-size: 11px; max-width: none; }
+  #crowd { margin-top: 5px; }
+  .tally { margin-top: 4px; }
+  #beNote { margin-top: 2px; }
+  .inputs { margin-top: 10px; padding: 0; }
+  .inputs > .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 22px; }
+  .inputs .group { margin-top: 0; }
+  .group > .gh { padding-bottom: 2px; }
+  .ctl { grid-template-columns: auto 1fr auto; padding: 2px 0; column-gap: 6px; }
+  .ctl label { font-size: 11px; }
+  .ctl .hint { grid-column: 2; font-size: 10px; }
+  .ctl:is([data-key="fixed"], [data-key="build"], [data-key="cac"]) .hint { grid-column: 1 / 3; grid-row: 2; }
+  .ctl label { white-space: nowrap; }
+  .num { grid-column: 3; grid-row: 1; font-size: 12px; padding: 0 2px; border: 0; min-width: 0; }
+  .num .suf { font-size: 11px; }
+  #mixnote { font-size: 10px; min-height: 0; padding: 0; }
+  .under { grid-column: 1; margin-top: 10px; break-inside: avoid; }
+  .rk { margin-top: 3px; }
+  .rk li { display: grid; grid-template-columns: 118px 1fr; align-items: center; padding: 0; break-inside: avoid; border: 0; }
+  .rk button { font-size: 10px; line-height: 1.15; padding: 1px 0; }
+  .plot { height: 15px; margin: 0 66px; }
+  .plot::before { top: 0; bottom: 0; }
+  .plot i { top: 3px; height: 9px; }
+  .plot span { font-size: 10px; line-height: 15px; top: 0; }
+  .plot span em { font-size: 9px; }
+  .rknote { margin-top: 3px; }
+  .held { grid-column: 2; margin-top: 10px; break-inside: avoid; }
+  table { font-size: 11px; margin: 2px 0 4px; }
+  th, td { padding-top: 1px; padding-bottom: 1px; }
+  thead th { font-size: 11px; }
+  footer { margin-top: 8px; padding: 5px 0 0; font-size: 10px; gap: 2px 24px; }
+  .printonly { display: block; margin-top: 6px !important; word-break: break-all; }
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <header class="head">
+    <h1><b>TrustLayer</b> pricing model</h1>
+    <div class="acts">
+      <button id="resetBtn" type="button" disabled>Reset</button>
+      <button id="linkBtn" type="button">Copy link</button>
+      <button id="printBtn" type="button">Print</button>
+    </div>
+  </header>
+  <section class="figs" aria-label="Results">
+    <dl>
+      <div><dt><span class="long">annual recurring revenue</span><span class="short">ARR</span></dt><dd class="v"><span id="o_arr">$21.3M</span></dd><dd class="d" id="d_arr"></dd></div>
+      <div><dt>margin</dt><dd class="v"><span id="o_gm">57%</span></dd><dd class="d" id="d_gm"></dd></div>
+      <div><dt><span class="long">customers to break even</span><span class="short">to break even</span></dt><dd class="v"><span id="o_be">14</span></dd><dd class="d" id="d_be"></dd></div>
+      <div><dt>CAC payback</dt><dd class="v"><span id="o_pb">1.4<small>mo</small></span></dd><dd class="d" id="d_pb"></dd></div>
+    </dl>
+    <svg class="strip" id="strip" aria-hidden="true"></svg>
+  </section>
+</div>
+<p class="sr" id="live" role="status"></p>
+
+<main class="main">
+  <div class="col"><div class="argue" id="argue">
+    <div class="say">
+      <h2 id="claim">14 customers cover the fixed costs. The plan assumes 100.</h2>
+      <p>TrustLayer prices each word by how much human care it gets: AI only, AI plus human review, or certified. <span id="status">This is the base case from the pitch. <b>Change anything you doubt:</b> move a slider, or drag a price or cost on the chart.</span></p>
+      <noscript><p><b>The figures here are the base case. Turn on JavaScript to change them and see the charts.</b></p></noscript>
+    </div>
+
+    <figure class="fig">
+      <figcaption class="cap">
+        <h3>An average customer, one year</h3>
+        <div class="key"><span><svg viewBox="0 0 18 14"><rect width="18" height="14" fill="url(#g2)"/></svg>direct cost</span><span><svg viewBox="0 0 18 14"><rect width="18" height="14" fill="#2440C4"/></svg>left over</span></div>
+      </figcaption>
+      <p class="sub" id="oneNote"></p>
+      <svg id="stair" role="img" aria-label="Price and direct cost per word for each risk tier"></svg>
+    </figure>
+
+    <figure class="fig">
+      <figcaption><h3 id="crowdHead">All 100 customers</h3></figcaption>
+      <svg id="crowd" role="img" aria-label="Customers needed to cover fixed costs and the build"></svg>
+      <div class="tally" id="tally"></div>
+      <p class="sub" id="beNote"></p>
+    </figure>
+  </div></div>
+
+  <section class="inputs" aria-label="Assumptions">
+    <p class="sub grp-hint">Grouped by how far a 20% change moves break-even or revenue in the base case. The tick on each slider marks the pitch number.</p>
+    <div class="grid">
+      <div class="group" role="group" aria-label="Attack these first">
+        <div class="gh"><h3>Attack these first</h3></div>
+        <div class="ctl" data-key="customers">
+          <label for="customers">Paying customers</label>
+          <span class="hint"><span class="what">at steady state</span><span class="base"></span></span>
+          <span class="num"><input id="customers" class="w3" type="text" inputmode="numeric" autocomplete="off" data-min="1" data-max="400" value="100" style="width:3.15ch"></span>
+          <input type="range" min="1" max="400" step="1" value="100" data-for="customers" aria-label="Paying customers slider">
+        </div>
+        <div class="ctl" data-key="fixed">
+          <label for="fixed">Annual fixed cost</label>
+          <span class="hint"><span class="what">team, compliance, hosting</span><span class="base"></span></span>
+          <span class="num"><span>$</span><input id="fixed" class="w9" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="20000000" value="1,700,000" style="width:8.15ch"></span>
+          <input type="range" min="0" max="6000000" step="50000" value="1700000" data-for="fixed" aria-label="Annual fixed cost slider">
+        </div>
+        <div class="ctl" data-key="p3">
+          <label for="p3">Certified price per word</label>
+          <span class="hint"><span class="what">human, signed TrustCertificate</span><span class="base"></span></span>
+          <span class="num"><span>$</span><input id="p3" class="w5" type="text" inputmode="decimal" autocomplete="off" data-min="0" data-max="2" value="0.34" style="width:3.65ch"></span>
+          <input type="range" min="0" max="0.8" step="0.005" value="0.34" data-for="p3" aria-label="Certified price per word slider">
+        </div>
+        <div class="ctl" data-key="p2">
+          <label for="p2">Reviewed price per word</label>
+          <span class="hint"><span class="what">a linguist checks the AI output</span><span class="base"></span></span>
+          <span class="num"><span>$</span><input id="p2" class="w5" type="text" inputmode="decimal" autocomplete="off" data-min="0" data-max="1" value="0.16" style="width:3.65ch"></span>
+          <input type="range" min="0" max="0.5" step="0.005" value="0.16" data-for="p2" aria-label="Reviewed price per word slider">
+        </div>
+      </div>
+      <div class="group" role="group" aria-label="Then these">
+        <div class="gh"><h3>Then these</h3></div>
+        <div class="ctl" data-key="c3">
+          <label for="c3">Certified cost per word</label>
+          <span class="hint"><span class="what">human translation and sign-off</span><span class="base"></span></span>
+          <span class="num"><span>$</span><input id="c3" class="w5" type="text" inputmode="decimal" autocomplete="off" data-min="0" data-max="2" value="0.18" style="width:3.65ch"></span>
+          <input type="range" min="0" max="0.8" step="0.005" value="0.18" data-for="c3" aria-label="Certified cost per word slider">
+        </div>
+        <div class="ctl" data-key="c2">
+          <label for="c2">Reviewed cost per word</label>
+          <span class="hint"><span class="what">linguist time at review speed</span><span class="base"></span></span>
+          <span class="num"><span>$</span><input id="c2" class="w5" type="text" inputmode="decimal" autocomplete="off" data-min="0" data-max="1" value="0.075" style="width:4.65ch"></span>
+          <input type="range" min="0" max="0.5" step="0.005" value="0.075" data-for="c2" aria-label="Reviewed cost per word slider">
+        </div>
+        <div class="ctl" data-key="p1">
+          <label for="p1">AI only price per word</label>
+          <span class="hint"><span class="what">low-risk, machine translated</span><span class="base"></span></span>
+          <span class="num"><span>$</span><input id="p1" class="w5" type="text" inputmode="decimal" autocomplete="off" data-min="0" data-max="1" value="0.08" style="width:3.65ch"></span>
+          <input type="range" min="0" max="0.5" step="0.005" value="0.08" data-for="p1" aria-label="AI only price per word slider">
+        </div>
+      </div>
+      <div class="group" role="group" aria-label="These barely move it">
+        <div class="gh"><h3>These barely move it</h3></div>
+        <div class="ctl" data-key="c1">
+          <label for="c1">AI only cost per word</label>
+          <span class="hint"><span class="what">compute and QA sampling</span><span class="base"></span></span>
+          <span class="num"><span>$</span><input id="c1" class="w5" type="text" inputmode="decimal" autocomplete="off" data-min="0" data-max="1" value="0.025" style="width:4.65ch"></span>
+          <input type="range" min="0" max="0.5" step="0.005" value="0.025" data-for="c1" aria-label="AI only cost per word slider">
+        </div>
+        <div class="ctl" data-key="build">
+          <label for="build">One-time platform build</label>
+          <span class="hint"><span class="what">repaid after break-even</span><span class="base"></span></span>
+          <span class="num"><span>$</span><input id="build" class="w9" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="20000000" value="1,200,000" style="width:8.15ch"></span>
+          <input type="range" min="0" max="5000000" step="50000" value="1200000" data-for="build" aria-label="One-time platform build slider">
+        </div>
+        <div class="ctl" data-key="cac">
+          <label for="cac">Cost to acquire a customer</label>
+          <span class="hint"><span class="what">sales, pilot, onboarding</span><span class="base"></span></span>
+          <span class="num"><span>$</span><input id="cac" class="w9" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="1000000" value="14,500" style="width:5.65ch"></span>
+          <input type="range" min="0" max="100000" step="500" value="14500" data-for="cac" aria-label="Cost to acquire a customer slider">
+        </div>
+        <div class="ctl" data-key="mix_llf">
+          <label for="mix_llf">Large law firms<span class="sr"> share of customers</span></label>
+          <span class="hint"><span id="cnt_llf"></span> <span class="base"></span></span>
+          <span class="num"><input id="mix_llf" class="w3" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="100" value="30" style="width:2.15ch"><span class="suf">%</span></span>
+          <input type="range" min="0" max="100" step="1" value="30" data-for="mix_llf" aria-label="Large law firms share of customers slider">
+        </div>
+        <div class="ctl" data-key="mix_frfi">
+          <label for="mix_frfi">Banks and insurers<span class="sr"> share of customers</span></label>
+          <span class="hint"><span id="cnt_frfi"></span> <span class="base"></span></span>
+          <span class="num"><input id="mix_frfi" class="w3" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="100" value="50" style="width:2.15ch"><span class="suf">%</span></span>
+          <input type="range" min="0" max="100" step="1" value="50" data-for="mix_frfi" aria-label="Banks and insurers share of customers slider">
+        </div>
+        <div class="ctl" data-key="mix_sra">
+          <label for="mix_sra">Mid-market SaaS<span class="sr"> share of customers</span></label>
+          <span class="hint"><span id="cnt_sra"></span> <span class="base"></span></span>
+          <span class="num"><input id="mix_sra" class="w3" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="100" value="20" style="width:2.15ch"><span class="suf">%</span></span>
+          <input type="range" min="0" max="100" step="1" value="20" data-for="mix_sra" aria-label="Mid-market SaaS share of customers slider">
+        </div>
+        <p id="mixnote" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="under" aria-labelledby="rkHead">
+    <h3 id="rkHead">What a 20% change does</h3>
+    <p class="sub">Each assumption moved 20% down and 20% up from where you have it now, everything else held still.</p>
+    <fieldset class="pick"><legend class="sr">Rank by effect on</legend>
+      <label><input type="radio" name="out" value="be" checked>Break-even</label>
+      <label><input type="radio" name="out" value="gm">Margin</label>
+      <label><input type="radio" name="out" value="arr">ARR</label>
+      <label><input type="radio" name="out" value="pb">CAC payback</label>
+    </fieldset>
+    <ol class="rk" id="rank"></ol>
+    <p class="sub rknote" id="rankNote"></p>
+  </section>
+
+  <section class="held" aria-labelledby="heldHead">
+    <h3 id="heldHead">Held fixed in every scenario</h3>
+    <table>
+      <thead><tr><th scope="col">Segment</th><th scope="col">Words a year</th><th scope="col">Tier use, %</th><th scope="col">Retainer</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Large law firms</th><td>1,500,000</td><td>10 / 50 / 40</td><td>$35,000</td></tr>
+        <tr><th scope="row">Banks and insurers</th><td>1,000,000</td><td>40 / 45 / 15</td><td>$18,000</td></tr>
+        <tr><th scope="row">Mid-market SaaS</th><td>600,000</td><td>65 / 30 / 5</td><td>$8,000</td></tr>
+      </tbody>
+    </table>
+    <p>Tier use is the share of words at AI only, reviewed and certified. Revenue per customer is words times the blended price, plus the platform retainer. Margin is contribution over revenue. Break-even is annual fixed cost divided by contribution per customer. Payback is acquisition cost divided by monthly contribution.</p>
+    <p class="printonly" id="printUrl"></p>
+  </section>
+</main>
+
+<footer>
+  <p>TrustLayer, Nortam, The Boardroom 2026</p>
+  <p>Built by <a href="https://idontreallyknow-20.github.io" rel="author">Joseph Leung</a> (Joseph Wah Sing Leung), a student founder in Richmond Hill, Ontario. Also the writer of the <a href="https://dailybriefhq.com">Daily Brief HQ</a> newsletter and the maker of <a href="https://nerfchess.com">NerfChess</a>.</p>
+</footer>
+
+<noscript><style>.fig, .under, .acts, .grp-hint, input[type=range], #status { display: none !important; }</style></noscript>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"><pattern id="g1" width="36" height="7" patternUnits="userSpaceOnUse"><path d="M-2.25 -7.84L0.00 -7.00L2.25 -6.16L4.50 -5.44L6.75 -4.97L9.00 -4.80L11.25 -4.97L13.50 -5.44L15.75 -6.16L18.00 -7.00L20.25 -7.84L22.50 -8.56L24.75 -9.03L27.00 -9.20L29.25 -9.03L31.50 -8.56L33.75 -7.84L36.00 -7.00L38.25 -6.16M-2.25 -0.84L0.00 0.00L2.25 0.84L4.50 1.56L6.75 2.03L9.00 2.20L11.25 2.03L13.50 1.56L15.75 0.84L18.00 0.00L20.25 -0.84L22.50 -1.56L24.75 -2.03L27.00 -2.20L29.25 -2.03L31.50 -1.56L33.75 -0.84L36.00 -0.00L38.25 0.84M-2.25 6.16L0.00 7.00L2.25 7.84L4.50 8.56L6.75 9.03L9.00 9.20L11.25 9.03L13.50 8.56L15.75 7.84L18.00 7.00L20.25 6.16L22.50 5.44L24.75 4.97L27.00 4.80L29.25 4.97L31.50 5.44L33.75 6.16L36.00 7.00L38.25 7.84M-2.25 13.16L0.00 14.00L2.25 14.84L4.50 15.56L6.75 16.03L9.00 16.20L11.25 16.03L13.50 15.56L15.75 14.84L18.00 14.00L20.25 13.16L22.50 12.44L24.75 11.97L27.00 11.80L29.25 11.97L31.50 12.44L33.75 13.16L36.00 14.00L38.25 14.84" fill="none" stroke="#2440C4" stroke-width="1"/></pattern><path id="wg1" d="M-2.25 -0.84L0.00 0.00L2.25 0.84L4.50 1.56L6.75 2.03L9.00 2.20L11.25 2.03L13.50 1.56L15.75 0.84L18.00 0.00L20.25 -0.84L22.50 -1.56L24.75 -2.03L27.00 -2.20L29.25 -2.03L31.50 -1.56L33.75 -0.84L36.00 -0.00L38.25 0.84" fill="none" stroke="#2440C4" stroke-width="1"/><pattern id="g2" width="36" height="8" patternUnits="userSpaceOnUse"><path d="M-2.25 -9.38L0.00 -8.00L2.25 -6.62L4.50 -5.45L6.75 -4.67L9.00 -4.40L11.25 -4.67L13.50 -5.45L15.75 -6.62L18.00 -8.00L20.25 -9.38L22.50 -10.55L24.75 -11.33L27.00 -11.60L29.25 -11.33L31.50 -10.55L33.75 -9.38L36.00 -8.00L38.25 -6.62M-2.25 -6.62L0.00 -8.00L2.25 -9.38L4.50 -10.55L6.75 -11.33L9.00 -11.60L11.25 -11.33L13.50 -10.55L15.75 -9.38L18.00 -8.00L20.25 -6.62L22.50 -5.45L24.75 -4.67L27.00 -4.40L29.25 -4.67L31.50 -5.45L33.75 -6.62L36.00 -8.00L38.25 -9.38M-2.25 -1.38L0.00 0.00L2.25 1.38L4.50 2.55L6.75 3.33L9.00 3.60L11.25 3.33L13.50 2.55L15.75 1.38L18.00 0.00L20.25 -1.38L22.50 -2.55L24.75 -3.33L27.00 -3.60L29.25 -3.33L31.50 -2.55L33.75 -1.38L36.00 -0.00L38.25 1.38M-2.25 1.38L0.00 0.00L2.25 -1.38L4.50 -2.55L6.75 -3.33L9.00 -3.60L11.25 -3.33L13.50 -2.55L15.75 -1.38L18.00 -0.00L20.25 1.38L22.50 2.55L24.75 3.33L27.00 3.60L29.25 3.33L31.50 2.55L33.75 1.38L36.00 0.00L38.25 -1.38M-2.25 6.62L0.00 8.00L2.25 9.38L4.50 10.55L6.75 11.33L9.00 11.60L11.25 11.33L13.50 10.55L15.75 9.38L18.00 8.00L20.25 6.62L22.50 5.45L24.75 4.67L27.00 4.40L29.25 4.67L31.50 5.45L33.75 6.62L36.00 8.00L38.25 9.38M-2.25 9.38L0.00 8.00L2.25 6.62L4.50 5.45L6.75 4.67L9.00 4.40L11.25 4.67L13.50 5.45L15.75 6.62L18.00 8.00L20.25 9.38L22.50 10.55L24.75 11.33L27.00 11.60L29.25 11.33L31.50 10.55L33.75 9.38L36.00 8.00L38.25 6.62M-2.25 14.62L0.00 16.00L2.25 17.38L4.50 18.55L6.75 19.33L9.00 19.60L11.25 19.33L13.50 18.55L15.75 17.38L18.00 16.00L20.25 14.62L22.50 13.45L24.75 12.67L27.00 12.40L29.25 12.67L31.50 13.45L33.75 14.62L36.00 16.00L38.25 17.38M-2.25 17.38L0.00 16.00L2.25 14.62L4.50 13.45L6.75 12.67L9.00 12.40L11.25 12.67L13.50 13.45L15.75 14.62L18.00 16.00L20.25 17.38L22.50 18.55L24.75 19.33L27.00 19.60L29.25 19.33L31.50 18.55L33.75 17.38L36.00 16.00L38.25 14.62" fill="none" stroke="#2440C4" stroke-width="0.95"/></pattern><path id="wg2" d="M-2.25 -1.38L0.00 0.00L2.25 1.38L4.50 2.55L6.75 3.33L9.00 3.60L11.25 3.33L13.50 2.55L15.75 1.38L18.00 0.00L20.25 -1.38L22.50 -2.55L24.75 -3.33L27.00 -3.60L29.25 -3.33L31.50 -2.55L33.75 -1.38L36.00 -0.00L38.25 1.38M-2.25 1.38L0.00 0.00L2.25 -1.38L4.50 -2.55L6.75 -3.33L9.00 -3.60L11.25 -3.33L13.50 -2.55L15.75 -1.38L18.00 -0.00L20.25 1.38L22.50 2.55L24.75 3.33L27.00 3.60L29.25 3.33L31.50 2.55L33.75 1.38L36.00 0.00L38.25 -1.38" fill="none" stroke="#2440C4" stroke-width="0.95"/><pattern id="g3" width="36" height="9" patternUnits="userSpaceOnUse"><path d="M-2.25 -11.68L0.00 -9.00L2.25 -6.32L4.50 -4.05L6.75 -2.53L9.00 -2.00L11.25 -2.53L13.50 -4.05L15.75 -6.32L18.00 -9.00L20.25 -11.68L22.50 -13.95L24.75 -15.47L27.00 -16.00L29.25 -15.47L31.50 -13.95L33.75 -11.68L36.00 -9.00L38.25 -6.32M-2.25 -2.53L0.00 -2.00L2.25 -2.53L4.50 -4.05L6.75 -6.32L9.00 -9.00L11.25 -11.68L13.50 -13.95L15.75 -15.47L18.00 -16.00L20.25 -15.47L22.50 -13.95L24.75 -11.68L27.00 -9.00L29.25 -6.32L31.50 -4.05L33.75 -2.53L36.00 -2.00L38.25 -2.53M-2.25 -6.32L0.00 -9.00L2.25 -11.68L4.50 -13.95L6.75 -15.47L9.00 -16.00L11.25 -15.47L13.50 -13.95L15.75 -11.68L18.00 -9.00L20.25 -6.32L22.50 -4.05L24.75 -2.53L27.00 -2.00L29.25 -2.53L31.50 -4.05L33.75 -6.32L36.00 -9.00L38.25 -11.68M-2.25 -15.47L0.00 -16.00L2.25 -15.47L4.50 -13.95L6.75 -11.68L9.00 -9.00L11.25 -6.32L13.50 -4.05L15.75 -2.53L18.00 -2.00L20.25 -2.53L22.50 -4.05L24.75 -6.32L27.00 -9.00L29.25 -11.68L31.50 -13.95L33.75 -15.47L36.00 -16.00L38.25 -15.47M-2.25 -2.68L0.00 0.00L2.25 2.68L4.50 4.95L6.75 6.47L9.00 7.00L11.25 6.47L13.50 4.95L15.75 2.68L18.00 0.00L20.25 -2.68L22.50 -4.95L24.75 -6.47L27.00 -7.00L29.25 -6.47L31.50 -4.95L33.75 -2.68L36.00 -0.00L38.25 2.68M-2.25 6.47L0.00 7.00L2.25 6.47L4.50 4.95L6.75 2.68L9.00 0.00L11.25 -2.68L13.50 -4.95L15.75 -6.47L18.00 -7.00L20.25 -6.47L22.50 -4.95L24.75 -2.68L27.00 -0.00L29.25 2.68L31.50 4.95L33.75 6.47L36.00 7.00L38.25 6.47M-2.25 2.68L0.00 0.00L2.25 -2.68L4.50 -4.95L6.75 -6.47L9.00 -7.00L11.25 -6.47L13.50 -4.95L15.75 -2.68L18.00 -0.00L20.25 2.68L22.50 4.95L24.75 6.47L27.00 7.00L29.25 6.47L31.50 4.95L33.75 2.68L36.00 0.00L38.25 -2.68M-2.25 -6.47L0.00 -7.00L2.25 -6.47L4.50 -4.95L6.75 -2.68L9.00 -0.00L11.25 2.68L13.50 4.95L15.75 6.47L18.00 7.00L20.25 6.47L22.50 4.95L24.75 2.68L27.00 0.00L29.25 -2.68L31.50 -4.95L33.75 -6.47L36.00 -7.00L38.25 -6.47M-2.25 6.32L0.00 9.00L2.25 11.68L4.50 13.95L6.75 15.47L9.00 16.00L11.25 15.47L13.50 13.95L15.75 11.68L18.00 9.00L20.25 6.32L22.50 4.05L24.75 2.53L27.00 2.00L29.25 2.53L31.50 4.05L33.75 6.32L36.00 9.00L38.25 11.68M-2.25 15.47L0.00 16.00L2.25 15.47L4.50 13.95L6.75 11.68L9.00 9.00L11.25 6.32L13.50 4.05L15.75 2.53L18.00 2.00L20.25 2.53L22.50 4.05L24.75 6.32L27.00 9.00L29.25 11.68L31.50 13.95L33.75 15.47L36.00 16.00L38.25 15.47M-2.25 11.68L0.00 9.00L2.25 6.32L4.50 4.05L6.75 2.53L9.00 2.00L11.25 2.53L13.50 4.05L15.75 6.32L18.00 9.00L20.25 11.68L22.50 13.95L24.75 15.47L27.00 16.00L29.25 15.47L31.50 13.95L33.75 11.68L36.00 9.00L38.25 6.32M-2.25 2.53L0.00 2.00L2.25 2.53L4.50 4.05L6.75 6.32L9.00 9.00L11.25 11.68L13.50 13.95L15.75 15.47L18.00 16.00L20.25 15.47L22.50 13.95L24.75 11.68L27.00 9.00L29.25 6.32L31.50 4.05L33.75 2.53L36.00 2.00L38.25 2.53M-2.25 15.32L0.00 18.00L2.25 20.68L4.50 22.95L6.75 24.47L9.00 25.00L11.25 24.47L13.50 22.95L15.75 20.68L18.00 18.00L20.25 15.32L22.50 13.05L24.75 11.53L27.00 11.00L29.25 11.53L31.50 13.05L33.75 15.32L36.00 18.00L38.25 20.68M-2.25 24.47L0.00 25.00L2.25 24.47L4.50 22.95L6.75 20.68L9.00 18.00L11.25 15.32L13.50 13.05L15.75 11.53L18.00 11.00L20.25 11.53L22.50 13.05L24.75 15.32L27.00 18.00L29.25 20.68L31.50 22.95L33.75 24.47L36.00 25.00L38.25 24.47M-2.25 20.68L0.00 18.00L2.25 15.32L4.50 13.05L6.75 11.53L9.00 11.00L11.25 11.53L13.50 13.05L15.75 15.32L18.00 18.00L20.25 20.68L22.50 22.95L24.75 24.47L27.00 25.00L29.25 24.47L31.50 22.95L33.75 20.68L36.00 18.00L38.25 15.32M-2.25 11.53L0.00 11.00L2.25 11.53L4.50 13.05L6.75 15.32L9.00 18.00L11.25 20.68L13.50 22.95L15.75 24.47L18.00 25.00L20.25 24.47L22.50 22.95L24.75 20.68L27.00 18.00L29.25 15.32L31.50 13.05L33.75 11.53L36.00 11.00L38.25 11.53" fill="none" stroke="#2440C4" stroke-width="0.8"/></pattern><path id="wg3" d="M-2.25 -2.68L0.00 0.00L2.25 2.68L4.50 4.95L6.75 6.47L9.00 7.00L11.25 6.47L13.50 4.95L15.75 2.68L18.00 0.00L20.25 -2.68L22.50 -4.95L24.75 -6.47L27.00 -7.00L29.25 -6.47L31.50 -4.95L33.75 -2.68L36.00 -0.00L38.25 2.68M-2.25 6.47L0.00 7.00L2.25 6.47L4.50 4.95L6.75 2.68L9.00 0.00L11.25 -2.68L13.50 -4.95L15.75 -6.47L18.00 -7.00L20.25 -6.47L22.50 -4.95L24.75 -2.68L27.00 -0.00L29.25 2.68L31.50 4.95L33.75 6.47L36.00 7.00L38.25 6.47M-2.25 2.68L0.00 0.00L2.25 -2.68L4.50 -4.95L6.75 -6.47L9.00 -7.00L11.25 -6.47L13.50 -4.95L15.75 -2.68L18.00 -0.00L20.25 2.68L22.50 4.95L24.75 6.47L27.00 7.00L29.25 6.47L31.50 4.95L33.75 2.68L36.00 0.00L38.25 -2.68M-2.25 -6.47L0.00 -7.00L2.25 -6.47L4.50 -4.95L6.75 -2.68L9.00 -0.00L11.25 2.68L13.50 4.95L15.75 6.47L18.00 7.00L20.25 6.47L22.50 4.95L24.75 2.68L27.00 0.00L29.25 -2.68L31.50 -4.95L33.75 -6.47L36.00 -7.00L38.25 -6.47" fill="none" stroke="#2440C4" stroke-width="0.8"/><pattern id="r1" width="36" height="7" patternUnits="userSpaceOnUse"><path d="M-2.25 -7.84L0.00 -7.00L2.25 -6.16L4.50 -5.44L6.75 -4.97L9.00 -4.80L11.25 -4.97L13.50 -5.44L15.75 -6.16L18.00 -7.00L20.25 -7.84L22.50 -8.56L24.75 -9.03L27.00 -9.20L29.25 -9.03L31.50 -8.56L33.75 -7.84L36.00 -7.00L38.25 -6.16M-2.25 -0.84L0.00 0.00L2.25 0.84L4.50 1.56L6.75 2.03L9.00 2.20L11.25 2.03L13.50 1.56L15.75 0.84L18.00 0.00L20.25 -0.84L22.50 -1.56L24.75 -2.03L27.00 -2.20L29.25 -2.03L31.50 -1.56L33.75 -0.84L36.00 -0.00L38.25 0.84M-2.25 6.16L0.00 7.00L2.25 7.84L4.50 8.56L6.75 9.03L9.00 9.20L11.25 9.03L13.50 8.56L15.75 7.84L18.00 7.00L20.25 6.16L22.50 5.44L24.75 4.97L27.00 4.80L29.25 4.97L31.50 5.44L33.75 6.16L36.00 7.00L38.25 7.84M-2.25 13.16L0.00 14.00L2.25 14.84L4.50 15.56L6.75 16.03L9.00 16.20L11.25 16.03L13.50 15.56L15.75 14.84L18.00 14.00L20.25 13.16L22.50 12.44L24.75 11.97L27.00 11.80L29.25 11.97L31.50 12.44L33.75 13.16L36.00 14.00L38.25 14.84" fill="none" stroke="#B8172F" stroke-width="1"/></pattern><path id="wr1" d="M-2.25 -0.84L0.00 0.00L2.25 0.84L4.50 1.56L6.75 2.03L9.00 2.20L11.25 2.03L13.50 1.56L15.75 0.84L18.00 0.00L20.25 -0.84L22.50 -1.56L24.75 -2.03L27.00 -2.20L29.25 -2.03L31.50 -1.56L33.75 -0.84L36.00 -0.00L38.25 0.84" fill="none" stroke="#B8172F" stroke-width="1"/><pattern id="r2" width="36" height="8" patternUnits="userSpaceOnUse"><path d="M-2.25 -9.38L0.00 -8.00L2.25 -6.62L4.50 -5.45L6.75 -4.67L9.00 -4.40L11.25 -4.67L13.50 -5.45L15.75 -6.62L18.00 -8.00L20.25 -9.38L22.50 -10.55L24.75 -11.33L27.00 -11.60L29.25 -11.33L31.50 -10.55L33.75 -9.38L36.00 -8.00L38.25 -6.62M-2.25 -6.62L0.00 -8.00L2.25 -9.38L4.50 -10.55L6.75 -11.33L9.00 -11.60L11.25 -11.33L13.50 -10.55L15.75 -9.38L18.00 -8.00L20.25 -6.62L22.50 -5.45L24.75 -4.67L27.00 -4.40L29.25 -4.67L31.50 -5.45L33.75 -6.62L36.00 -8.00L38.25 -9.38M-2.25 -1.38L0.00 0.00L2.25 1.38L4.50 2.55L6.75 3.33L9.00 3.60L11.25 3.33L13.50 2.55L15.75 1.38L18.00 0.00L20.25 -1.38L22.50 -2.55L24.75 -3.33L27.00 -3.60L29.25 -3.33L31.50 -2.55L33.75 -1.38L36.00 -0.00L38.25 1.38M-2.25 1.38L0.00 0.00L2.25 -1.38L4.50 -2.55L6.75 -3.33L9.00 -3.60L11.25 -3.33L13.50 -2.55L15.75 -1.38L18.00 -0.00L20.25 1.38L22.50 2.55L24.75 3.33L27.00 3.60L29.25 3.33L31.50 2.55L33.75 1.38L36.00 0.00L38.25 -1.38M-2.25 6.62L0.00 8.00L2.25 9.38L4.50 10.55L6.75 11.33L9.00 11.60L11.25 11.33L13.50 10.55L15.75 9.38L18.00 8.00L20.25 6.62L22.50 5.45L24.75 4.67L27.00 4.40L29.25 4.67L31.50 5.45L33.75 6.62L36.00 8.00L38.25 9.38M-2.25 9.38L0.00 8.00L2.25 6.62L4.50 5.45L6.75 4.67L9.00 4.40L11.25 4.67L13.50 5.45L15.75 6.62L18.00 8.00L20.25 9.38L22.50 10.55L24.75 11.33L27.00 11.60L29.25 11.33L31.50 10.55L33.75 9.38L36.00 8.00L38.25 6.62M-2.25 14.62L0.00 16.00L2.25 17.38L4.50 18.55L6.75 19.33L9.00 19.60L11.25 19.33L13.50 18.55L15.75 17.38L18.00 16.00L20.25 14.62L22.50 13.45L24.75 12.67L27.00 12.40L29.25 12.67L31.50 13.45L33.75 14.62L36.00 16.00L38.25 17.38M-2.25 17.38L0.00 16.00L2.25 14.62L4.50 13.45L6.75 12.67L9.00 12.40L11.25 12.67L13.50 13.45L15.75 14.62L18.00 16.00L20.25 17.38L22.50 18.55L24.75 19.33L27.00 19.60L29.25 19.33L31.50 18.55L33.75 17.38L36.00 16.00L38.25 14.62" fill="none" stroke="#B8172F" stroke-width="0.95"/></pattern><path id="wr2" d="M-2.25 -1.38L0.00 0.00L2.25 1.38L4.50 2.55L6.75 3.33L9.00 3.60L11.25 3.33L13.50 2.55L15.75 1.38L18.00 0.00L20.25 -1.38L22.50 -2.55L24.75 -3.33L27.00 -3.60L29.25 -3.33L31.50 -2.55L33.75 -1.38L36.00 -0.00L38.25 1.38M-2.25 1.38L0.00 0.00L2.25 -1.38L4.50 -2.55L6.75 -3.33L9.00 -3.60L11.25 -3.33L13.50 -2.55L15.75 -1.38L18.00 -0.00L20.25 1.38L22.50 2.55L24.75 3.33L27.00 3.60L29.25 3.33L31.50 2.55L33.75 1.38L36.00 0.00L38.25 -1.38" fill="none" stroke="#B8172F" stroke-width="0.95"/><pattern id="r3" width="36" height="9" patternUnits="userSpaceOnUse"><path d="M-2.25 -11.68L0.00 -9.00L2.25 -6.32L4.50 -4.05L6.75 -2.53L9.00 -2.00L11.25 -2.53L13.50 -4.05L15.75 -6.32L18.00 -9.00L20.25 -11.68L22.50 -13.95L24.75 -15.47L27.00 -16.00L29.25 -15.47L31.50 -13.95L33.75 -11.68L36.00 -9.00L38.25 -6.32M-2.25 -2.53L0.00 -2.00L2.25 -2.53L4.50 -4.05L6.75 -6.32L9.00 -9.00L11.25 -11.68L13.50 -13.95L15.75 -15.47L18.00 -16.00L20.25 -15.47L22.50 -13.95L24.75 -11.68L27.00 -9.00L29.25 -6.32L31.50 -4.05L33.75 -2.53L36.00 -2.00L38.25 -2.53M-2.25 -6.32L0.00 -9.00L2.25 -11.68L4.50 -13.95L6.75 -15.47L9.00 -16.00L11.25 -15.47L13.50 -13.95L15.75 -11.68L18.00 -9.00L20.25 -6.32L22.50 -4.05L24.75 -2.53L27.00 -2.00L29.25 -2.53L31.50 -4.05L33.75 -6.32L36.00 -9.00L38.25 -11.68M-2.25 -15.47L0.00 -16.00L2.25 -15.47L4.50 -13.95L6.75 -11.68L9.00 -9.00L11.25 -6.32L13.50 -4.05L15.75 -2.53L18.00 -2.00L20.25 -2.53L22.50 -4.05L24.75 -6.32L27.00 -9.00L29.25 -11.68L31.50 -13.95L33.75 -15.47L36.00 -16.00L38.25 -15.47M-2.25 -2.68L0.00 0.00L2.25 2.68L4.50 4.95L6.75 6.47L9.00 7.00L11.25 6.47L13.50 4.95L15.75 2.68L18.00 0.00L20.25 -2.68L22.50 -4.95L24.75 -6.47L27.00 -7.00L29.25 -6.47L31.50 -4.95L33.75 -2.68L36.00 -0.00L38.25 2.68M-2.25 6.47L0.00 7.00L2.25 6.47L4.50 4.95L6.75 2.68L9.00 0.00L11.25 -2.68L13.50 -4.95L15.75 -6.47L18.00 -7.00L20.25 -6.47L22.50 -4.95L24.75 -2.68L27.00 -0.00L29.25 2.68L31.50 4.95L33.75 6.47L36.00 7.00L38.25 6.47M-2.25 2.68L0.00 0.00L2.25 -2.68L4.50 -4.95L6.75 -6.47L9.00 -7.00L11.25 -6.47L13.50 -4.95L15.75 -2.68L18.00 -0.00L20.25 2.68L22.50 4.95L24.75 6.47L27.00 7.00L29.25 6.47L31.50 4.95L33.75 2.68L36.00 0.00L38.25 -2.68M-2.25 -6.47L0.00 -7.00L2.25 -6.47L4.50 -4.95L6.75 -2.68L9.00 -0.00L11.25 2.68L13.50 4.95L15.75 6.47L18.00 7.00L20.25 6.47L22.50 4.95L24.75 2.68L27.00 0.00L29.25 -2.68L31.50 -4.95L33.75 -6.47L36.00 -7.00L38.25 -6.47M-2.25 6.32L0.00 9.00L2.25 11.68L4.50 13.95L6.75 15.47L9.00 16.00L11.25 15.47L13.50 13.95L15.75 11.68L18.00 9.00L20.25 6.32L22.50 4.05L24.75 2.53L27.00 2.00L29.25 2.53L31.50 4.05L33.75 6.32L36.00 9.00L38.25 11.68M-2.25 15.47L0.00 16.00L2.25 15.47L4.50 13.95L6.75 11.68L9.00 9.00L11.25 6.32L13.50 4.05L15.75 2.53L18.00 2.00L20.25 2.53L22.50 4.05L24.75 6.32L27.00 9.00L29.25 11.68L31.50 13.95L33.75 15.47L36.00 16.00L38.25 15.47M-2.25 11.68L0.00 9.00L2.25 6.32L4.50 4.05L6.75 2.53L9.00 2.00L11.25 2.53L13.50 4.05L15.75 6.32L18.00 9.00L20.25 11.68L22.50 13.95L24.75 15.47L27.00 16.00L29.25 15.47L31.50 13.95L33.75 11.68L36.00 9.00L38.25 6.32M-2.25 2.53L0.00 2.00L2.25 2.53L4.50 4.05L6.75 6.32L9.00 9.00L11.25 11.68L13.50 13.95L15.75 15.47L18.00 16.00L20.25 15.47L22.50 13.95L24.75 11.68L27.00 9.00L29.25 6.32L31.50 4.05L33.75 2.53L36.00 2.00L38.25 2.53M-2.25 15.32L0.00 18.00L2.25 20.68L4.50 22.95L6.75 24.47L9.00 25.00L11.25 24.47L13.50 22.95L15.75 20.68L18.00 18.00L20.25 15.32L22.50 13.05L24.75 11.53L27.00 11.00L29.25 11.53L31.50 13.05L33.75 15.32L36.00 18.00L38.25 20.68M-2.25 24.47L0.00 25.00L2.25 24.47L4.50 22.95L6.75 20.68L9.00 18.00L11.25 15.32L13.50 13.05L15.75 11.53L18.00 11.00L20.25 11.53L22.50 13.05L24.75 15.32L27.00 18.00L29.25 20.68L31.50 22.95L33.75 24.47L36.00 25.00L38.25 24.47M-2.25 20.68L0.00 18.00L2.25 15.32L4.50 13.05L6.75 11.53L9.00 11.00L11.25 11.53L13.50 13.05L15.75 15.32L18.00 18.00L20.25 20.68L22.50 22.95L24.75 24.47L27.00 25.00L29.25 24.47L31.50 22.95L33.75 20.68L36.00 18.00L38.25 15.32M-2.25 11.53L0.00 11.00L2.25 11.53L4.50 13.05L6.75 15.32L9.00 18.00L11.25 20.68L13.50 22.95L15.75 24.47L18.00 25.00L20.25 24.47L22.50 22.95L24.75 20.68L27.00 18.00L29.25 15.32L31.50 13.05L33.75 11.53L36.00 11.00L38.25 11.53" fill="none" stroke="#B8172F" stroke-width="0.8"/></pattern><path id="wr3" d="M-2.25 -2.68L0.00 0.00L2.25 2.68L4.50 4.95L6.75 6.47L9.00 7.00L11.25 6.47L13.50 4.95L15.75 2.68L18.00 0.00L20.25 -2.68L22.50 -4.95L24.75 -6.47L27.00 -7.00L29.25 -6.47L31.50 -4.95L33.75 -2.68L36.00 -0.00L38.25 2.68M-2.25 6.47L0.00 7.00L2.25 6.47L4.50 4.95L6.75 2.68L9.00 0.00L11.25 -2.68L13.50 -4.95L15.75 -6.47L18.00 -7.00L20.25 -6.47L22.50 -4.95L24.75 -2.68L27.00 -0.00L29.25 2.68L31.50 4.95L33.75 6.47L36.00 7.00L38.25 6.47M-2.25 2.68L0.00 0.00L2.25 -2.68L4.50 -4.95L6.75 -6.47L9.00 -7.00L11.25 -6.47L13.50 -4.95L15.75 -2.68L18.00 -0.00L20.25 2.68L22.50 4.95L24.75 6.47L27.00 7.00L29.25 6.47L31.50 4.95L33.75 2.68L36.00 0.00L38.25 -2.68M-2.25 -6.47L0.00 -7.00L2.25 -6.47L4.50 -4.95L6.75 -2.68L9.00 -0.00L11.25 2.68L13.50 4.95L15.75 6.47L18.00 7.00L20.25 6.47L22.50 4.95L24.75 2.68L27.00 0.00L29.25 -2.68L31.50 -4.95L33.75 -6.47L36.00 -7.00L38.25 -6.47" fill="none" stroke="#B8172F" stroke-width="0.8"/><pattern id="t1" width="4" height="3" patternUnits="userSpaceOnUse"><path d="M0 1.5H4" stroke="#2440C4" stroke-width="1.1"/></pattern><pattern id="t2" width="4" height="3" patternUnits="userSpaceOnUse"><path d="M0 1.5H4" stroke="#B8172F" stroke-width="1.1"/></pattern></defs></svg>
+
+<script>
+const BASE = { customers: 100, mix_llf: 30, mix_frfi: 50, mix_sra: 20, p1: 0.08, p2: 0.16, p3: 0.34, c1: 0.025, c2: 0.075, c3: 0.18, fixed: 1700000, build: 1200000, cac: 14500 };
+const SEG = {
+  llf:  { words: 1500000, tiers: [0.10, 0.50, 0.40], retainer: 35000 },
+  frfi: { words: 1000000, tiers: [0.40, 0.45, 0.15], retainer: 18000 },
+  sra:  { words: 600000,  tiers: [0.65, 0.30, 0.05], retainer: 8000 }
+};
+const KEYS = Object.keys(BASE);
+const LABELS = { customers: "paying customers", mix_llf: "law firm share", mix_frfi: "bank and insurer share", mix_sra: "SaaS share", p1: "AI only price", p2: "reviewed price", p3: "certified price", c1: "AI only cost", c2: "reviewed cost", c3: "certified cost", fixed: "annual fixed cost", build: "platform build", cac: "acquisition cost" };
+const $ = id => document.getElementById(id);
+const state = { ...BASE };
+
+const money = n => (n < 0 ? "-$" : "$") + Math.abs(Math.round(n)).toLocaleString("en-CA");
+const plural = (n, one, many) => `${n.toLocaleString("en-CA")} ${n === 1 ? one : many}`;
+const fmt = {
+  arr: n => n >= 1e6 ? "$" + (n / 1e6).toLocaleString("en-CA", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "M" : n >= 1e3 ? "$" + Math.round(n / 1e3) + "K" : money(n),
+  gm: n => Math.round(n * 100) + "%",
+  be: n => isFinite(n) ? Math.ceil(n).toLocaleString("en-CA") : "never",
+  pb: n => isFinite(n) ? (n < 10 ? n.toFixed(1) : Math.round(n).toLocaleString("en-CA")) : "never",
+  input: (k, v) => /^[pc]\d$/.test(k) ? v.toFixed(3).replace(/0$/, "") : Math.round(v).toLocaleString("en-CA")
+};
+
+function compute(s) {
+  const raw = s.mix_llf + s.mix_frfi + s.mix_sra, sum = raw || 1;
+  const shares = { llf: s.mix_llf / sum, frfi: s.mix_frfi / sum, sra: s.mix_sra / sum };
+  const price = [s.p1, s.p2, s.p3], cost = [s.c1, s.c2, s.c3];
+  let rev = 0, direct = 0;
+  const counts = {};
+  for (const k in SEG) {
+    const g = SEG[k];
+    const bp = g.tiers.reduce((a, t, i) => a + t * price[i], 0);
+    const bc = g.tiers.reduce((a, t, i) => a + t * cost[i], 0);
+    counts[k] = s.customers * shares[k];
+    rev += counts[k] * (g.words * bp + g.retainer);
+    direct += counts[k] * g.words * bc;
+  }
+  const contrib = rev - direct;
+  const perCust = s.customers ? contrib / s.customers : 0;
+  return {
+    arr: rev, gm: rev ? contrib / rev : 0, perCust, counts, rawMix: raw,
+    be: perCust > 0 ? s.fixed / perCust : Infinity,
+    beFull: perCust > 0 ? (s.fixed + s.build) / perCust : Infinity,
+    pb: perCust > 0 ? s.cac / (perCust / 12) : Infinity
+  };
+}
+const BASE_R = compute(BASE);
+
+const W0 = { llf: "firms", frfi: "banks and insurers", sra: "companies" };
+const NAMES = { customers: "Paying customers", mix_llf: "Law firm share", mix_frfi: "Bank and insurer share", mix_sra: "SaaS share", p1: "AI only price", p2: "Reviewed price", p3: "Certified price", c1: "AI only cost", c2: "Reviewed cost", c3: "Certified cost", fixed: "Annual fixed cost", build: "Platform build", cac: "Cost to acquire" };
+const TIER = ["AI only", "AI plus human review", "Certified"], TIER_S = ["AI only", "Reviewed", "Certified"];
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const wide = matchMedia("(min-width: 1000px)");
+const int = n => n.toLocaleString("en-CA");
+const word = n => "$" + Math.abs(n).toFixed(3).replace(/0$/, "");
+const short = n => { const a = Math.abs(n); return (n < 0 ? "-$" : "$") + (a >= 1e6 ? (a / 1e6).toFixed(2) + "M" : a >= 1e3 ? Math.round(a / 1e3) + "K" : Math.round(a)); };
+
+/* One average customer, split by tier. Same inputs as compute(), regrouped for drawing. */
+function average(s) {
+  const raw = s.mix_llf + s.mix_frfi + s.mix_sra;
+  const sh = raw ? { llf: s.mix_llf / raw, frfi: s.mix_frfi / raw, sra: s.mix_sra / raw } : { llf: 0, frfi: 0, sra: 0 };
+  const w = [0, 0, 0]; let retainer = 0;
+  for (const k in SEG) { SEG[k].tiers.forEach((t, i) => { w[i] += sh[k] * SEG[k].words * t; }); retainer += sh[k] * SEG[k].retainer; }
+  const words = w[0] + w[1] + w[2];
+  return { words, share: w.map(x => words ? x / words : 0), w, retainer };
+}
+
+let view = { ...BASE }, grow = 1, scaleTop = 0, dragging = null, geo = null;
+const TOPS = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1, 1.5, 2];
+let figW = 0, figH = 0, paper = false;
+const svgText = (x, y, cls, t, a) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" class="${cls}"${a ? ` text-anchor="${a}"` : ""}>${t}</text>`;
+
+function measure() {
+  if (paper) return;
+  const w = Math.round($("stair").parentNode.clientWidth);
+  if (!w || w === figW && !wide.matches) return;
+  figW = w;
+  figH = wide.matches ? Math.max(270, Math.min(460, Math.round(innerHeight * 0.4))) : w > 560 ? 340 : 300;
+}
+
+/* Browsers print patterns as soft bitmaps, so on paper the same lines are laid down as paths. */
+function engrave(id, x, y, w, h) {
+  const t = $(id), L = +t.getAttribute("width"), S = +t.getAttribute("height"), n = Math.ceil(w / L) * L; let o = "";
+  for (let j = Math.floor(y / S) - 1; j * S < y + h + S; j++) for (let i = 0; i < n; i += L) o += `<use href="#w${id}" x="${i}" y="${j * S - y}"/>`;
+  return `<svg x="${x}" y="${y}" width="${w}" height="${Math.max(0, h)}" style="overflow:hidden">${o}</svg>`;
+}
+
+function drawStair() {
+  const s = view, a = average(s), svg = $("stair"), W = figW, H = figH;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  if (!a.words) { svg.innerHTML = svgText(0, 40, "nm", "No customers in the mix. Give at least one segment a share."); $("oneNote").textContent = ""; geo = null; return; }
+  const price = [s.p1, s.p2, s.p3], cost = [s.c1, s.c2, s.c3];
+  const peak = Math.max(...price, ...cost, state.p1, state.p2, state.p3, state.c1, state.c2, state.c3);
+  /* the scale holds still while numbers fall a little, so a dragged line stays where it was dropped */
+  const top = TOPS.find(t => t >= peak * 0.94) || 2;
+  if (top > scaleTop || !dragging && (top < scaleTop * 0.6 || state.p3 === BASE.p3)) scaleTop = top;
+  const G = 3, FOOT = 26, HEAD = 48, ret = a.retainer / a.words;
+  const unit = (H - FOOT - HEAD - G) / (Math.max(scaleTop, peak) + ret);
+  const slab = ret * unit, y0 = H - FOOT - slab - G;
+  const cols = []; let x = 0; const inner = W - 2 * G;
+  a.share.forEach((sh, i) => { const w = sh * inner; cols.push({ i, x, w, p: price[i] * unit * grow, c: cost[i] * unit * grow }); x += w + G; });
+  geo = { unit, y0 };
+  const lines = (id, x, y, w, hh) => paper ? engrave(id, x, y, w, hh) : `<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="url(#${id})"/>`;
+  let h = "", over = "", grips = "";
+  for (const c of cols) {
+    const lost = c.c > c.p, lined = Math.min(c.c, c.p), top = Math.max(c.c, c.p);
+    h += lines("g" + (c.i + 1), c.x, y0 - lined, c.w, lined);
+    if (lost) h += lines("r" + (c.i + 1), c.x, y0 - c.c, c.w, c.c - c.p) + `<path d="M${c.x} ${y0 - c.p}h${c.w}" stroke="var(--ink)" stroke-width="2"/>`;
+    else h += `<rect x="${c.x}" y="${y0 - c.p}" width="${c.w}" height="${c.p - c.c}" fill="var(--blue)"/>`;
+    h += `<path d="M${c.x} ${y0}h${c.w}" stroke="var(--blue)" stroke-width="1.5"/>`;
+    const mid = c.x + c.w / 2, gap = Math.abs(c.p - c.c);
+    if (c.w > 74 && grow === 1) {
+      const left = price[c.i] - cost[c.i], big = c.w > 104;
+      if (gap > 42) over += svgText(mid, y0 - (c.p + c.c) / 2 + 5, lost ? "in halo" : "in on", word(left) + (lost ? " lost" : " left"), "middle");
+      if (lined > 32) over += svgText(mid, y0 - lined / 2 + 7, "in halo", lost && c.w > 150 ? `price covers ${word(price[c.i])} of ${word(cost[c.i])}` : (lost ? word(price[c.i]) + (big ? " price" : "") : word(cost[c.i]) + (big ? " cost" : "")), "middle");
+    }
+    if (c.w > 34) over += svgText(mid, H - 8, "mut", Math.round(a.share[c.i] * 100) + "%" + (c.w > 90 ? " of words" : ""), "middle");
+    c.top = y0 - top;
+    if (c.w > 14) for (const [k, v, dy] of [["p", c.p, -17], ["c", c.c, -7]]) {
+      const bw = Math.min(26, c.w - 6), hw = Math.max(bw, Math.min(c.w, 64));
+      grips += `<g class="grip${dragging === k + (c.i + 1) ? " on" : ""}" data-k="${k}${c.i + 1}"><rect class="hit" x="${mid - hw / 2}" y="${y0 - v + dy}" width="${hw}" height="24"/><rect class="bar" x="${mid - bw / 2}" y="${y0 - v - 3}" width="${bw}" height="6" rx="1"/></g>`;
+    }
+  }
+  /* the retainer runs under every word, so it is drawn as the plinth */
+  h += `<rect x="0" y="${y0 + G}" width="${W}" height="${slab}" fill="var(--blue)"/>`;
+  if (slab > 13) over += svgText(8, y0 + G + slab / 2 + 4.5, "in on", W > 560 ? `Platform retainer: ${short(a.retainer)}, or ${word(ret)} on every word` : `Retainer: ${word(ret)} on every word`);
+  /* name each step above the stairs, clear of taller neighbours */
+  const placed = [];
+  for (const c of cols) {
+    const nm = (W > 620 ? TIER : TIER_S)[c.i], wd = Math.max(nm.length * 7.6, 74);
+    let lx = c.i === 2 ? Math.min(c.x, W - wd) : c.x;
+    if (c.i === 1 && lx + wd > W) lx = W - wd;
+    let y = Math.min(...cols.filter(o => o.x < lx + wd - 1 && o.x + o.w > lx + 1).map(o => o.top)) - 14;
+    for (const q of placed) if (lx < q.x1 + 10 && y > q.y - 42 && y - 42 < q.y) y = q.y - 44;
+    y = Math.max(34, y);
+    placed.push({ y, x1: lx + wd });
+    if (c.top - y > 24) over += `<path d="M${Math.max(lx, c.x) + 1} ${y + 5}V${c.top - 2}" stroke="var(--ink)" stroke-width="1"/>`;
+    over += svgText(lx, y - 21, "nm halo", nm) + svgText(lx, y, "pr halo", word(price[c.i])) ;
+  }
+  svg.innerHTML = h + over + grips;
+}
+
+function describe(r) {
+  const s = state, a = average(s);
+  if (!a.words) return;
+  const rev = r.arr / s.customers, cert = a.w[2] * (s.p3 - s.c3);
+  let t = `${a.words >= 1e6 ? (a.words / 1e6).toFixed(2) + "M" : int(Math.round(a.words))} words bring in <b>${short(rev)}</b> and leave <b>${short(r.perCust)}</b> after direct costs.`;
+  if (cert > 0 && r.perCust > 0 && cert <= r.perCust) t += ` Certified is ${Math.round(a.share[2] * 100)}% of the words, ${Math.round(cert / r.perCust * 100)}% of what is left.`;
+  $("oneNote").innerHTML = t;
+  $("stair").setAttribute("aria-label", TIER.map((n, i) => `${n}: ${Math.round(a.share[i] * 100)}% of words, price ${word(s["p" + (i + 1)])}, direct cost ${word(s["c" + (i + 1)])}`).join(". ") + `. Retainer adds ${word(a.retainer / a.words)} a word.`);
+}
+
+/* Every customer is a small copy of the staircase, so the crowd changes shape with the tiers. */
+function drawCrowd(r) {
+  const n = state.customers, ok = isFinite(r.be), be = ok ? Math.ceil(r.be) : Infinity, bf = ok ? Math.ceil(r.beFull) : Infinity;
+  const CAP = 400, total = Math.min(CAP, ok ? Math.max(n, bf) : n);
+  const W = figW, H0 = W > 560 ? (wide.matches && innerHeight < 860 ? 92 : 112) : 136, H = paper ? 66 : H0, svg = $("crowd");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  let best = null;
+  for (let rows = 1; rows <= 16; rows++) { const cols = Math.ceil(total / rows), cw = Math.min(W / cols, 34), ch = Math.min(H / rows, cw * 0.86), sz = Math.min(ch / 0.86, cw); if (!best || sz > best.sz + 0.01) best = { cols, sz }; }
+  const { cols, sz } = best, ch = sz * 0.86, gw = sz * 0.8, gh = ch * 0.76;
+  const sx = total > cols || total === cols && cols * sz > W * 0.9 ? (W - gw - 2) / Math.max(1, cols - 1) : sz;
+  const a = average(state), pr = [state.p1, state.p2, state.p3], mx = Math.max(...pr) || 1;
+  const xs = a.words ? a.share : [1 / 3, 1 / 3, 1 / 3], hs = pr.map(p => Math.max(0.16, p / mx) * gh);
+  const shape = (x, y) => { let d = `M${x.toFixed(1)} ${(y + gh).toFixed(1)}`; let cx = x; for (let i = 0; i < 3; i++) { d += `V${(y + gh - hs[i]).toFixed(1)}`; cx += xs[i] * gw; d += `H${cx.toFixed(1)}`; } return d + `V${(y + gh).toFixed(1)}Z`; };
+  const d = { fix: "", build: "", past: "", need: "", loss: "" };
+  for (let i = 0; i < total; i++) {
+    const k = i >= n ? "need" : !ok ? "loss" : i < be ? "fix" : i < bf ? "build" : "past";
+    d[k] += shape((i % cols) * sx + 1, Math.floor(i / cols) * ch + 2);
+  }
+  const lw = sz < 17 ? 0.7 : 1.1;
+  svg.innerHTML = `<path d="${d.fix}" fill="url(#t1)" stroke="var(--blue)" stroke-width="${lw}"/><path d="${d.build}" fill="var(--sheet)" stroke="var(--blue)" stroke-width="${lw}"/><path d="${d.past}" fill="var(--blue)"/><path d="${d.need}" fill="none" stroke="var(--red)" stroke-dasharray="2 2"/><path d="${d.loss}" fill="url(#t2)" stroke="var(--red)"/>`;
+  $("crowdHead").textContent = n === 1 ? "The one customer" : `All ${int(n)} customers`;
+  const key = f => `<svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 13V9H7V5H14V1H19V13Z" ${f}/></svg>`;
+  const it = [];
+  if (!ok) it.push([`fill="url(#t2)" stroke="var(--red)"`, n, r.perCust < 0 ? "each lose money" : "add nothing"]);
+  else {
+    const f = Math.min(n, be), b = Math.max(0, Math.min(n, bf) - be), p = Math.max(0, n - bf), need = Math.max(0, bf - n);
+    if (f) it.push([`fill="url(#t1)" stroke="var(--blue)"`, f, n >= be ? (f === 1 ? "covers the fixed costs" : "cover the fixed costs") : "go toward the fixed costs"]);
+    if (b) it.push([`fill="var(--sheet)" stroke="var(--blue)" stroke-width="1.5"`, b, n >= bf ? "more repay the one-time build" : "go toward the build"]);
+    if (p) it.push([`fill="var(--blue)"`, p, "past that point"]);
+    if (need) it.push([`fill="none" stroke="var(--red)" stroke-width="1.5" stroke-dasharray="3 2"`, need, `still needed${state.build > 0 ? " to repay the build" : ""}${n + need > CAP ? ", not all drawn" : ""}`]);
+  }
+  $("tally").innerHTML = it.map(([f, c, t]) => `<span>${key(f)}<span><b>${int(c)}</b> ${t}</span></span>`).join("");
+  svg.setAttribute("aria-label", it.map(([, c, t]) => `${int(c)} ${t}`).join(", "));
+
+  /* thin copy of the same count, kept in view on phones */
+  const m = ok ? Math.max(n, bf) : n, u = v => Math.min(100, v / m * 100), st = $("strip");
+  st.innerHTML = !ok ? `<rect width="100%" height="9" fill="url(#t2)"/>` :
+    `<rect y="4" width="100%" height="1" fill="var(--red)"/><rect width="${u(n)}%" height="9" fill="var(--blue)"/><rect width="${u(Math.min(n, bf))}%" height="9" fill="var(--sheet)" stroke="var(--blue)"/><rect width="${u(Math.min(n, be))}%" height="9" fill="var(--paper)"/><rect width="${u(Math.min(n, be))}%" height="9" fill="url(#t1)" stroke="var(--blue)"/>`;
+}
+
+function beText(r, s) {
+  if (!isFinite(r.be)) return `Contribution per customer is <b>${money(r.perCust)}</b>. Fixed cost is never covered.`;
+  const n = s.customers, be = Math.ceil(r.be), bf = Math.ceil(r.beFull);
+  const per = `<b>${money(r.perCust)}</b> contribution per customer.`;
+  const past = s.build > 0 ? "the point where the build is paid back" : "break-even";
+  return n >= bf ? `${per} At ${plural(n, "customer", "customers")} you are ${int(n - bf)} past ${past}.`
+    : n >= be ? `${per} Operating cost is covered. ${plural(bf - n, "more customer pays", "more customers pay")} back the build.`
+    : `${per} ${plural(be - n, "more customer", "more customers")} before fixed cost is covered.`;
+}
+function claim(r, s) {
+  const n = int(s.customers), be = Math.ceil(r.be);
+  if (!isFinite(r.be)) return r.rawMix === 0 ? "Pick a customer mix to see where the plan breaks even." : r.perCust < 0 ? "Every customer loses money, so the plan never breaks even." : "Customers add nothing here, so the plan never breaks even.";
+  if (be === 0) return `No fixed costs to cover. The plan assumes ${plural(s.customers, "customer", "customers")}.`;
+  if (s.customers >= be) return `${plural(be, "customer covers", "customers cover")} the fixed costs. The plan assumes ${n}.`;
+  return `It takes ${plural(be, "customer", "customers")} to cover the fixed costs. The plan assumes only ${n}.`;
+}
+
+/* 20% either way on every input, ranked by how far the chosen result travels */
+let outcome = "be";
+const OUT = { be: ["break-even", -1], gm: ["margin", 1], arr: ["ARR", 1], pb: ["CAC payback", -1] };
+function drawRank(r) {
+  const f = outcome === "be" ? v => isFinite(v) ? v.toLocaleString("en-CA", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : "never" : fmt[outcome], [nm, good] = OUT[outcome], now = r[outcome];
+  const show = v => f(v) + (outcome === "pb" && isFinite(v) ? " mo" : "");
+  if (!isFinite(now)) { $("rank").innerHTML = ""; $("rankNote").textContent = `There is no ${nm} to rank while each customer adds nothing. Raise a price or cut a cost first.`; return; }
+  const rows = KEYS.map(k => {
+    const lo = compute({ ...state, [k]: state[k] * 0.8 })[outcome], hi = compute({ ...state, [k]: state[k] * 1.2 })[outcome];
+    return { k, lo, hi, reach: Math.max(Math.abs(lo - now), Math.abs(hi - now)), sum: Math.abs(lo - now) + Math.abs(hi - now) };
+  });
+  const tiny = Math.abs(now) * 1e-6 + 1e-9, live = rows.filter(q => q.sum > tiny).sort((a, b) => b.sum - a.sum || b.reach - a.reach);
+  const max = Math.max(...live.map(q => q.reach).filter(isFinite), tiny);
+  $("rank").innerHTML = live.map(q => {
+    const end = (v, pct) => {
+      const dv = v - now, w = Math.min(50, Math.abs(dv) / max * 50), right = dv > 0;
+      return `<i class="${dv * good > 0 ? "up" : "dn"}" style="${right ? "left" : "right"}:50%;width:${w.toFixed(2)}%"></i><span style="${right ? "left" : "right"}:calc(${(50 + w).toFixed(2)}% + 6px)">${right ? `${show(v)} <em>${pct}</em>` : `<em>${pct}</em> ${show(v)}`}</span>`;
+    };
+    return `<li><button type="button" data-go="${q.k}">${NAMES[q.k]}</button><div class="plot">${Math.abs(q.lo - now) > tiny ? end(q.lo, "\u221220%") : ""}${Math.abs(q.hi - now) > tiny ? end(q.hi, "+20%") : ""}</div></li>`;
+  }).join("");
+  const none = rows.filter(q => !(q.sum > tiny)).map(q => LABELS[q.k]);
+  const cap = t => t[0].toUpperCase() + t.slice(1);
+  $("rankNote").textContent = `The centre line is ${show(now)}, where you are now${outcome === "be" ? ` (rounded up to ${fmt.be(now)} above)` : ""}. Solid blue is better, lined red is worse.` + (none.length ? ` No effect on ${nm}: ${none.join(", ")}.` : "");
+}
+
+function delta(id, now, base, f) {
+  const el = $(id), same = isFinite(now) && isFinite(base) ? f(now) === f(base) : now === base;
+  el.textContent = same ? "" : "base " + f(base);
+  el.parentNode.classList.toggle("off", !same);
+}
+
+function render() {
+  const r = compute(state);
+  $("o_arr").textContent = fmt.arr(r.arr);
+  $("o_gm").textContent = fmt.gm(r.gm);
+  $("o_be").textContent = fmt.be(r.be);
+  $("o_pb").innerHTML = fmt.pb(r.pb) + (isFinite(r.pb) ? "<small>mo</small>" : "");
+  delta("d_arr", r.arr, BASE_R.arr, fmt.arr);
+  delta("d_gm", r.gm, BASE_R.gm, fmt.gm);
+  delta("d_be", r.be, BASE_R.be, fmt.be);
+  delta("d_pb", r.pb, BASE_R.pb, fmt.pb);
+  let changed = 0;
+  KEYS.forEach(k => {
+    const ctl = CTL[k], diff = Math.abs(state[k] - BASE[k]) > 1e-9;
+    changed += diff;
+    ctl.classList.toggle("changed", diff);
+    const b = ctl.querySelector(".base"), on = b.firstChild;
+    if (diff && !on) b.innerHTML = `base ${unitOf(k)[0]}${fmt.input(k, BASE[k])}${unitOf(k)[1]}<button type="button" data-reset="${k}" aria-label="Undo, set ${LABELS[k]} back to base">undo</button>`;
+    else if (!diff && on) b.textContent = "";
+  });
+  if (document.activeElement === $("resetBtn") && !changed) $("linkBtn").focus({ preventScroll: true });
+  $("resetBtn").disabled = !changed;
+  $("status").innerHTML = changed ? `You have changed <b>${plural(changed, "assumption", "assumptions")}</b> from the pitch.` : "This is the base case from the pitch. <b>Change anything you doubt:</b> move a slider, or drag a price or cost on the chart.";
+  for (const k in W0) $("cnt_" + k).textContent = `${int(Math.round(r.counts[k]))} ${W0[k]}`;
+  $("mixnote").textContent = r.rawMix === 100 ? "" : r.rawMix === 0 ? "set at least one" : `sums to ${r.rawMix}%, scaled to 100`;
+  $("claim").textContent = claim(r, state);
+  $("beNote").innerHTML = beText(r, state);
+  describe(r); drawStair(); drawCrowd(r); drawRank(r);
+  announce(r);
+}
+const unitOf = k => /^mix/.test(k) ? ["", "%"] : k === "customers" ? ["", ""] : ["$", ""];
+
+/* Screen readers hear one summary after the hand stops, not every step of a slider */
+let sayT, hashT, first = true;
+function announce(r) {
+  clearTimeout(sayT);
+  if (first) return;
+  sayT = setTimeout(() => { $("live").textContent = `ARR ${fmt.arr(r.arr)}, margin ${fmt.gm(r.gm)}, break-even ${fmt.be(r.be)}, payback ${fmt.pb(r.pb)}${isFinite(r.pb) ? " months" : ""}`; }, 700);
+}
+
+/* Link: only the inputs that differ from the pitch go in the hash */
+const hashOf = () => KEYS.filter(k => Math.abs(state[k] - BASE[k]) > 1e-9).map(k => `${k}=${+state[k].toFixed(4)}`).join("&");
+const urlOf = () => location.href.split("#")[0] + (hashOf() ? "#" + hashOf() : "");
+function saveHash() { clearTimeout(hashT); hashT = setTimeout(() => { try { history.replaceState(null, "", hashOf() ? "#" + hashOf() : location.pathname + location.search); } catch {} }, 250); }
+function readHash() {
+  Object.assign(state, BASE);
+  for (const [k, v] of new URLSearchParams(location.hash.slice(1))) if (Object.hasOwn(BASE, k) && v.trim() !== "" && isFinite(+v)) state[k] = clamp(k, +v);
+}
+function clamp(k, v) {
+  v = Math.max(+$(k).dataset.min, Math.min(+$(k).dataset.max, v));
+  return v;
+}
+
+const fit = el => { const n = el.value.replace(/\D/g, "").length; el.style.width = Math.max(1.4, n + 0.5 * (el.value.length - n) + 0.15) + "ch"; };
+function syncInputs(k) {
+  const v = state[k], num = $(k), rng = RNG[k];
+  if (document.activeElement !== num) num.value = fmt.input(k, v);
+  fit(num);
+  rng.value = v;
+  const at = x => Math.max(0, Math.min(1, (x - rng.min) / (rng.max - rng.min)));
+  rng.style.setProperty("--p", at(v)); rng.style.setProperty("--b", at(BASE[k]));
+  rng.setAttribute("aria-valuetext", unitOf(k)[0] + fmt.input(k, v) + unitOf(k)[1]);
+}
+let raf = 0;
+function glide() {
+  cancelAnimationFrame(raf); grow = 1;
+  if (calm.matches || document.hidden) { view = { ...state }; return; }
+  const from = { ...view }, t0 = performance.now();
+  const step = t => { const p = Math.min(1, Math.max(0, (t - t0) / 380)), e = 1 - (1 - p) ** 3; KEYS.forEach(k => { view[k] = p === 1 ? state[k] : from[k] + (state[k] - from[k]) * e; }); drawStair(); if (p < 1) raf = requestAnimationFrame(step); };
+  raf = requestAnimationFrame(step);
+}
+function set(k, v, soft) {
+  if (!isFinite(v)) return;
+  state[k] = clamp(k, v); syncInputs(k);
+  if (soft) glide(); else { cancelAnimationFrame(raf); grow = 1; view = { ...state }; }
+  render(); saveHash();
+}
+
+const CTL = {}, RNG = {};
+KEYS.forEach(k => {
+  CTL[k] = document.querySelector(`.ctl[data-key="${k}"]`); RNG[k] = CTL[k].querySelector("input[type=range]");
+  const num = $(k), rng = RNG[k];
+  num.addEventListener("input", () => { const n = parseFloat(num.value.replace(/[^0-9.]/g, "")); if (isFinite(n)) set(k, n); fit(num); });
+  num.addEventListener("blur", () => syncInputs(k));
+  num.addEventListener("focus", () => num.select());
+  num.addEventListener("keydown", e => { if (e.key === "Enter") num.blur(); });
+  rng.addEventListener("input", () => set(k, +rng.value));
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-reset]"), g = e.target.closest("[data-go]");
+  if (b) { const k = b.dataset.reset; set(k, BASE[k], true); RNG[k].focus({ preventScroll: true }); }
+  if (g) { const k = g.dataset.go; CTL[k].scrollIntoView({ block: "center", behavior: calm.matches ? "auto" : "smooth" }); RNG[k].focus({ preventScroll: true }); }
+});
+function restore() { KEYS.forEach(syncInputs); glide(); render(); }
+$("resetBtn").addEventListener("click", () => { Object.assign(state, BASE); restore(); saveHash(); });
+$("printBtn").addEventListener("click", () => print());
+addEventListener("beforeprint", () => { cancelAnimationFrame(raf); grow = 1; view = { ...state }; paper = true; figW = 733; figH = 176; drawStair(); drawCrowd(compute(state)); $("printUrl").textContent = "These numbers: " + urlOf(); });
+addEventListener("afterprint", () => { paper = false; figW = 0; measure(); drawStair(); drawCrowd(compute(state)); });
+$("linkBtn").addEventListener("click", async () => {
+  const b = $("linkBtn"); let ok = true;
+  try { await navigator.clipboard.writeText(urlOf()); } catch {
+    const t = document.createElement("textarea"); t.value = urlOf(); t.style.cssText = "position:fixed;opacity:0"; document.body.append(t); t.select(); ok = document.execCommand("copy"); t.remove(); b.focus();
+  }
+  b.textContent = ok ? "Link copied" : "Copy failed";
+  setTimeout(() => { b.textContent = "Copy link"; }, 1800);
+});
+addEventListener("hashchange", () => { readHash(); restore(); });
+document.querySelector(".pick").addEventListener("change", e => { outcome = e.target.value; drawRank(compute(state)); });
+
+/* Drag a price or cost line on the staircase itself. The sliders do the same job from the keyboard. */
+const stair = $("stair");
+stair.addEventListener("pointerdown", e => {
+  const g = e.target.closest(".grip"); if (!g || !geo) return;
+  e.preventDefault(); dragging = g.dataset.k; geo.from = state[dragging]; geo.py = e.clientY; stair.setPointerCapture(e.pointerId);
+});
+stair.addEventListener("pointermove", e => {
+  if (!dragging || !geo) return;
+  const { from, py } = geo, px = stair.getBoundingClientRect().height / figH;
+  const v = Math.max(0, Math.min(+RNG[dragging].max, Math.round((from + (py - e.clientY) / px / geo.unit) / 0.005) * 0.005));
+  set(dragging, +v.toFixed(3)); if (geo) { geo.from = from; geo.py = py; }
+});
+const drop = () => { if (dragging) { dragging = null; drawStair(); } };
+stair.addEventListener("pointerup", drop); stair.addEventListener("pointercancel", drop);
+
+new ResizeObserver(() => { measure(); drawStair(); drawCrowd(compute(state)); $("argue").style.setProperty("--ah", $("argue").offsetHeight + "px"); }).observe(stair.parentNode);
+addEventListener("resize", () => { if (wide.matches) { measure(); drawStair(); drawCrowd(compute(state)); } });
+
+readHash(); measure(); KEYS.forEach(syncInputs); view = { ...state }; render(); first = false;
+if (!calm.matches) {
+  const t0 = performance.now(); grow = 0.001;
+  const rise = t => { const p = Math.min(1, Math.max(0, (t - t0) / 750)); grow = p === 1 ? 1 : Math.max(0.001, 1 - (1 - p) ** 4); drawStair(); if (p < 1) raf = requestAnimationFrame(rise); };
+  raf = requestAnimationFrame(rise);
+}
+</script>
+</body>
+</html>

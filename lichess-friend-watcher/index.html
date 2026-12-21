@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lichess Friend Watcher | a Lichess spectator dashboard by Joseph Leung</title>
+    <meta
+      name="description"
+      content="Watch any Lichess player live: online status, current game, session record, tilt meter, rating trend and openings. A free spectator dashboard built by Joseph Leung."
+    />
+    <meta name="author" content="Joseph Leung" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://idontreallyknow-20.github.io/lichess-friend-watcher/" />
+    <link rel="author" href="https://idontreallyknow-20.github.io" />
+
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="theme-color" content="#86b0cb" />
+    <script>
+      // Put a saved theme on before the first paint.
+      try {
+        var t = JSON.parse(localStorage.getItem('lfw.theme'));
+        if (/^(hall|carbon|rosewood|night|pine)$/.test(t)) document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Lichess Friend Watcher" />
+    <meta property="og:title" content="Lichess Friend Watcher | a Lichess spectator dashboard by Joseph Leung" />
+    <meta
+      property="og:description"
+      content="Live status, one-click spectating, session stats, tilt meter, rating trend and openings for any Lichess player. Built by Joseph Leung."
+    />
+    <meta property="og:url" content="https://idontreallyknow-20.github.io/lichess-friend-watcher/" />
+    <meta property="og:image" content="https://idontreallyknow-20.github.io/lichess-friend-watcher/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Lichess Friend Watcher dashboard preview, built by Joseph Leung" />
+    <meta property="og:locale" content="en_CA" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Lichess Friend Watcher | a Lichess spectator dashboard by Joseph Leung" />
+    <meta
+      name="twitter:description"
+      content="Live status, one-click spectating, session stats, tilt meter, rating trend and openings for any Lichess player. Built by Joseph Leung."
+    />
+    <meta name="twitter:image" content="https://idontreallyknow-20.github.io/lichess-friend-watcher/og-image.png" />
+    <meta name="twitter:image:alt" content="Lichess Friend Watcher dashboard preview, built by Joseph Leung" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://idontreallyknow-20.github.io/#joseph",
+            "name": "Joseph Leung",
+            "alternateName": "Joseph Wah Sing Leung",
+            "url": "https://idontreallyknow-20.github.io",
+            "description": "Retired national-level chess player, calisthenics athlete and founder of Daily Brief HQ, from Richmond Hill, Ontario.",
+            "homeLocation": { "@type": "Place", "name": "Richmond Hill, Ontario, Canada" },
+            "knowsAbout": ["Chess", "Lichess", "Web development", "Startups"],
+            "sameAs": [
+              "https://www.linkedin.com/in/joseph-leung-21b3473bb/",
+              "https://github.com/idontreallyknow-20",
+              "https://lichess.org/@/BigTrustedCrabby",
+              "https://lichess.org/@/UltraAddict2010",
+              "https://www.chess.com/member/squeakycrab",
+              "https://ratings.fide.com/profile/2636654",
+              "https://www.chess.ca/en/ratings/p/?id=167606",
+              "https://dailybriefhq.com",
+              "https://dailybriefhq.com/about",
+              "https://nerfchess.com"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://idontreallyknow-20.github.io/lichess-friend-watcher/#website",
+            "name": "Lichess Friend Watcher",
+            "url": "https://idontreallyknow-20.github.io/lichess-friend-watcher/",
+            "inLanguage": "en",
+            "creator": { "@id": "https://idontreallyknow-20.github.io/#joseph" },
+            "author": { "@id": "https://idontreallyknow-20.github.io/#joseph" }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://idontreallyknow-20.github.io/lichess-friend-watcher/#app",
+            "name": "Lichess Friend Watcher",
+            "url": "https://idontreallyknow-20.github.io/lichess-friend-watcher/",
+            "description": "A spectator dashboard for Lichess: live online and in-game status, one-click spectating, game alerts, session record, tilt meter, rating trend and opening stats for any player.",
+            "applicationCategory": "GameApplication",
+            "operatingSystem": "Any (web browser)",
+            "browserRequirements": "Requires JavaScript",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CAD" },
+            "image": "https://idontreallyknow-20.github.io/lichess-friend-watcher/og-image.png",
+            "screenshot": "https://idontreallyknow-20.github.io/lichess-friend-watcher/og-image.png",
+            "creator": { "@id": "https://idontreallyknow-20.github.io/#joseph" },
+            "author": { "@id": "https://idontreallyknow-20.github.io/#joseph" },
+            "isPartOf": { "@id": "https://idontreallyknow-20.github.io/lichess-friend-watcher/#website" }
+          }
+        ]
+      }
+    </script>
+    <script type="module" crossorigin src="./assets/index-CHgODzR8.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B1t_Bqaz.css">
+  </head>
+  <body>
+    <div id="root">
+      <!-- Static first paint for crawlers and no-JS visitors. React replaces it with the same content. -->
+      <main class="hall">
+        <div class="hall__desk">
+          <div class="hall__tools"></div>
+          <div class="hall__intro">
+            <h1 class="hall__title">Lichess Friend Watcher</h1>
+            <p class="hall__copy">
+              See when a player is online, when their next game starts, and how their session is going. No moves,
+              no engine, no advice.
+            </p>
+            <p>
+              Type any Lichess username to follow their session record, tilt meter, rating trend and openings, or pick
+              one of the top games on Lichess right now.
+            </p>
+            <noscript><p><strong>Lichess Friend Watcher needs JavaScript to load live data.</strong></p></noscript>
+          </div>
+          <p class="hall__key"></p>
+        </div>
+        <ul class="wall" aria-hidden="true">
+          <li class="wall__cell square square--light" aria-hidden="true"></li>
+          <li class="wall__cell square square--dark" aria-hidden="true"></li>
+          <li class="wall__cell square square--light" aria-hidden="true"></li>
+          <li class="wall__cell square square--dark" aria-hidden="true"></li>
+          <li class="wall__cell square square--dark" aria-hidden="true"></li>
+          <li class="wall__cell square square--light" aria-hidden="true"></li>
+          <li class="wall__cell square square--dark" aria-hidden="true"></li>
+          <li class="wall__cell square square--light" aria-hidden="true"></li>
+          <li class="wall__cell square square--light" aria-hidden="true"></li>
+          <li class="wall__cell square square--dark" aria-hidden="true"></li>
+          <li class="wall__cell square square--light" aria-hidden="true"></li>
+          <li class="wall__cell square square--dark" aria-hidden="true"></li>
+          <li class="wall__cell square square--dark" aria-hidden="true"></li>
+          <li class="wall__cell square square--light" aria-hidden="true"></li>
+          <li class="wall__cell square square--dark" aria-hidden="true"></li>
+          <li class="wall__cell square square--light" aria-hidden="true"></li>
+        </ul>
+      </main>
+      <footer class="site-footer">
+        <p class="site-footer__credit">Built by <a href="https://idontreallyknow-20.github.io" rel="author">Joseph Leung</a></p>
+        <p>
+          Joseph Wah Sing Leung is a retired national-level chess player from Richmond Hill, Ontario, and the founder of
+          Daily Brief HQ.
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

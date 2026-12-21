@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#03090d" />
+<title>JARVIS | a holographic AI voice assistant by Joseph Leung</title>
+<meta name="description" content="JARVIS is a free, open-source AI voice assistant by Joseph Leung. Talk to Claude hands-free and watch every conversation grow into a glowing holographic memory graph." />
+<meta name="author" content="Joseph Leung" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://idontreallyknow-20.github.io/jarvis/" />
+<link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="./favicon-32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+<link rel="manifest" href="./site.webmanifest" />
+<link rel="author" href="https://idontreallyknow-20.github.io/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="JARVIS by Joseph Leung" />
+<meta property="og:locale" content="en_CA" />
+<meta property="og:title" content="JARVIS | a holographic AI voice assistant by Joseph Leung" />
+<meta property="og:description" content="Talk to Claude hands-free and watch every conversation grow into a glowing holographic memory graph. Free and open source." />
+<meta property="og:url" content="https://idontreallyknow-20.github.io/jarvis/" />
+<meta property="og:image" content="https://idontreallyknow-20.github.io/jarvis/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="The JARVIS memory graph around its dial, with the caption: an AI voice assistant with a memory you can see, by Joseph Leung" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="JARVIS | a holographic AI voice assistant by Joseph Leung" />
+<meta name="twitter:description" content="Talk to Claude hands-free and watch every conversation grow into a glowing holographic memory graph." />
+<meta name="twitter:image" content="https://idontreallyknow-20.github.io/jarvis/og-image.png" />
+<meta name="twitter:image:alt" content="The JARVIS memory graph around its dial, with the caption: an AI voice assistant with a memory you can see, by Joseph Leung" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://idontreallyknow-20.github.io/#joseph",
+      "name": "Joseph Leung",
+      "alternateName": "Joseph Wah Sing Leung",
+      "url": "https://idontreallyknow-20.github.io/",
+      "jobTitle": "Founder, Daily Brief HQ and NerfChess",
+      "homeLocation": { "@type": "Place", "name": "Richmond Hill, Ontario, Canada" },
+      "sameAs": [
+        "https://www.linkedin.com/in/joseph-leung-21b3473bb/",
+        "https://github.com/idontreallyknow-20",
+        "https://ratings.fide.com/profile/2636654",
+        "https://www.chess.ca/en/ratings/p/?id=167606",
+        "https://www.chess.com/member/squeakycrab",
+        "https://lichess.org/@/BigTrustedCrabby",
+        "https://lichess.org/@/UltraAddict2010",
+        "https://dailybriefhq.com",
+        "https://dailybriefhq.com/about",
+        "https://nerfchess.com"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://idontreallyknow-20.github.io/jarvis/#website",
+      "url": "https://idontreallyknow-20.github.io/jarvis/",
+      "name": "JARVIS",
+      "description": "A holographic AI voice assistant with a visual memory graph, built by Joseph Leung.",
+      "inLanguage": "en-CA",
+      "creator": { "@id": "https://idontreallyknow-20.github.io/#joseph" },
+      "publisher": { "@id": "https://idontreallyknow-20.github.io/#joseph" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://idontreallyknow-20.github.io/jarvis/#app",
+      "name": "JARVIS",
+      "url": "https://idontreallyknow-20.github.io/jarvis/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (web browser)",
+      "description": "A free, open-source AI voice assistant that talks through Claude and draws every conversation as a glowing holographic memory graph.",
+      "image": "https://idontreallyknow-20.github.io/jarvis/og-image.png",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CAD" },
+      "sameAs": "https://github.com/idontreallyknow-20/jarvis",
+      "creator": { "@id": "https://idontreallyknow-20.github.io/#joseph" },
+      "author": { "@id": "https://idontreallyknow-20.github.io/#joseph" }
+    }
+  ]
+}
+</script>
+<link rel="preload" href="./fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="./site.css" />
+<link rel="stylesheet" href="./app.css" />
+<script src="./memory.js" defer></script>
+<script src="./demo.js" defer></script>
+<script src="./graph.js" defer></script>
+<script src="./app.js" defer></script>
+</head>
+<body data-state="idle" data-mode="talk">
+  <canvas id="stage" tabindex="0" role="img" aria-label="Memory graph. Arrow keys turn it, plus and minus zoom, 0 resets the view. Press M for the same memories as a list."></canvas>
+  <div id="labels" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="wordmark" href="./" aria-label="JARVIS home">JARVIS</a>
+    <div class="modes" role="group" aria-label="Mode">
+      <button type="button" class="tab" id="mTalk" aria-pressed="true" title="Have a conversation">Talk</button>
+      <button type="button" class="tab" id="mBuild" aria-pressed="false" title="Have Claude Code edit a project on your computer">Build</button>
+    </div>
+    <button type="button" class="tab" id="memToggle" aria-pressed="false" aria-controls="memhud" title="Search and read memories (M)">Memory</button>
+    <button type="button" class="tab" id="settingsBtn" aria-haspopup="dialog">Settings</button>
+  </header>
+
+  <button type="button" id="orb" title="Press Space to talk"><span id="orbCta">Tap to talk</span></button>
+  <p class="sr-only" id="statusText" role="status"></p>
+
+  <main class="dock" id="dock">
+    <div class="intro">
+      <h1>JARVIS is a voice assistant with a memory you can see</h1>
+      <p id="introText">Everything said becomes a point in this graph, joined to the memories it shares words with. Turn it, open one, or ask about it.</p>
+    </div>
+    <div class="transcript" id="transcript" role="log" aria-label="Conversation" tabindex="-1"></div>
+    <div class="presets" id="presets" role="group" aria-label="Things to try"></div>
+    <form class="composer" id="composer" autocomplete="off">
+      <label for="input" class="sr-only">Message JARVIS</label>
+      <input id="input" name="message" enterkeyhint="send" placeholder="Say or type something" />
+      <button type="button" id="mic" aria-label="Talk (Space)" title="Talk (Space)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4"/></svg>
+      </button>
+      <button type="submit" id="send">Send</button>
+    </form>
+    <div class="brain">
+      <p id="brainText"><strong>Demo.</strong> Sample memories and a word search, not an AI model. Nothing is saved.</p>
+      <button type="button" class="btn" id="connectBtn" aria-haspopup="dialog">Connect Claude</button>
+    </div>
+    <p class="credit"><span>Built by <a href="https://idontreallyknow-20.github.io/" rel="author">Joseph Leung</a></span><a href="./about">About</a><a href="https://github.com/idontreallyknow-20/jarvis" rel="noopener">Source</a><button type="button" class="linkbtn" id="voiceToggle" aria-pressed="true">Voice on</button></p>
+  </main>
+
+  <ul class="key" aria-label="How to read the graph">
+    <li><span class="mark u"></span>You said</li>
+    <li><span class="mark j"></span>JARVIS said</li>
+    <li><i></i>Shared words</li>
+    <li><i class="seq"></i>Said next</li>
+  </ul>
+
+  <aside class="panel" id="memhud" aria-labelledby="memTitle">
+    <header><h2 id="memTitle" tabindex="-1">Memory</h2><button type="button" class="tab" id="memClose">Close</button></header>
+    <div class="pane" id="paneAll">
+      <p class="count" id="memCount"></p>
+      <label for="memSearch" class="sr-only">Search memory</label>
+      <input class="search" id="memSearch" type="search" placeholder="Search memory" />
+      <div class="words" id="topicCloud" role="group" aria-label="Words that come up most"></div>
+      <ul class="list" id="memList"></ul>
+      <button type="button" class="btn quiet" id="wipeMem">Delete all memories</button>
+    </div>
+    <div class="pane" id="paneOne" hidden>
+      <p class="said" id="oneWho"></p>
+      <p class="full" id="oneText"></p>
+      <h3 id="oneCount"></h3>
+      <ul class="list" id="oneLinks"></ul>
+      <button type="button" class="btn quiet" id="oneBack">All memories</button>
+    </div>
+  </aside>
+
+  <div id="memtip" aria-hidden="true"></div>
+
+  <dialog id="connect" aria-labelledby="conTitle">
+    <h2 id="conTitle">Connect Claude</h2>
+    <p>The demo only searches words. With Claude behind it, JARVIS holds a real conversation and keeps the memories in this browser. Pick one.</p>
+    <section>
+      <h3>With a Claude Pro or Max plan</h3>
+      <p>Needs a computer with Node 18+ and <a href="https://claude.com/claude-code" rel="noopener">Claude Code</a>, signed in. Run this in a terminal, leave it open, then press Connect. No API key.</p>
+      <div class="cmdrow"><pre class="cmd" tabindex="0"><code id="conCmd">git clone https://github.com/idontreallyknow-20/jarvis
+cd jarvis
+node bridge/server.mjs</code></pre><button type="button" class="linkbtn" id="conCopy">Copy</button></div>
+      <button type="button" class="btn" id="conBridge">Connect</button>
+      <p class="say" id="conSay" role="status"></p>
+    </section>
+    <section>
+      <form id="conKeyForm" autocomplete="off">
+        <h3><label for="conKey">With an Anthropic API key</label></h3>
+        <p>Talk only, billed to your key. The key is stored in this browser and sent only to api.anthropic.com. Use one with a spending limit.</p>
+        <div class="keyrow"><input id="conKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-" /><button type="submit" class="btn">Use this key</button></div>
+        <p class="say bad" id="conKeySay" role="status"></p>
+      </form>
+    </section>
+    <div class="actions"><button type="button" class="btn quiet" id="conDemo">Show the demo</button><button type="button" class="btn quiet" id="conClose">Close</button></div>
+  </dialog>
+
+  <dialog id="settings" aria-labelledby="cfgTitle">
+    <form id="cfgForm" autocomplete="off">
+      <h2 id="cfgTitle">Settings</h2>
+      <p>Saved only in this browser. Nothing is sent anywhere except the requests you make.</p>
+      <div class="field">
+        <label for="cfgBrain">Talk through</label>
+        <select id="cfgBrain">
+          <option value="local">Local Claude (no API key)</option>
+          <option value="api">Anthropic API key</option>
+        </select>
+        <p class="hint">Local Claude uses your Claude subscription through the bridge, started with <code>node bridge/server.mjs</code>.</p>
+      </div>
+      <div class="field">
+        <label for="cfgKey">Anthropic API key (optional)</label>
+        <input id="cfgKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-" />
+        <p class="hint">Kept in this browser's local storage, so anyone who can use this browser can read it. Use one with a spending limit.</p>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="cfgModel">Model</label>
+          <select id="cfgModel">
+            <option value="claude-opus-5">claude-opus-5</option>
+            <option value="claude-sonnet-5">claude-sonnet-5</option>
+            <option value="claude-haiku-4-5">claude-haiku-4-5</option>
+            <option value="claude-opus-4-8">claude-opus-4-8</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cfgBridge">Bridge address</label>
+          <input id="cfgBridge" type="url" spellcheck="false" placeholder="http://localhost:8787" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="cfgVoice">Voice</label>
+        <select id="cfgVoice"><option value="">System default</option></select>
+        <label class="switch"><input type="checkbox" id="cfgSpeak" checked />Read replies aloud</label>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn quiet" id="cfgClose">Cancel</button>
+        <button type="submit" class="btn" id="cfgSave">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <noscript>
+    <style>.composer,.topbar .tab,.modes,#orb,.brain,.key,#stage,#voiceToggle{display:none!important}</style>
+    <div class="nojs"><img src="./jarvis-memory-graph.webp" width="1600" height="800" alt="The JARVIS memory graph: memories as points in space, joined by lines, around a central dial." /></div>
+    <p style="position:relative;z-index:9;padding:70px 24px 0;margin:0">JARVIS needs JavaScript to run. <a href="./about">Read what it does</a>.</p>
+  </noscript>
+
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>

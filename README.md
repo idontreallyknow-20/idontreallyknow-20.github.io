@@ -1,0 +1,13 @@
+# idontreallyknow-20.github.io
+
+The built files behind [idontreallyknow-20.github.io](https://idontreallyknow-20.github.io), by [Joseph Leung](https://idontreallyknow-20.github.io).
+
+| Folder | What it is |
+|---|---|
+| `/` | Personal site |
+| `/habit-squads` | Habit Squads, a habit tracker for groups |
+| `/jarvis` | JARVIS, a voice assistant with a memory you can see |
+| `/lichess-friend-watcher` | Live status and stats for any Lichess player |
+| `/trustlayer` | The TrustLayer pricing model from The Boardroom 2026 |
+
+Nothing here is edited by hand. Each folder is copied from its own project after a build.

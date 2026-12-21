@@ -1,0 +1,8 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://idontreallyknow-20.github.io/sitemap.xml
+Sitemap: https://idontreallyknow-20.github.io/habit-squads/sitemap.xml
+Sitemap: https://idontreallyknow-20.github.io/jarvis/sitemap.xml
+Sitemap: https://idontreallyknow-20.github.io/lichess-friend-watcher/sitemap.xml
+Sitemap: https://idontreallyknow-20.github.io/trustlayer/sitemap.xml

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | Habit Squads</title>
+  <meta name="description" content="This page doesn't exist. Head back to Habit Squads, the habit tracker by Joseph Leung.">
+  <meta name="author" content="Joseph Leung">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#962c1e">
+  <link rel="icon" href="https://idontreallyknow-20.github.io/habit-squads/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="https://idontreallyknow-20.github.io/habit-squads/favicon-32.png" type="image/png" sizes="32x32">
+  <style>
+    @font-face { font-family: "Zalando Sans"; src: url("https://idontreallyknow-20.github.io/habit-squads/fonts/zalando-sans.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+    @font-face { font-family: "Zalando Sans Expanded"; src: url("https://idontreallyknow-20.github.io/habit-squads/fonts/zalando-sans-expanded.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: clamp(20px, 4.5vw, 64px); background: #962c1e; color: #f4f1ee; font: 400 18px/1.55 "Zalando Sans", "Helvetica Neue", Arial, sans-serif; }
+    a { color: inherit; text-underline-offset: 4px; }
+    a:focus-visible { outline: 3px solid #f6c445; outline-offset: 3px; }
+    .week { display: grid; grid-template-columns: repeat(7, 1fr); max-width: 1000px; border: 1.5px solid #6d1d13; }
+    .week i { aspect-ratio: 2 / 1.5; border: 1.5px solid #6d1d13; }
+    .week i:not(.gap)::after { content: ""; display: block; height: 100%; background: #f4f1ee; -webkit-mask: url("https://idontreallyknow-20.github.io/habit-squads/wall/prints.webp") 0 0 / auto 200% no-repeat; mask: url("https://idontreallyknow-20.github.io/habit-squads/wall/prints.webp") 0 0 / auto 200% no-repeat; aspect-ratio: 1; margin: auto; }
+    .week .gap { box-shadow: inset 0 0 0 3px #f6c445; }
+    h1 { margin: 0 0 18px; font: 800 clamp(36px, 7.4vw, 104px)/.97 "Zalando Sans Expanded", "Arial Black", Arial, sans-serif; letter-spacing: -.03em; max-width: 10em; }
+    p { margin: 0; max-width: 34em; }
+    .ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; margin-top: 28px; }
+    .btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 2px; background: #f4f1ee; color: #2a100b; font-weight: 700; text-decoration: none; }
+    .btn:hover { background: #f6c445; }
+    .ctas a:not(.btn) { padding: 10px 0; }
+  </style>
+</head>
+<body>
+  <div class="week" aria-hidden="true"><i></i><i></i><i></i><i class="gap"></i><i></i><i></i><i></i></div>
+  <main>
+    <h1>This page skipped leg day</h1>
+    <p>Error 404. We couldn't find what you were looking for. It may have moved, or the link has a typo.</p>
+    <div class="ctas">
+      <a class="btn" href="https://idontreallyknow-20.github.io/habit-squads/">Back to home</a>
+      <a href="https://idontreallyknow-20.github.io/habit-squads/app/">Open the app</a>
+    </div>
+  </main>
+  <footer>Habit Squads. Built by <a href="https://idontreallyknow-20.github.io">Joseph Leung</a></footer>
+</body>
+</html>
