@@ -47,7 +47,9 @@ _flutter.loader.load({
     canvasKitBaseUrl: "canvaskit/",
   },
   onEntrypointLoaded: async function (engineInitializer) {
-    const appRunner = await engineInitializer.initializeEngine();
+    // The sample squad (/demo/) puts the app inside a page of its own.
+    const hostElement = window.habitSquadsHost;
+    const appRunner = await engineInitializer.initializeEngine(hostElement ? { hostElement } : {});
     await appRunner.runApp();
   },
 });

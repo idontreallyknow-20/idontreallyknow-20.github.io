@@ -112258,9 +112258,8 @@ this.fW("429 Too Many Requests. Try again in "+(s<=0?1:s)+"s.")
 return!1},
 aon(){var s=this.a.c.as,r=A.b2Q(new A.ba(Date.now(),0,!1).cQ(A.cq(s,0,0,0).a))
 if(r>=5&&r<12)return"morning"
-if(r<18)return"afternoon"
-if(r<22)return"evening"
-return"night"},
+if(r>=12&&r<18)return"afternoon"
+return"evening"},
 a2Z(){var s,r=this.k4
 if(r!=null)r.aF(0)
 s=new A.ba(Date.now(),0,!1)
@@ -113013,7 +113012,7 @@ l=a5.a.d.b
 k=B.c.aA(l.a)
 j=B.c.aA(l.x)
 if(j.length===0)j="\ud83e\udde0"
-i=k.length===0?"Joseph":k
+i=k.length===0?"there":k
 h=A.zt(a5.ak.a)
 g=A.b2i(A.zt(a5.ak.a))
 f=A.b2i(A.zt(a5.ak.a)+1)
