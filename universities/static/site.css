@@ -62,3 +62,5 @@ h3{font-size:22px;line-height:1.25;letter-spacing:-.015em;font-weight:600}h4{fon
 .hero img,.band img{height:52vh}.hero figcaption{position:static}.hero figcaption span{display:none}.essay{grid-template-columns:84px minmax(0,1fr);gap:20px}.sheet b{display:block}.rows div{grid-template-columns:1fr}.hb{grid-template-columns:1fr 56px}.hb>span:first-child{grid-column:1/-1;margin-bottom:-10px}.srcs{columns:1}.req{margin-left:0}.months{font-size:12px}.months span{padding-left:3px}.sheet i{max-width:84px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.tabs,.top{position:static}}
+
+.place h3:first-child{border-top:1px solid var(--line);padding-top:14px;margin-top:0}
