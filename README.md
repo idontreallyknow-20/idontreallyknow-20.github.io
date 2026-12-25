@@ -5,6 +5,7 @@ The built files behind [idontreallyknow-20.github.io](https://idontreallyknow-20
 | Folder | What it is |
 |---|---|
 | `/` | Personal site |
+| `/bee-swarm/beesmas` | Beesmas guide for Bee Swarm Simulator, a fan page |
 | `/habit-squads` | Habit Squads, a habit tracker for groups |
 | `/jarvis` | JARVIS, a voice assistant with a memory you can see |
 | `/lichess-friend-watcher` | Live status and stats for any Lichess player |
