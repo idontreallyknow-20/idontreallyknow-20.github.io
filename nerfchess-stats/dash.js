@@ -32,20 +32,21 @@ const href = (v, a = 'all') => `#/video/${v.id}${a === 'all' ? '' : '/' + a}`;
 const nice = m => { const u = 10 ** Math.floor(Math.log10(m)); return [.1, .2, .25, .5, 1, 2, 5].map(k => k * u).find(k => k >= 1 && m / k <= 4.2) || 5 * u };
 const kf = n => n >= 1e6 ? +(n / 1e6).toFixed(1) + 'M' : n >= 1000 ? +(n / 1000).toFixed(1) + 'k' : n;
 const grid = (W, H, L, R, B, mx, st, Y, fy) => { let o = ''; for (let y = 0; y <= mx; y += st) o += `<line x1="${L}" x2="${W - R}" y1="${Y(y)}" y2="${Y(y)}" stroke="#35312c"/><text x="${L - 9}" y="${Y(y) + 4}" text-anchor="end">${fy(y)}</text>`; return o };
-// series: [{a, pts: [[x, y]], est}]; points before est are an estimate and drawn dashed
+// series: [{a, pts: [[x, y]]}]; real counts only. A dot marks the count on each side of a gap of over 3 hours
+const gap = (a, b) => a && b && b[0] - a[0] > 10800 && a[1] !== b[1], gaps = p => p.filter((q, i) => gap(p[i - 1], q) || gap(q, p[i + 1])), GAP = 'Dots mark a gap: nothing was counted between them, so the line is just straight.';
 function lines(el, series, { x0, x1, ticks, ft, fy = kf, fv = n0, label }) {
   const W = el.clientWidth, H = el.clientHeight, L = 46, R = 12, B = 24, T = 8, top = Math.max(1, ...series.flatMap(s => s.pts.map(p => p[1]))), st = nice(top), mx = Math.max(top * 1.04, st);
   const X = x => L + (x - x0) / (x1 - x0) * (W - L - R), Y = y => T + (1 - y / mx) * (H - T - B); let o = grid(W, H, L, R, B, mx, st, Y, fy);
   let last = -99; for (const [x, l] of ticks) { const h = l.length * 3.4, p = Math.max(L - 8 + h, Math.min(W - h, X(x))); if (p - h < last + 8) continue; last = p + h; o += `<text x="${p}" y="${H - 4}" text-anchor="middle">${l}</text>` }
   const d = p => p.map((q, i) => `${i ? 'L' : 'M'}${X(q[0]).toFixed(1)} ${Y(q[1]).toFixed(1)}`).join('');
-  for (const s of series) { const c = s.c || s.a, i = s.est ? s.pts.findIndex(p => p[0] >= s.est) : 0, cut = i < 0 ? s.pts.length - 1 : i, P = `fill="none" stroke="var(--${c})" stroke-width="2" stroke-linejoin="round"`;
-    if (cut > 0) o += `<path d="${d(s.pts.slice(0, cut + 1))}" ${P} stroke-dasharray="3 5" stroke-linecap="round"/>`; o += `<path d="${d(s.pts.slice(cut))}" ${P}/>`; const e = s.pts.at(-1); o += `<circle cx="${X(e[0])}" cy="${Y(e[1])}" r="3.5" fill="var(--${c})"/>` }
+  for (const s of series) { const c = s.c || s.a, P = `fill="none" stroke="var(--${c})" stroke-width="2" stroke-linejoin="round"`;
+    o += `<path d="${d(s.pts)}" ${P}/>`; for (const p of gaps(s.pts)) o += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3" fill="var(--${c})"/>`; const e = s.pts.at(-1); o += `<circle cx="${X(e[0])}" cy="${Y(e[1])}" r="3.5" fill="var(--${c})"/>` }
   el.innerHTML = `<svg role="img" aria-label="${label}">${o}<g class="x"></g></svg><div class="tip"></div>`;
   const tip = el.querySelector('.tip'), g = el.querySelector('.x'), xs = [...new Set(series.flatMap(s => s.pts.map(p => p[0])))].sort((a, b) => a - b);
   const at = (s, x) => { let r = null; for (const p of s.pts) { if (p[0] > x + (x1 - x0) * 1e-6) return r ? r[1] + (p[1] - r[1]) * (x - r[0]) / (p[0] - r[0]) : null; r = p } return r[1] };
-  el.onpointermove = el.onpointerdown = e => { const px = e.clientX - el.getBoundingClientRect().left, x = xs.reduce((b, c) => Math.abs(X(c) - px) < Math.abs(X(b) - px) ? c : b, xs[0]), vs = series.map(s => [s.a, at(s, x), s.est && x < s.est]).filter(z => z[1] != null);
+  el.onpointermove = el.onpointerdown = e => { const px = e.clientX - el.getBoundingClientRect().left, x = xs.reduce((b, c) => Math.abs(X(c) - px) < Math.abs(X(b) - px) ? c : b, xs[0]), vs = series.map(s => [s.a, at(s, x)]).filter(z => z[1] != null);
     g.innerHTML = `<line x1="${X(x)}" x2="${X(x)}" y1="${T}" y2="${H - B}" stroke="#7d766c"/>` + vs.map(([a, y]) => `<circle cx="${X(x)}" cy="${Y(y)}" r="4" fill="var(--${a === 'keep' ? series[0].c : a})" stroke="#1e1c1a" stroke-width="2"/>`).join('');
-    tip.innerHTML = `<b>${ft(x)}</b>` + vs.map(([a, y, q]) => `<p class="${a}"><span>${a === 'keep' ? '' : '<i class="k"></i>'}${LAB[a]}</span><span>${q ? '~' : ''}${fv(y)}</span></p>`).join('');
+    tip.innerHTML = `<b>${ft(x)}</b>` + vs.map(([a, y]) => `<p class="${a}"><span>${a === 'keep' ? '' : '<i class="k"></i>'}${LAB[a]}</span><span>${fv(y)}</span></p>`).join('');
     tip.style.display = 'block'; tip.style.left = Math.max(0, Math.min(W - tip.offsetWidth, X(x) + (X(x) > W / 2 ? -tip.offsetWidth - 14 : 14))) + 'px'; tip.style.top = '10px' };
   el.onpointerleave = () => { tip.style.display = 'none'; g.innerHTML = '' };
 }
@@ -85,8 +86,8 @@ function overview(a) {
 function chart(a) {
   const apps = use(a), end = Math.max(F.ts.yt, F.ts.tt, F.ts.ig), x0 = Math.max(D.since.t, end - { d1: 864e2, d3: 3 * 864e2, all: 1e12 }[S.range]), R = [['d1', '24 hours'], ['d3', '3 days'], ['all', 'Since ' + dayOf(D.since.t)]], el = $('cb');
   if (S.met === 'views') {
-    const d = S.per === 'day'; el.innerHTML = `<div class="bar">${pick('per', [['total', 'Total'], ['day', 'Per day']], 'per')}${d ? '' : pick('rng', R, 'range')}</div><div class="plot" id="p"></div>` + legend(apps, d ? ['Days are split at midnight, worked out from the closest checks.' + (apps.includes('ig') ? ` Instagram before ${full(D.igreal)} is an estimate from its own graph.` : '')] : apps.includes('ig') && x0 < D.igreal ? ["Dashed: worked out from Instagram's own hourly graph, before we started counting."] : []);
-    if (d) columns($('p'), D.days.map(([l, yt, tt, ig, part]) => ({ l, yt, tt, ig, part })), apps); else lines($('p'), apps.map(z => ({ a: z, pts: clip(D.line[z], x0), est: z === 'ig' ? D.igreal : 0 })), { x0, x1: end, ticks: ticks(x0, end, $('p').clientWidth), ft: full, label: 'Total views over time' });
+    const d = S.per === 'day'; el.innerHTML = `<div class="bar">${pick('per', [['total', 'Total'], ['day', 'Per day']], 'per')}${d ? '' : pick('rng', R, 'range')}</div><div class="plot" id="p"></div>` + legend(apps, d ? ['Days are split at midnight, worked out from the closest checks.' + (apps.includes('ig') ? ` Instagram before ${full(D.igreal)} is an estimate from its own graph.` : '')] : [...(apps.includes('ig') && x0 < D.igreal ? [`Instagram starts ${full(D.igreal)}, our first look.`] : []), ...(apps.some(z => gaps(clip(D.line[z], x0)).length) ? [GAP] : [])]);
+    if (d) columns($('p'), D.days.map(([l, yt, tt, ig, part]) => ({ l, yt, tt, ig, part })), apps); else lines($('p'), apps.map(z => ({ a: z, pts: clip(D.line[z], x0) })), { x0, x1: end, ticks: ticks(x0, end, $('p').clientWidth), ft: full, label: 'Total views over time' });
     wire('per', 'per', () => chart(a)); wire('rng', 'range', () => chart(a));
   } else if (S.met === 'fans') {
     el.innerHTML = `<div class="bar"><p class="mid sm">${apps.map(z => `${LAB[z]} ${D.fans[z]}, was ${D.fans0[z]}`).join(' · ')} on ${dayOf(D.since.t)}</p></div><div class="plot" id="p"></div>` + legend(apps);
@@ -127,9 +128,9 @@ ${tabs(a, z => z === 'all' ? href(v) : on(v, z) ? href(v, z) : '')}<div class="b
   grow(v, apps); if (a === 'yt' || a === 'tt') keep(v, a);
 }
 function grow(v, apps) {
-  const old = v.at < D.since.t - 3600, end = Math.max(...apps.map(z => F.ts[z])), ser = apps.map(z => { let p = v.h[z] || []; p = old || !p.length || p[0][1] === 0 ? p : [[Math.min(v.at, p[0][0]), 0], ...p]; if (p.length && p.at(-1)[0] < F.ts[z]) p = [...p, [F.ts[z], p.at(-1)[1]]]; return { a: z, pts: p, est: z === 'ig' && v.h.ig?.[0][0] < v.igreal ? v.igreal : 0 } }).filter(s => s.pts.length);
+  const old = v.at < D.since.t - 3600, end = Math.max(...apps.map(z => F.ts[z])), ser = apps.map(z => { let p = v.h[z] || []; if (z === 'ig') { p = p.filter(q => q[0] >= v.igreal); if (v.igreal - v.at > 7200) return { a: z, pts: p } } p = old || !p.length || p[0][1] === 0 ? p : [[Math.min(v.at, p[0][0]), 0], ...p]; if (p.length && p.at(-1)[0] < F.ts[z]) p = [...p, [F.ts[z], p.at(-1)[1]]]; return { a: z, pts: p } }).filter(s => s.pts.length);
   const x0 = Math.min(...ser.map(s => s.pts[0][0])); lines($('p'), ser, { x0, x1: end, ticks: ticks(x0, end, $('p').clientWidth), ft: full, label: 'Views since it went up' });
-  const note = []; if (old) note.push(`Counted since ${dayOf(D.since.t)}. The apps don't show how July's views came in.`); if (ser.some(s => s.est)) note.push(`Dashed: from Instagram's own graph, before we started counting.`); $('pl').innerHTML = legend(apps, note);
+  const note = []; if (old) note.push(`Counted since ${dayOf(D.since.t)}. The apps don't show how July's views came in.`); if (!old && v.h.ig && v.igreal - v.at > 7200) note.push(`Instagram starts ${full(v.igreal)}, our first look.`); if (ser.some(s => gaps(s.pts).length)) note.push(GAP); $('pl').innerHTML = legend(apps, note);
 }
 const no = t => `<span class="no">${t}</span>`;
 function every(v) {
