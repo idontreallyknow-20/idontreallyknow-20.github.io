@@ -6,7 +6,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const APPS = [['yt', 'YouTube'], ['ig', 'Instagram'], ['tt', 'TikTok']], LAB = { ...Object.fromEntries(APPS), keep: 'Still watching', all: 'All apps' };
 const when = (t, o) => new Date(t * 1e3).toLocaleString('en-US', { timeZone: 'America/Toronto', ...o });
 const full = t => when(t, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }), dayOf = t => when(t, { month: 'short', day: 'numeric' });
-const name = v => v.name.replace(/\p{Extended_Pictographic}|\uFE0F/gu, '').trim(), plus = n => (n > 0 ? '+' : '') + n0(n), pc = p => (p >= 10 || p % 1 === 0 ? Math.round(p) : p.toFixed(1)) + '%';
+const name = v => v.name.replace(/\p{Extended_Pictographic}|\uFE0F/gu, '').trim(), plus = n => (n > 0 ? '+' : '') + n0(n), pc = p => (p < 10 || p > 99 && p < 100 ? +p.toFixed(1) : Math.round(p)) + '%';
 const dur = s => s >= 36e3 ? n0(s / 3600) + ' h' : s >= 3600 ? (s / 3600).toFixed(1) + ' h' : s >= 60 ? Math.round(s / 60) + ' min' : s > 0 ? Math.round(s) + ' s' : 'Under 3 min';
 const secs = s => (s >= 10 || s % 1 === 0 ? Math.round(s) : s.toFixed(1)) + ' s';
 const S = { met: 'views', range: 'all', per: 'total', sort: 'new', q: '', all: false, who: 'yt' };
@@ -18,7 +18,7 @@ const get = (v, a, k) => {
   if (!on(v, a)) return null; const x = v[a], o = x.own || {};
   if (k === 'gain') return v.g[a];
   if (k === 'watch') return a === 'yt' ? o.hours == null ? null : o.hours * 3600 : a === 'ig' ? x.watch ?? x.est ?? null : o.playsec ?? x.est ?? null;
-  if (k === 'people') return a === 'yt' ? v.deep.yt?.people ?? null : a === 'ig' ? x.viewers : null;
+  if (k === 'people') return a === 'yt' ? v.deep.yt?.people ?? null : a === 'ig' ? x.viewers : v.deep.tt?.people ?? null;
   return box(x[k]) ?? o[k] ?? null;
 };
 const guess = (v, a) => on(v, a) && v[a].est != null;
@@ -38,13 +38,13 @@ function lines(el, series, { x0, x1, ticks, ft, fy = kf, fv = n0, label }) {
   const X = x => L + (x - x0) / (x1 - x0) * (W - L - R), Y = y => T + (1 - y / mx) * (H - T - B); let o = grid(W, H, L, R, B, mx, st, Y, fy);
   let last = -99; for (const [x, l] of ticks) { const h = l.length * 3.4, p = Math.max(L - 8 + h, Math.min(W - h, X(x))); if (p - h < last + 8) continue; last = p + h; o += `<text x="${p}" y="${H - 4}" text-anchor="middle">${l}</text>` }
   const d = p => p.map((q, i) => `${i ? 'L' : 'M'}${X(q[0]).toFixed(1)} ${Y(q[1]).toFixed(1)}`).join('');
-  for (const s of series) { const c = s.a === 'keep' ? 'yt' : s.a, i = s.est ? s.pts.findIndex(p => p[0] >= s.est) : 0, cut = i < 0 ? s.pts.length - 1 : i, P = `fill="none" stroke="var(--${c})" stroke-width="2" stroke-linejoin="round"`;
+  for (const s of series) { const c = s.c || s.a, i = s.est ? s.pts.findIndex(p => p[0] >= s.est) : 0, cut = i < 0 ? s.pts.length - 1 : i, P = `fill="none" stroke="var(--${c})" stroke-width="2" stroke-linejoin="round"`;
     if (cut > 0) o += `<path d="${d(s.pts.slice(0, cut + 1))}" ${P} stroke-dasharray="3 5" stroke-linecap="round"/>`; o += `<path d="${d(s.pts.slice(cut))}" ${P}/>`; const e = s.pts.at(-1); o += `<circle cx="${X(e[0])}" cy="${Y(e[1])}" r="3.5" fill="var(--${c})"/>` }
   el.innerHTML = `<svg role="img" aria-label="${label}">${o}<g class="x"></g></svg><div class="tip"></div>`;
   const tip = el.querySelector('.tip'), g = el.querySelector('.x'), xs = [...new Set(series.flatMap(s => s.pts.map(p => p[0])))].sort((a, b) => a - b);
   const at = (s, x) => { let r = null; for (const p of s.pts) { if (p[0] > x + (x1 - x0) * 1e-6) return r ? r[1] + (p[1] - r[1]) * (x - r[0]) / (p[0] - r[0]) : null; r = p } return r[1] };
   el.onpointermove = el.onpointerdown = e => { const px = e.clientX - el.getBoundingClientRect().left, x = xs.reduce((b, c) => Math.abs(X(c) - px) < Math.abs(X(b) - px) ? c : b, xs[0]), vs = series.map(s => [s.a, at(s, x), s.est && x < s.est]).filter(z => z[1] != null);
-    g.innerHTML = `<line x1="${X(x)}" x2="${X(x)}" y1="${T}" y2="${H - B}" stroke="#7d766c"/>` + vs.map(([a, y]) => `<circle cx="${X(x)}" cy="${Y(y)}" r="4" fill="var(--${a === 'keep' ? 'yt' : a})" stroke="#1e1c1a" stroke-width="2"/>`).join('');
+    g.innerHTML = `<line x1="${X(x)}" x2="${X(x)}" y1="${T}" y2="${H - B}" stroke="#7d766c"/>` + vs.map(([a, y]) => `<circle cx="${X(x)}" cy="${Y(y)}" r="4" fill="var(--${a === 'keep' ? series[0].c : a})" stroke="#1e1c1a" stroke-width="2"/>`).join('');
     tip.innerHTML = `<b>${ft(x)}</b>` + vs.map(([a, y, q]) => `<p class="${a}"><span>${a === 'keep' ? '' : '<i class="k"></i>'}${LAB[a]}</span><span>${q ? '~' : ''}${fv(y)}</span></p>`).join('');
     tip.style.display = 'block'; tip.style.left = Math.max(0, Math.min(W - tip.offsetWidth, X(x) + (X(x) > W / 2 ? -tip.offsetWidth - 14 : 14))) + 'px'; tip.style.top = '10px' };
   el.onpointerleave = () => { tip.style.display = 'none'; g.innerHTML = '' };
@@ -124,7 +124,7 @@ function video(v, a) {
   $('m').innerHTML = `<p style="margin-top:22px"><a href="#/" id="back">← All videos</a></p><div class="vh">${pic(v, 96, 170, 0)}<div><h1>${esc(name(v))}</h1><p class="mid">Posted ${v.posted}${v.secs ? `, ${v.secs} seconds long` : ''}. ${place}</p><div class="go">${APPS.filter(([z]) => on(v, z)).map(([z, l]) => `<a class="${z}" href="${out(v, z)}" target="_blank" rel="noopener"><i class="k"></i>Open on ${l}</a>`).join('')}</div></div></div>
 ${tabs(a, z => z === 'all' ? href(v) : on(v, z) ? href(v, z) : '')}<div class="big"><div class="met">${M.map(([l, x]) => `<div><span>${l}</span><b>${x}</b></div>`).join('')}</div><div class="body"><h3>Views since it went up</h3><div class="plot" id="p"></div><div id="pl"></div></div></div>${a === 'all' ? every(v) : { yt: ytube, ig: insta, tt: tik }[a](v)}`;
   $('back').onclick = e => { if (at0) { e.preventDefault(); history.back() } };
-  grow(v, apps); if (a === 'yt') keep(v);
+  grow(v, apps); if (a === 'yt' || a === 'tt') keep(v, a);
 }
 function grow(v, apps) {
   const old = v.at < D.since.t - 3600, end = Math.max(...apps.map(z => F.ts[z])), ser = apps.map(z => { let p = v.h[z] || []; p = old || !p.length || p[0][1] === 0 ? p : [[Math.min(v.at, p[0][0]), 0], ...p]; if (p.length && p.at(-1)[0] < F.ts[z]) p = [...p, [F.ts[z], p.at(-1)[1]]]; return { a: z, pts: p, est: z === 'ig' && v.h.ig?.[0][0] < v.igreal ? v.igreal : 0 } }).filter(s => s.pts.length);
@@ -135,7 +135,7 @@ const no = t => `<span class="no">${t}</span>`;
 function every(v) {
   const A = APPS.filter(([z]) => on(v, z)).map(z => z[0]), fresh = F.ts.yt - v.at < 864e2 * 2, c = (z, k, f = n0, why = 'Not read yet') => { const x = get(v, z, k); return x == null ? no(why) : f(x) };
   const R = [['Views', z => c(z, 'views') + (z === 'yt' ? least(v, 'yt') : '')], ['Last 24 hours', z => c(z, 'gain', x => x ? plus(x) : 'None', 'Too small to see, the app rounds this count')], ['Watch time', z => (guess(v, z) ? '~' : '') + c(z, 'watch', dur)], ['Average watch', z => c(z, 'avgsec', secs) + (z === 'ig' && get(v, z, 'avgsec') != null ? no('per person, replays included') : '')],
-    ['Kept watching', z => z === 'yt' ? c(z, 'stayed', x => pc(x) + no("didn't swipe away")) : z === 'tt' ? c(z, 'full', x => pc(x) + no('watched to the end')) : no('Only in its phone app')], ['Different people', z => z === 'tt' ? no("TikTok doesn't say") : c(z, 'people')], ['Likes', z => c(z, 'likes')], ['Comments', z => c(z, 'comments')], ['Shares', z => c(z, 'shares')], ['Saves', z => z === 'yt' ? no("YouTube doesn't say") : c(z, 'saves')], ['New followers', z => c(z, 'subs')]];
+    ['Kept watching', z => z === 'yt' ? c(z, 'stayed', x => pc(x) + no("didn't swipe away")) : z === 'tt' ? c(z, 'full', x => pc(x) + no('watched to the end')) : no('Only in its phone app')], ['Different people', z => c(z, 'people', n0, z === 'tt' ? (v.deep?.tt?.odd ? "TikTok's number doesn't add up" : "TikTok hasn't said yet") : z === 'yt' && young(v) ? 'Takes YouTube about 2 days' : 'Not read yet')], ['Likes', z => c(z, 'likes')], ['Comments', z => c(z, 'comments')], ['Shares', z => c(z, 'shares')], ['Saves', z => z === 'yt' ? no("YouTube doesn't say") : c(z, 'saves')], ['New followers', z => c(z, 'subs')]];
   return `<section class="s"><h2>App by app</h2><table class="stk"><thead><tr><th scope="col"><span class="mid" style="font-weight:400">What</span></th>${A.map(z => `<th scope="col" class="${z}"><i class="k"></i>${LAB[z]}</th>`).join('')}</tr></thead><tbody>${R.map(([l, f]) => `<tr><th scope="row">${l}</th>${A.map(z => `<td>${f(z)}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="mid sm" style="margin-top:14px">Pick an app above for its own page: who watched, where they came from and how long they stayed.${til(v, 'all') ? ' ~ means estimated from the views.' : ''}</p></section>`;
 }
 const facts = l => `<section class="s"><h2>Everything else</h2><table><tbody>${l.map(([k, x]) => `<tr><th scope="row">${k}</th><td>${x == null ? no('Not read yet') : x}</td></tr>`).join('')}</tbody></table></section>`;
@@ -148,15 +148,15 @@ function ytube(v) {
   return `<section class="s half"><div><h2>How long people stayed</h2>${d.keep ? `<p class="mid sm">${p ? `On average they watched ${Math.round(p)}% of it. ` : ''}Over 100% means it was on its second loop or more.</p><div class="plot" id="kp" style="height:236px"></div>` : `<p class="why">${young(v) ? SLOW : WAIT}</p>`}</div><div><h2>Stopped or swiped past</h2>${split(get(v, 'yt', 'stayed'), 'stayed to watch', 'swiped away')}</div>
 ${block('How viewers found it', d.found, 'yt')}${block('What they watched on', d.device, 'yt')}${block('Where they live', d.country, 'yt', young(v) ? SLOW : WAIT)}${block('New or coming back', d.back, 'yt', young(v) ? SLOW : WAIT)}</section>` + facts([['Counted as really watching', num(v, 'yt', 'engaged')], ['Different people', num(v, 'yt', 'people')], ['Likes', num(v, 'yt', 'likes')], ['Comments', num(v, 'yt', 'comments')], ['Shares', num(v, 'yt', 'shares')], ['New subscribers', num(v, 'yt', 'subs')], ['Watch time from subscribers', d.subbed == null ? null : pc(d.subbed)]]);
 }
-function keep(v) { const k = v.deep.yt?.keep; if (!k) return; const L = v.secs || 10, m = k.length - 1, tk = []; for (let s = 0, st = L > 20 ? 5 : L > 10 ? 3 : 2; s <= L; s += st) tk.push([s, `0:${String(s).padStart(2, '0')}`]);
-  lines($('kp'), [{ a: 'keep', pts: k.map((y, i) => [i * L / m, y]) }], { x0: 0, x1: L, ticks: tk, ft: x => `${x.toFixed(1)} s in`, fy: y => y + '%', fv: y => Math.round(y) + '%', label: 'How many people were still watching at each second' }) }
+function keep(v, a) { const k = v.deep[a]?.keep; if (!k) return; const L = v.secs || 10, m = k.length - 1, tk = []; for (let s = 0, st = L > 20 ? 5 : L > 10 ? 3 : 2; s <= L; s += st) tk.push([s, `0:${String(s).padStart(2, '0')}`]);
+  lines($('kp'), [{ a: 'keep', c: a, pts: k.map((y, i) => [i * L / m, y]) }], { x0: 0, x1: L, ticks: tk, ft: x => `${x.toFixed(1)} s in`, fy: y => y + '%', fv: y => Math.round(y) + '%', label: 'How many people were still watching at each second' }) }
 function insta(v) {
   const d = v.deep.ig || {}, x = v.ig, per = x.viewers ? x.views / x.viewers : null;
   return `<section class="s half">${block('Age', d.age, 'ig')}${block('Men and women', d.gender, 'ig')}</section>` + facts([['Different people', num(v, 'ig', 'people')], ['Views per person', per && per.toFixed(1)], ['Likes', num(v, 'ig', 'likes')], ['Likes per 100 people', x.viewers ? (100 * x.likes / x.viewers).toFixed(1) : null], ['Comments', num(v, 'ig', 'comments')], ['Shares', num(v, 'ig', 'shares')], ['Saves', num(v, 'ig', 'saves')], ['New followers', num(v, 'ig', 'subs')], ['Second by second, skips', no('Instagram only shows these in its phone app')], ['Where viewers came from', no("Instagram doesn't say for reels on its website")]]);
 }
 function tik(v) {
   const d = v.deep.tt || {}, stop = d.stop || D.aud.tt.stop[v.tt.id], few = get(v, 'tt', 'views') < 100, W = few ? 'TikTok needs about 100 views before it shows this.' : WAIT;
-  return `<section class="s half"><div><h2>Watched to the end</h2>${split(get(v, 'tt', 'full'), 'finished it', 'left early')}</div>${d.keep ? '<div><h2>How long people stayed</h2><div class="plot" id="kp" style="height:236px"></div></div>' : `<div><h2>Where people leave</h2><p class="why">${stop ? `Most people who left did it ${+stop.split(':')[1]} second${+stop.split(':')[1] === 1 ? '' : 's'} in.` : W}</p></div>`}${block('How viewers found it', d.found, 'tt', W)}${block('Age', d.age, 'tt', W)}${block('Where they live', d.country, 'tt', W)}${block('Men and women', d.gender, 'tt', W)}</section>` + facts([['Likes', num(v, 'tt', 'likes')], ['Comments', num(v, 'tt', 'comments')], ['Shares', num(v, 'tt', 'shares')], ['Saves', num(v, 'tt', 'saves')], ['New followers', num(v, 'tt', 'subs')], ['Different people', no("TikTok doesn't say")]]);
+  return `<section class="s half"><div><h2>Watched to the end</h2>${split(get(v, 'tt', 'full'), 'finished it', 'left early')}</div>${d.keep ? `<div><h2>How long people stayed</h2><p class="mid sm">${stop ? `Most people who left did it ${+stop.split(':')[1]} second${+stop.split(':')[1] === 1 ? '' : 's'} in.` : 'Out of everyone who started it.'}</p><div class="plot" id="kp" style="height:236px"></div></div>` : `<div><h2>Where people leave</h2><p class="why">${stop ? `Most people who left did it ${+stop.split(':')[1]} second${+stop.split(':')[1] === 1 ? '' : 's'} in.` : W}</p></div>`}${block('How viewers found it', d.found, 'tt', W)}${block('Age', d.age, 'tt', W)}${block('Where they live', d.country, 'tt', W)}${block('Men and women', d.gender, 'tt', W)}</section>` + facts([['Likes', num(v, 'tt', 'likes')], ['Comments', num(v, 'tt', 'comments')], ['Shares', num(v, 'tt', 'shares')], ['Saves', num(v, 'tt', 'saves')], ['New followers', num(v, 'tt', 'subs')], ['New to NerfChess', d.new == null ? no(few ? W : 'Not read yet') : pc(d.new)], ['Different people', num(v, 'tt', 'people') ?? no(d.odd ? "TikTok's number doesn't add up" : "TikTok hasn't said yet")]]);
 }
 
 /* ---------- pages: #/ , #/ig , #/video/ID , #/video/ID/ig ---------- */
