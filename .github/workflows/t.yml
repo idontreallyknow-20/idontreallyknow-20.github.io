@@ -18,8 +18,16 @@ jobs:
           "title: " + (Get-Process app).MainWindowTitle
           "loaded: " + (Test-Path "$env:LOCALAPPDATA\NerfChess Views")
           [U]::SetCursorPos(500,400); 1..60 | % {[U]::mouse_event(0x800,0,0,-120,0); Start-Sleep -m 40}; Start-Sleep 3; shot b
+          $e=@(Get-Process msedge -ea 0).Count
+          [U]::mouse_event(2,0,0,0,0);[U]::mouse_event(4,0,0,0,0); 1..150 | % {[U]::mouse_event(0x800,0,0,-120,0); Start-Sleep -m 30}; Start-Sleep 2; shot b
+          [System.Windows.Forms.SendKeys]::SendWait("+{TAB}"); Start-Sleep 1; shot c
           Stop-Process -Name app; Start-Sleep 2
           New-NetFirewallRule -DisplayName x -Direction Outbound -Program "$pwd\app.exe" -Action Block | Out-Null
-          Start-Process .\app.exe; Start-Sleep 15; shot c
+          Start-Process .\app.exe; Start-Sleep 14; Remove-NetFirewallRule -DisplayName x
+          $f=$false; [System.Windows.Forms.SendKeys]::SendWait("{TAB}{ENTER}"); Start-Sleep 9; shot d
+          1..40 | % {[U]::mouse_event(0x800,0,0,-1200,0); Start-Sleep -m 60}; Start-Sleep 2
+          [U]::SetCursorPos(200,300); [U]::mouse_event(2,0,0,0,0);[U]::mouse_event(4,0,0,0,0); Start-Sleep 1
+          [System.Windows.Forms.SendKeys]::SendWait("+{TAB}{ENTER}"); Start-Sleep 7; shot e
+          "edge before $e after " + @(Get-Process msedge -ea 0).Count
       - uses: actions/upload-artifact@v4
         with: {name: shots, path: "*.png"}
