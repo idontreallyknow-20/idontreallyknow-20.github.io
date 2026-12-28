@@ -17,7 +17,7 @@ const on = (v, a) => !!v[a] && !(a === 'yt' && v.noyt), box = z => z && typeof z
 const get = (v, a, k) => {
   if (!on(v, a)) return null; const x = v[a], o = x.own || {};
   if (k === 'gain') return v.g[a];
-  if (k === 'watch') return a === 'yt' ? o.hours == null ? null : o.hours * 3600 : a === 'ig' ? x.watch ?? x.est ?? null : o.playsec ?? x.est ?? null;
+  if (k === 'watch') return a === 'yt' ? o.hours == null ? x.est ?? null : o.hours * 3600 : a === 'ig' ? x.watch ?? x.est ?? null : o.playsec ?? x.est ?? null;
   if (k === 'people') return a === 'yt' ? v.deep.yt?.people ?? null : a === 'ig' ? x.viewers : v.deep.tt?.people ?? null;
   return box(x[k]) ?? o[k] ?? null;
 };
