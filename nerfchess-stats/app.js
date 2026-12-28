@@ -125,7 +125,7 @@ function paint(a, b, intro) {
       if (p > 0) { const t = ease((p - rnd[i] * .38) / .62), dx = B[j] - x, dy = B[j + 1] - y, w = Math.sin(t * Math.PI) * (rnd[i] - .5) * .34; x += dx * t - dy * w; y += dy * t + dx * w }
       if (intro < 1) { const t = Math.max(0, Math.min(1, (intro - x / W * .3 - rnd[i] * .22) / .48)), q = 1 - Math.pow(1 - t, 3); x = S[j] + (x - S[j]) * q; y = S[j + 1] + (y - S[j + 1]) * q }
       if (mk > .01) { const dx = x - mouse.x, dy = y - mouse.y, q = dx * dx + dy * dy; if (q < rad * rad && q > .01) { const l = Math.sqrt(q), f = (1 - l / rad); x += dx / l * f * f * 30 * mk; y += dy / l * f * f * 30 * mk } }
-      cx.fillRect(Math.round(x * R - d / 2), Math.round(y * R - d / 2), d, d);
+      if (R < 1.5) cx.fillRect(Math.round(x * R - d / 2), Math.round(y * R - d / 2), d, d); else cx.fillRect(x * R - d / 2, y * R - d / 2, d, d); // sharp screens: exact spots, no banding
     }
   }
 }
