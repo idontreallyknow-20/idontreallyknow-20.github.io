@@ -9,7 +9,7 @@ const when = (t, o) => new Date(t * 1e3).toLocaleString('en-US', { timeZone: 'Am
 const full = t => when(t, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 const name = v => v.name.replace(/\p{Extended_Pictographic}|\uFE0F/gu, '').trim();
 const NONE = '<span class="none" title="Not known">–</span>';
-const S = { what: 'total', range: 'all', app: 'all', sort: 'total', dir: -1, q: '', open: null };
+const S = { what: 'total', range: 'all', app: 'all', sort: 'total', dir: -1, q: '', open: null, who: 'yt' };
 let D, F, V;
 
 /* ---------- one number from one video. null means nobody knows it, never zero ---------- */
@@ -32,13 +32,14 @@ function sum(v, k) {
 const hrs = h => h >= 10 ? n0(h) + ' h' : h >= 1 ? h.toFixed(1) + ' h' : Math.round(h * 60) + ' min', pct = p => p.toFixed(1) + '%', sec = s => (s % 1 ? s.toFixed(1) : s) + ' s', plus = n => (n > 0 ? '+' : '') + n0(n);
 const low = (v, a) => a === 'yt' && !!v.yt?.min;
 const A = (k, l, f = n0, t = '') => ({ k, l, f, t, g: (v, a) => [raw(v, a, k), k === 'views' && low(v, a)] }), X = (k, l, f = n0, t = '') => ({ k, l, f, t, g: v => sum(v, k) });
+const per = v => v.ig?.viewers ? v.ig.views / v.ig.viewers : null, likeRate = v => v.ig?.viewers ? 100 * v.ig.likes / v.ig.viewers : null;
 const base = [{ k: 'at', l: 'Posted', f: t => when(t, { month: 'short', day: 'numeric' }), g: v => [v.at, false] }, { k: 'secs', l: 'Length', f: sec, g: v => [v.secs, false] }];
 const COLS = {
   all: [{ k: 'total', l: 'Total views', f: n0, main: 1, g: v => [v.total, low(v, 'yt')] }, ...APPS.map(([a, l]) => ({ k: a, l, f: n0, g: v => [raw(v, a, 'views'), low(v, a)] })),
     X('gain', 'Last 24 h', plus), ...base, X('likes', 'Likes'), X('comments', 'Comments'), X('shares', 'Shares'), X('saves', 'Saves', n0, 'TikTok and Instagram'), X('hours', 'Watch time', hrs, 'YouTube and TikTok'),
     { k: 'stayed', l: 'Stayed', f: pct, t: 'YouTube: people who watched instead of swiping past', g: v => [raw(v, 'yt', 'stayed'), false] }, { k: 'full', l: 'Finished', f: pct, t: 'TikTok: people who watched to the end', g: v => [raw(v, 'tt', 'full'), false] }],
   yt: [{ ...A('views', 'Views'), main: 1 }, A('gain', 'Last 24 h', plus), ...base, A('stayed', 'Stayed', pct, 'People who watched instead of swiping past'), A('avgsec', 'Avg watch', sec), A('avgpct', 'Avg watched', pct, 'Over 100% means people looped it'), A('hours', 'Watch time', hrs), A('likes', 'Likes'), A('comments', 'Comments'), A('shares', 'Shares'), A('subs', 'New subs')],
-  ig: [{ ...A('views', 'Views'), main: 1 }, A('gain', 'Last 24 h', plus), ...base, A('viewers', 'People reached'), A('likes', 'Likes'), A('comments', 'Comments'), A('shares', 'Shares'), A('saves', 'Saves'), A('subs', 'New followers')],
+  ig: [{ ...A('views', 'Views'), main: 1 }, A('gain', 'Last 24 h', plus), ...base, A('viewers', 'People'), { k: 'per', l: 'Views each', f: x => x.toFixed(1), t: 'How many times each person watched, on average', g: v => [per(v), false] }, { k: 'lp', l: 'Likes per 100', t: 'Likes for every 100 people who saw it', f: x => x.toFixed(1), g: v => [likeRate(v), false] }, A('likes', 'Likes'), A('comments', 'Comments'), A('shares', 'Shares'), A('saves', 'Saves'), A('subs', 'Follows')],
   tt: [{ ...A('views', 'Views'), main: 1 }, A('gain', 'Last 24 h', plus), ...base, A('full', 'Finished', pct, 'People who watched to the end'), A('avgsec', 'Avg watch', sec), A('hours', 'Watch time', hrs), A('likes', 'Likes'), A('comments', 'Comments'), A('shares', 'Shares'), A('saves', 'Saves'), A('subs', 'New followers')]
 };
 const val = (c, v) => c.g(v, S.app), pic = v => v.art ? `<img src="art/${v.id}.webp" alt="" loading="lazy" width="30" height="40">` : '<img alt="" width="30" height="40">';
@@ -111,7 +112,7 @@ function detail(v) {
   const link = { yt: `https://www.youtube.com/shorts/${v.id}`, tt: v.tt && `https://www.tiktok.com/@nerfchess/video/${v.tt.id}`, ig: v.ig && `https://www.instagram.com/reel/${v.ig.id}/` };
   const bit = (n, s, p) => n == null ? '' : `${n0(n)} ${n === 1 ? s : p}`;
   $('in').innerHTML = `<div><b>Views since it went up</b><div class="plot"></div><div class="legend"></div></div><dl>${APPS.map(([a, l]) => { const n = raw(v, a, 'views'), g = k => raw(v, a, k); if (n == null) return `<div class="${a}"><dt><span><i class="k"></i>${l}</span><span class="mid">Not found there</span></dt></div>`;
-    const s = [g('gain') != null && g('gain') > 0 ? `+${n0(g('gain'))} in 24 h` : '', bit(g('likes'), 'like', 'likes'), bit(g('comments'), 'comment', 'comments'), bit(g('shares'), 'share', 'shares'), bit(g('saves'), 'save', 'saves'), g('hours') ? hrs(g('hours')) + ' watched' : '', g('stayed') != null ? pct(g('stayed')) + ' stayed' : '', g('full') != null ? pct(g('full')) + ' finished' : '', g('avgsec') != null ? sec(g('avgsec')) + ' average watch' : ''].filter(Boolean).join(', ');
+    const s = [g('gain') != null && g('gain') > 0 ? `+${n0(g('gain'))} in 24 h` : '', bit(g('likes'), 'like', 'likes'), bit(g('comments'), 'comment', 'comments'), bit(g('shares'), 'share', 'shares'), bit(g('saves'), 'save', 'saves'), g('hours') ? hrs(g('hours')) + ' watched' : '', g('stayed') != null ? pct(g('stayed')) + ' stayed' : '', g('full') != null ? pct(g('full')) + ' finished' : '', g('avgsec') != null ? sec(g('avgsec')) + ' average watch' : '', a === 'ig' && v.ig.viewers ? `${n0(v.ig.viewers)} people, ${per(v).toFixed(1)} views each` : ''].filter(Boolean).join(', ');
     return `<div class="${a}"><dt><a href="${link[a]}" target="_blank" rel="noopener"><i class="k"></i>${l}</a><span>${n0(n)}</span></dt><dd>${s || 'Nothing else read yet'}</dd></div>` }).join('')}</dl>`;
   const old = v.at < D.since.t - 3600, end = Math.max(F.ts.yt, F.ts.tt), box = $('in').querySelector('.plot'), leg = $('in').querySelector('.legend');
   const ser = APPS.filter(([a]) => v.h[a]?.length).map(([a]) => ({ a, pts: [...(old || (a === 'ig' && v.h.ig[0][0] - v.at > 7200) ? [] : [[v.at, 0]]), ...v.h[a].filter(p => p[0] > v.at)] })).filter(s => s.pts.length);
@@ -131,24 +132,44 @@ function controls() {
   seg('what', [['total', 'Total'], ['day', 'New each day']], 'what', chart);
   seg('range', [['d1', '24 h'], ['d3', '3 days'], ...(F.ts.yt - D.since.t > 7 * 864e2 ? [['d7', '7 days']] : []), ['all', 'All']], 'range', chart);
   seg('app', [['all', 'All apps'], ...APPS], 'app', () => { chart(); table() });
+  seg('whoapp', APPS, 'who', who);
 }
 function page() {
   const day = Object.values(D.day).filter(x => x != null).reduce((s, x) => s + x, 0), igIn = D.day.ig != null, both = igIn ? 'All three apps' : 'YouTube and TikTok', d0 = when(D.since.t, { month: 'short', day: 'numeric' });
   const wk = D.week, wkn = wk ? Object.values(wk).reduce((s, x) => s + x, 0) : D.since.yt + D.since.tt, fans = D.fans.yt + D.fans.ig + D.fans.tt, f0 = D.fans0.yt + D.fans0.ig + D.fans0.tt, P = D.app, hours = P.yt.hours + P.tt.hours;
-  $('when').textContent = `YouTube and TikTok counted ${F.read.yt}. Instagram counted ${F.igread}.`;
+  fresh(); kept(); who();
   $('kpi').innerHTML = [['Total views', n0(F.total), `on ${V.length} videos`], ['Last 24 hours', '+' + n0(day), both], [wk ? 'Last 7 days' : 'Since ' + d0, '+' + n0(wkn), wk && wk.ig != null ? 'All three apps' : 'YouTube and TikTok'], ['Followers', n0(fans), `+${fans - f0} since ${d0}`], ['Watch time', n0(hours) + ' h', 'YouTube and TikTok']].map(([a, b, c]) => `<div><span>${a}</span><strong>${b}</strong><span>${c}</span></div>`).join('');
   const inst = { yt: 'nyt', ig: 'nig', tt: 'ntt' }, c = (x, f = n0) => x == null ? NONE : f(x);
   $('apps').innerHTML = `<table><thead><tr>${['App', 'Views', 'Share', 'Last 24 h', 'Videos', 'Followers', 'Likes', 'Comments', 'Shares', 'Saves', 'Watch time', 'Views last read', 'Account stats last read'].map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${APPS.map(([a, l]) => `<tr class="${a}"><td><i class="k"></i>${l}</td><td>${n0(F[a + 'sum'])}</td><td>${Math.round(100 * F[a + 'sum'] / F.total)}%</td><td>${c(D.day[a], plus)}</td><td>${F[inst[a]]}</td><td>${D.fans[a]} <span class="mid">(+${D.fans[a] - D.fans0[a]})</span></td><td>${c(P[a].likes)}</td><td>${c(P[a].comments)}</td><td>${c(P[a].shares)}</td><td>${c(P[a].saves)}</td><td>${c(P[a].hours, hrs)}</td><td class="mid">${a === 'ig' ? F.igread : F.read[a]}</td><td class="mid">${D.ownread[a]}</td></tr>`).join('')}</tbody></table>`;
   $('up').innerHTML = `<h2>Up the most in 24 hours</h2><p class="mid" style="font-size:14px">${both}</p><ol>${V.map(v => [v, sum(v, 'gain')[0]]).filter(z => z[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([v, n]) => `<li><button data-j="${v.id}">${pic(v)}<span>${esc(name(v))}</span><b>+${n0(n)}</b></button></li>`).join('')}</ol>`;
   $('up').onclick = e => { const b = e.target.closest('[data-j]'); if (b) jump(b.dataset.j) };
-  $('tips').innerHTML = F.teach.filter(t => t.main).map(t => `<li><h3>${esc(t.title)}</h3><p>${esc(t.text)}${t.kind === 'early' ? ' (Early sign, needs more videos.)' : ''}</p></li>`).join('');
-  $('foot').innerHTML = `All times are Toronto time. Views are counted every hour from 9 AM to 11 PM. YouTube gives exact counts for its 15 newest videos and rounded ones for the rest, so their small gains can't be seen. Watch time, stayed, finished and some likes and comments come from the accounts' own stats, last read ${D.ownread.yt}, and YouTube's can run a day or two behind. Watch time covers ${P.yt.of} of ${F.nyt} YouTube videos so far. <a href="https://nerfchess.com">nerfchess.com</a>`;
+  $('tips').innerHTML = F.teach.filter(t => t.main).sort((a, b) => a.main - b.main).map(t => `<li><h3>${esc(t.title)}</h3><p>${esc(t.text)}${t.kind === 'early' ? ' (Early sign, needs more videos.)' : ''}</p></li>`).join('');
+  $('foot').innerHTML = `All times are Toronto time. YouTube and TikTok views are counted every hour, day and night. Instagram only opens to the signed-in account, so it updates while that account is open. YouTube gives exact counts for its 15 newest videos and rounded ones for the rest, so their small gains can't be seen. Watch time, stayed, finished and some likes and comments come from the accounts' own stats, last read ${D.ownread.yt}, and YouTube's can run a day or two behind. Watch time covers ${P.yt.of} of ${F.nyt} YouTube videos so far. <a href="https://nerfchess.com">nerfchess.com</a>`;
   controls(); chart(); table();
+}
+// how old each app's numbers are, kept current while the page is open
+const ago = t => { const m = Math.max(0, Math.round((Date.now() / 1e3 - t) / 60)); return m < 2 ? 'just now' : m < 60 ? m + ' min ago' : m < 48 * 60 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' days ago' };
+function fresh() { $('when').innerHTML = 'Counted: ' + APPS.map(([a, l]) => `<span class="${a}" title="${full(F.ts[a])}"><i class="k"></i>${l} ${ago(F.ts[a])}</span>`).join('') }
+// YouTube: how many people stayed on each December Short
+function kept() {
+  const l = V.filter(v => v.new && raw(v, 'yt', 'stayed') != null).sort((a, b) => raw(b, 'yt', 'stayed') - raw(a, 'yt', 'stayed'));
+  $('kept').innerHTML = `<h2>Who stays to watch</h2><p class="mid">YouTube: out of everyone shown a Short, how many didn't swipe past. December videos.</p><ol class="bars">${l.map(v => { const s = raw(v, 'yt', 'stayed'); return `<li><button data-j="${v.id}"><span>${esc(name(v))}</span><i><u style="width:${s}%${s >= 70 ? '' : ';background:var(--dim)'}"></u></i><b>${pct(s)}</b><em>${n0(raw(v, 'yt', 'views'))}${low(v, 'yt') ? '+' : ''}</em></button></li>` }).join('')}</ol><p class="mid">Yellow is 70% or more. The number on the right is YouTube views.</p>`;
+  $('kept').onclick = e => { const b = e.target.closest('[data-j]'); if (b) jump(b.dataset.j) };
+}
+// who's watching
+function who() {
+  const A = D.aud, a = S.who, y = A[a], d = t => when(t, { month: 'short', day: 'numeric' });
+  const block = (t, rows) => `<div><h3>${t}</h3><ol class="bars">${rows.map(([l, p]) => `<li><div><span>${l}</span><i><u style="width:${p}%"></u></i><b>${p % 1 ? p.toFixed(1) : p}%</b></div></li>`).join('')}</ol></div>`;
+  const facts = l => `<div><h3>The people</h3><dl>${l.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>`;
+  $('aud').innerHTML = a === 'yt' ? facts([['People, ' + y.span, n0(y.people)], ['New to NerfChess', y.new + '%'], ['Watch time from subscribers', y.subbed + '%'], ['Subscribers', n0(D.fans.yt)]]) + block('Where they find it', y.found) + block('What they watch on', y.device) + block('Age', y.age) + block('Top countries', y.country)
+    : a === 'tt' ? facts([['Views, ' + y.span, n0(y.views)], ['Opened the profile', n0(y.profile)], ['New to NerfChess', y.who.new + '%'], ['Followers', n0(D.fans.tt)]]) + block('Where they find it', y.found) + block('Age', y.who.age) + block('Top countries', y.who.country)
+    : facts([['People, ' + y.span, n0(y.people)], ['Not followers', y.nonfollow + '%'], ['Liked, commented or shared', n0(y.engaged)], ['Opened the profile', n0(y.profile)], ['Followers', n0(D.fans.ig)]]);
+  $('audn').textContent = `Read ${d(y.at)}${y.through ? `, covers up to ${y.through}` : ''}. ${a === 'tt' ? `Age and countries are for ${y.who.video}. ` : a === 'ig' ? "Instagram isn't showing ages or countries for this account yet. " : ''}${a === 'ig' ? '' : `Comments: ${A.comments.text}`}`;
 }
 const get = async u => { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw 0; return r.json() };
 async function load() {
   const a = (await Promise.allSettled([get(LIVE), get('data.json')])).filter(r => r.status === 'fulfilled' && r.value?.line).map(r => r.value).sort((x, y) => y.F.ts.yt - x.F.ts.yt)[0];
   if (a && (!D || a.F.ts.yt > F.ts.yt)) { D = a; F = a.F; V = a.videos; page() } else if (!D) $('when').textContent = "The numbers didn't load. Check your internet, then refresh.";
 }
-load(); setInterval(() => document.hidden || load(), 5 * 60e3);
+load(); setInterval(() => document.hidden || load().then(() => D && fresh()), 60e3 * 5);
 let w = innerWidth, to; addEventListener('resize', () => { if (!D || innerWidth === w) return; w = innerWidth; clearTimeout(to); to = setTimeout(() => { chart(); if (S.open) table() }, 100) });
