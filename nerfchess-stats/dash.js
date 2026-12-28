@@ -9,7 +9,7 @@ const when = (t, o) => new Date(t * 1e3).toLocaleString('en-US', { timeZone: 'Am
 const full = t => when(t, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 const name = v => v.name.replace(/\p{Extended_Pictographic}|\uFE0F/gu, '').trim();
 const NONE = '<span class="none" title="Not known">–</span>';
-const S = { what: 'total', range: 'all', app: 'all', sort: 'total', dir: -1, q: '', open: null, who: 'yt' };
+const S = { what: 'total', range: 'all', app: 'all', sort: 'total', dir: -1, q: '', open: null, who: 'yt', allv: false, allk: false };
 let D, F, V;
 
 /* ---------- one number from one video. null means nobody knows it, never zero ---------- */
@@ -29,7 +29,7 @@ function sum(v, k) {
   const on = HAS[k].filter(a => v[a] && !(a === 'yt' && v.noyt)), l = on.map(a => raw(v, a, k)), ok = l.filter(x => x != null);
   return ok.length ? [ok.reduce((s, x) => s + x, 0), ok.length < on.length] : [null, false];
 }
-const hrs = h => h >= 10 ? n0(h) + ' h' : h >= 1 ? h.toFixed(1) + ' h' : Math.round(h * 60) + ' min', pct = p => p.toFixed(1) + '%', sec = s => (s % 1 ? s.toFixed(1) : s) + ' s', plus = n => (n > 0 ? '+' : '') + n0(n);
+const hrs = h => h >= 10 ? n0(h) + '\u00a0h' : h >= 1 ? h.toFixed(1) + '\u00a0h' : Math.round(h * 60) + '\u00a0min', pct = p => p.toFixed(1) + '%', sec = s => (s % 1 ? s.toFixed(1) : s) + '\u00a0s', plus = n => (n > 0 ? '+' : '') + n0(n);
 const low = (v, a) => a === 'yt' && !!v.yt?.min;
 const A = (k, l, f = n0, t = '') => ({ k, l, f, t, g: (v, a) => [raw(v, a, k), k === 'views' && low(v, a)] }), X = (k, l, f = n0, t = '') => ({ k, l, f, t, g: v => sum(v, k) });
 const per = v => v.ig?.viewers ? v.ig.views / v.ig.viewers : null, likeRate = v => v.ig?.viewers ? 100 * v.ig.likes / v.ig.viewers : null;
@@ -57,7 +57,7 @@ function lines(box, series, { x0, x1, ticks, ft, vals = n0 }) {
   const W = box.clientWidth, H = box.clientHeight, L = 44, R = 12, B = 24, T = 8, top = Math.max(1, ...series.flatMap(s => s.pts.map(p => p[1]))), st = nice(top), mx = Math.max(top * 1.04, st);
   const X = x => L + (x - x0) / (x1 - x0) * (W - L - R), Y = y => T + (1 - y / mx) * (H - T - B); let o = '';
   for (let y = 0; y <= mx; y += st) o += `<line x1="${L}" x2="${W - R}" y1="${Y(y)}" y2="${Y(y)}" stroke="#38342f"/><text x="${L - 9}" y="${Y(y) + 4}" text-anchor="end">${kf(y)}</text>`;
-  for (const [x, l] of ticks) o += `<text x="${X(x)}" y="${H - 4}" text-anchor="${X(x) > W - 40 ? 'end' : X(x) < L + 16 ? 'start' : 'middle'}">${l}</text>`;
+  let last = -99; for (const [x, l] of ticks) { const h = l.length * 3.4, p = Math.max(L - 8 + h, Math.min(W - h, X(x))); if (p - h < last + 8) continue; last = p + h; o += `<text x="${p}" y="${H - 4}" text-anchor="middle">${l}</text>` }
   for (const s of series) { o += `<path d="${s.pts.map((p, i) => `${i ? 'L' : 'M'}${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join('')}" fill="none" stroke="var(--${s.a})" stroke-width="2" stroke-linejoin="round"/>`; const e = s.pts.at(-1); o += `<circle cx="${X(e[0])}" cy="${Y(e[1])}" r="3.5" fill="var(--${s.a})"/>` }
   box.innerHTML = `<svg role="img" aria-label="Views over time">${o}<g class="x"></g></svg><div class="tip"></div>`;
   const tip = box.querySelector('.tip'), g = box.querySelector('.x'), xs = [...new Set(series.flatMap(s => s.pts.map(p => p[0])))].sort((a, b) => a - b);
@@ -72,7 +72,7 @@ function lines(box, series, { x0, x1, ticks, ft, vals = n0 }) {
 function bars(box, days, apps) {
   const W = box.clientWidth, H = box.clientHeight, L = 44, R = 12, B = 24, T = 20, tot = d => apps.reduce((s, a) => s + d[a], 0), top = Math.max(1, ...days.map(tot)), st = nice(top), mx = Math.max(top * 1.04, st), w = (W - L - R) / days.length, bw = Math.min(72, w * .62), Y = y => T + (1 - y / mx) * (H - T - B); let o = '';
   for (let y = 0; y <= mx; y += st) o += `<line x1="${L}" x2="${W - R}" y1="${Y(y)}" y2="${Y(y)}" stroke="#38342f"/><text x="${L - 9}" y="${Y(y) + 4}" text-anchor="end">${kf(y)}</text>`;
-  const every = Math.ceil(days.length / (W / 70));
+  const every = Math.ceil(days.length / ((W - 50) / 50));
   days.forEach((d, i) => { const x = L + w * i + (w - bw) / 2; let b = 0; for (const a of apps) { if (!d[a]) continue; const y = Y(b + d[a]), h = Y(b) - y; o += `<rect x="${x}" y="${y}" width="${bw}" height="${Math.max(1, h - (b ? 2 : 0))}" fill="var(--${a})"/>`; b += d[a] }
     if (w > 46) o += `<text x="${x + bw / 2}" y="${Y(b) - 6}" text-anchor="middle" style="fill:var(--ink)">${n0(b)}</text>`; if (i % every === 0) o += `<text x="${x + bw / 2}" y="${H - 4}" text-anchor="middle">${d.l}</text>` });
   box.innerHTML = `<svg role="img" aria-label="New views each day">${o}</svg><div class="tip"></div>`; const tip = box.querySelector('.tip');
@@ -102,8 +102,10 @@ function table() {
   const cols = COLS[S.app]; if (!cols.some(c => c.k === S.sort)) { S.sort = cols[0].k; S.dir = -1 }
   const c0 = cols.find(c => c.k === S.sort), q = S.q.toLowerCase(), list = V.filter(v => (S.app === 'all' || raw(v, S.app, 'views') != null) && v.name.toLowerCase().includes(q));
   list.sort((a, b) => { const x = val(c0, a)[0], y = val(c0, b)[0]; return x == null ? y == null ? 0 : 1 : y == null ? -1 : (x - y) * S.dir || b.at - a.at });
+  const cap = 12, cut = !S.allv && !q && list.length > cap + 3, rows = cut ? list.slice(0, cap) : list;
   $('vh').textContent = q ? `${list.length} ${list.length === 1 ? 'video' : 'videos'} found` : `All ${list.length} videos`;
-  $('t').innerHTML = `<thead><tr><th scope="col"><span class="vn">Video</span></th>${cols.map(c => `<th scope="col"${c.k === S.sort ? ` aria-sort="${S.dir < 0 ? 'descending' : 'ascending'}"` : ''}><button data-s="${c.k}" title="${esc(c.t || 'Sort by ' + c.l.toLowerCase())}">${c.l}${c.k === S.sort ? S.dir < 0 ? ' ↓' : ' ↑' : ''}</button></th>`).join('')}</tr></thead><tbody>${list.map(v => `<tr class="r${S.open === v.id ? ' open' : ''}" data-v="${v.id}"><td><button class="v" aria-expanded="${S.open === v.id}">${pic(v)}<span>${esc(name(v))}</span></button></td>${cols.map(c => { const [x, part] = val(c, v); return `<td${c.main ? ' class="main"' : ''}>${x == null ? NONE : c.f(x) + (part ? '<span class="mid" title="At least this many">+</span>' : '')}</td>` }).join('')}</tr>${S.open === v.id ? `<tr><td class="box" colspan="${cols.length + 1}"><div class="in" id="in"></div></td></tr>` : ''}`).join('') || `<tr><td colspan="${cols.length + 1}" class="mid" style="padding:24px 20px">No video has that in its name.</td></tr>`}</tbody>`;
+  $('t').innerHTML = `<thead><tr><th scope="col"><span class="vn">Video</span></th>${cols.map(c => `<th scope="col"${c.k === S.sort ? ` aria-sort="${S.dir < 0 ? 'descending' : 'ascending'}"` : ''}><button data-s="${c.k}" title="${esc(c.t || 'Sort by ' + c.l.toLowerCase())}">${c.l}${c.k === S.sort ? S.dir < 0 ? ' ↓' : ' ↑' : ''}</button></th>`).join('')}</tr></thead><tbody>${rows.map(v => `<tr class="r${S.open === v.id ? ' open' : ''}" data-v="${v.id}"><td><button class="v" aria-expanded="${S.open === v.id}">${pic(v)}<span>${esc(name(v))}</span></button></td>${cols.map(c => { const [x, part] = val(c, v); return `<td${c.main ? ' class="main"' : ''}>${x == null ? NONE : c.f(x) + (part ? '<span class="mid" title="At least this many">+</span>' : '')}</td>` }).join('')}</tr>${S.open === v.id ? `<tr><td class="box" colspan="${cols.length + 1}"><div class="in" id="in"></div></td></tr>` : ''}`).join('') || `<tr><td colspan="${cols.length + 1}" class="mid" style="padding:24px 20px">No video has that in its name.</td></tr>`}</tbody>`;
+  $('more').hidden = !!q || list.length <= cap + 3; $('more').textContent = cut ? `Show all ${list.length} videos` : 'Show fewer'; edge();
   $('tn').innerHTML = `Tap a video to see how it grew. A dash means the number isn't known, not zero. ${S.app === 'all' ? 'A + means at least that many: YouTube rounds some counts down, and some apps\' likes and shares haven\'t been read yet. Stayed is YouTube only, finished is TikTok only. ' : ''}${D.day.ig == null && S.app !== 'yt' && S.app !== 'tt' ? 'Last 24 h leaves out Instagram until it has a full day of counts. ' : ''}${S.app === 'ig' ? "Instagram's watch time and skip rate only show in its phone app. " : ''}`;
   if (S.open && $('in')) detail(V.find(v => v.id === S.open));
 }
@@ -113,7 +115,7 @@ function detail(v) {
   const bit = (n, s, p) => n == null ? '' : `${n0(n)} ${n === 1 ? s : p}`;
   $('in').innerHTML = `<div><b>Views since it went up</b><div class="plot"></div><div class="legend"></div></div><dl>${APPS.map(([a, l]) => { const n = raw(v, a, 'views'), g = k => raw(v, a, k); if (n == null) return `<div class="${a}"><dt><span><i class="k"></i>${l}</span><span class="mid">Not found there</span></dt></div>`;
     const s = [g('gain') != null && g('gain') > 0 ? `+${n0(g('gain'))} in 24 h` : '', bit(g('likes'), 'like', 'likes'), bit(g('comments'), 'comment', 'comments'), bit(g('shares'), 'share', 'shares'), bit(g('saves'), 'save', 'saves'), g('hours') ? hrs(g('hours')) + ' watched' : '', g('stayed') != null ? pct(g('stayed')) + ' stayed' : '', g('full') != null ? pct(g('full')) + ' finished' : '', g('avgsec') != null ? sec(g('avgsec')) + ' average watch' : '', a === 'ig' && v.ig.viewers ? `${n0(v.ig.viewers)} people, ${per(v).toFixed(1)} views each` : ''].filter(Boolean).join(', ');
-    return `<div class="${a}"><dt><a href="${link[a]}" target="_blank" rel="noopener"><i class="k"></i>${l}</a><span>${n0(n)}</span></dt><dd>${s || 'Nothing else read yet'}</dd></div>` }).join('')}</dl>`;
+    return `<div class="${a}"><dt><a href="${link[a]}" target="_blank" rel="noopener"><i class="k"></i>${l}</a><span>${n0(n)}${low(v, a) ? '+' : ''}</span></dt><dd>${s || 'Nothing else read yet'}</dd></div>` }).join('')}</dl>`;
   const old = v.at < D.since.t - 3600, end = Math.max(F.ts.yt, F.ts.tt), box = $('in').querySelector('.plot'), leg = $('in').querySelector('.legend');
   const ser = APPS.filter(([a]) => v.h[a]?.length).map(([a]) => ({ a, pts: [...(old || (a === 'ig' && v.h.ig[0][0] - v.at > 7200) ? [] : [[v.at, 0]]), ...v.h[a].filter(p => p[0] > v.at)] })).filter(s => s.pts.length);
   if (!ser.length) return; if (old) $('in').querySelector('b').textContent = `Views since ${when(D.since.t, { month: 'short', day: 'numeric' })}, when counting started`;
@@ -124,8 +126,12 @@ $('t').onclick = e => {
   const s = e.target.closest('[data-s]'); if (s) { const k = s.dataset.s; if (S.sort === k) S.dir = -S.dir; else { S.sort = k; S.dir = -1 } table(); $('t').querySelector(`th[aria-sort] button`)?.focus({ preventScroll: true }); return }
   if (e.target.closest('a')) return; const r = e.target.closest('tr.r'); if (r) { S.open = S.open === r.dataset.v ? null : r.dataset.v; table(); $('t').querySelector(`[data-v="${r.dataset.v}"] button`).focus({ preventScroll: true }) }
 };
+$('more').onclick = () => { S.allv = !S.allv; if (!S.allv) S.open = null; table(); if (!S.allv) $('vids').scrollIntoView({ block: 'start' }) };
+// fade the right edge while there are more columns to scroll to
+function edge() { for (const e of [$('tw')]) e.classList.toggle('more', e.scrollWidth - e.clientWidth - e.scrollLeft > 4 && !S.open) }
+$('tw').addEventListener('scroll', edge, { passive: true });
 $('find').oninput = e => { S.q = e.target.value.trim(); table() };
-function jump(id) { S.app = 'all'; S.q = ''; $('find').value = ''; S.open = id; controls(); chart(); table(); $('t').querySelector(`[data-v="${id}"]`).scrollIntoView({ block: 'start' }) }
+function jump(id) { S.app = 'all'; S.q = ''; $('find').value = ''; S.open = id; S.allv = true; controls(); chart(); table(); $('t').querySelector(`[data-v="${id}"]`).scrollIntoView({ block: 'start' }) }
 
 /* ---------- the rest ---------- */
 function controls() {
@@ -138,29 +144,38 @@ function page() {
   const day = Object.values(D.day).filter(x => x != null).reduce((s, x) => s + x, 0), igIn = D.day.ig != null, both = igIn ? 'All three apps' : 'YouTube and TikTok', d0 = when(D.since.t, { month: 'short', day: 'numeric' });
   const wk = D.week, wkn = wk ? Object.values(wk).reduce((s, x) => s + x, 0) : D.since.yt + D.since.tt, fans = D.fans.yt + D.fans.ig + D.fans.tt, f0 = D.fans0.yt + D.fans0.ig + D.fans0.tt, P = D.app, hours = P.yt.hours + P.tt.hours;
   fresh(); kept(); who();
-  $('kpi').innerHTML = [['Total views', n0(F.total), `on ${V.length} videos`], ['Last 24 hours', '+' + n0(day), both], [wk ? 'Last 7 days' : 'Since ' + d0, '+' + n0(wkn), wk && wk.ig != null ? 'All three apps' : 'YouTube and TikTok'], ['Followers', n0(fans), `+${fans - f0} since ${d0}`], ['Watch time', n0(hours) + ' h', 'YouTube and TikTok']].map(([a, b, c]) => `<div><span>${a}</span><strong>${b}</strong><span>${c}</span></div>`).join('');
-  const inst = { yt: 'nyt', ig: 'nig', tt: 'ntt' }, c = (x, f = n0) => x == null ? NONE : f(x);
-  $('apps').innerHTML = `<table><thead><tr>${['App', 'Views', 'Share', 'Last 24 h', 'Videos', 'Followers', 'Likes', 'Comments', 'Shares', 'Saves', 'Watch time', 'Views last read', 'Account stats last read'].map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${APPS.map(([a, l]) => `<tr class="${a}"><td><i class="k"></i>${l}</td><td>${n0(F[a + 'sum'])}</td><td>${Math.round(100 * F[a + 'sum'] / F.total)}%</td><td>${c(D.day[a], plus)}</td><td>${F[inst[a]]}</td><td>${D.fans[a]} <span class="mid">(+${D.fans[a] - D.fans0[a]})</span></td><td>${c(P[a].likes)}</td><td>${c(P[a].comments)}</td><td>${c(P[a].shares)}</td><td>${c(P[a].saves)}</td><td>${c(P[a].hours, hrs)}</td><td class="mid">${a === 'ig' ? F.igread : F.read[a]}</td><td class="mid">${D.ownread[a]}</td></tr>`).join('')}</tbody></table>`;
+  $('kpi').innerHTML = [['Total views', n0(F.total), `on ${V.length} videos`, `<ul>${APPS.map(([a, l]) => `<li class="${a}"><i class="k"></i>${l}<b>${n0(F[a + 'sum'])}</b></li>`).join('')}</ul>`], ['Last 24 hours', '+' + n0(day), both], [wk ? 'Last 7 days' : 'Since ' + d0, '+' + n0(wkn), wk && wk.ig != null ? 'All three apps' : 'YouTube and TikTok'], ['Followers', n0(fans), `+${fans - f0} since ${d0}`], ['Watch time', n0(hours) + ' h', 'YouTube and TikTok']].map(([a, b, c, d = '']) => `<div><p><span>${a}</span><strong>${b}</strong><span>${c}</span></p>${d}</div>`).join('');
   $('up').innerHTML = `<h2>Up the most in 24 hours</h2><p class="mid" style="font-size:14px">${both}</p><ol>${V.map(v => [v, sum(v, 'gain')[0]]).filter(z => z[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([v, n]) => `<li><button data-j="${v.id}">${pic(v)}<span>${esc(name(v))}</span><b>+${n0(n)}</b></button></li>`).join('')}</ol>`;
   $('up').onclick = e => { const b = e.target.closest('[data-j]'); if (b) jump(b.dataset.j) };
   $('tips').innerHTML = F.teach.filter(t => t.main).sort((a, b) => a.main - b.main).map(t => `<li><h3>${esc(t.title)}</h3><p>${esc(t.text)}${t.kind === 'early' ? ' (Early sign, needs more videos.)' : ''}</p></li>`).join('');
   $('foot').innerHTML = `All times are Toronto time. YouTube and TikTok views are counted every hour, day and night. Instagram only opens to the signed-in account, so it updates while that account is open. YouTube gives exact counts for its 15 newest videos and rounded ones for the rest, so their small gains can't be seen. Watch time, stayed, finished and some likes and comments come from the accounts' own stats, last read ${D.ownread.yt}, and YouTube's can run a day or two behind. Watch time covers ${P.yt.of} of ${F.nyt} YouTube videos so far. <a href="https://nerfchess.com">nerfchess.com</a>`;
-  controls(); chart(); table();
+  controls(); chart(); table(); apps();
+}
+// one row per app on a wide screen, one column per app on a narrow one, so nothing is ever cut off
+function apps() {
+  const P = D.app, c = (x, f = n0) => x == null ? NONE : f(x), inst = { yt: 'nyt', ig: 'nig', tt: 'ntt' };
+  const R = [['Views', a => n0(F[a + 'sum'])], ['Share of views', a => Math.round(100 * F[a + 'sum'] / F.total) + '%'], ['Last 24 h', a => c(D.day[a], plus)], ['Videos', a => F[inst[a]]], ['Followers', a => `${D.fans[a]} <span class="mid">(+${D.fans[a] - D.fans0[a]})</span>`], ['Likes', a => c(P[a].likes)], ['Comments', a => c(P[a].comments)], ['Shares', a => c(P[a].shares)], ['Saves', a => c(P[a].saves)], ['Watch time', a => c(P[a].hours, hrs)], ['Account stats read', a => `<span class="mid">${D.ownread[a]}</span>`]];
+  const th = (x, s) => `<th scope="${s}">${x}</th>`, app = ([a, l], s) => `<th scope="${s}" class="${a} ap"><i class="k"></i>${l}</th>`, tall = innerWidth < 1180;
+  $('apps').className = 'card' + (tall ? ' tall' : '');
+  $('apps').innerHTML = tall ? `<table><thead><tr>${th('App', 'col')}${APPS.map(x => app(x, 'col')).join('')}</tr></thead><tbody>${R.map(([l, f]) => `<tr>${th(l, 'row')}${APPS.map(([a]) => `<td>${f(a)}</td>`).join('')}</tr>`).join('')}</tbody></table>`
+    : `<table><thead><tr>${th('App', 'col')}${R.map(r => th(r[0], 'col')).join('')}</tr></thead><tbody>${APPS.map(x => `<tr>${app(x, 'row')}${R.map(r => `<td>${r[1](x[0])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 }
 // how old each app's numbers are, kept current while the page is open
 const ago = t => { const m = Math.max(0, Math.round((Date.now() / 1e3 - t) / 60)); return m < 2 ? 'just now' : m < 60 ? m + ' min ago' : m < 48 * 60 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' days ago' };
-function fresh() { $('when').innerHTML = 'Counted: ' + APPS.map(([a, l]) => `<span class="${a}" title="${full(F.ts[a])}"><i class="k"></i>${l} ${ago(F.ts[a])}</span>`).join('') }
+function fresh() { $('when').innerHTML = '<span>Counted</span>' + APPS.map(([a, l]) => `<span class="${a}" title="${full(F.ts[a])}"><i class="k"></i>${l} ${ago(F.ts[a])}</span>`).join('') }
 // YouTube: how many people stayed on each December Short
 function kept() {
   const l = V.filter(v => v.new && raw(v, 'yt', 'stayed') != null).sort((a, b) => raw(b, 'yt', 'stayed') - raw(a, 'yt', 'stayed'));
-  $('kept').innerHTML = `<h2>Who stays to watch</h2><p class="mid">YouTube: out of everyone shown a Short, how many didn't swipe past. December videos.</p><ol class="bars">${l.map(v => { const s = raw(v, 'yt', 'stayed'); return `<li><button data-j="${v.id}"><span>${esc(name(v))}</span><i><u style="width:${s}%${s >= 70 ? '' : ';background:var(--dim)'}"></u></i><b>${pct(s)}</b><em>${n0(raw(v, 'yt', 'views'))}${low(v, 'yt') ? '+' : ''}</em></button></li>` }).join('')}</ol><p class="mid">Yellow is 70% or more. The number on the right is YouTube views.</p>`;
-  $('kept').onclick = e => { const b = e.target.closest('[data-j]'); if (b) jump(b.dataset.j) };
+  const cap = innerWidth < 700 ? 8 : 18, cut = !S.allk && l.length > cap + 2, some = cut ? l.slice(0, cap) : l;
+  $('kept').innerHTML = `<h2>Who stays to watch</h2><p class="mid">YouTube: out of everyone shown a Short, how many didn't swipe past. December videos.</p><ol class="bars">${some.map(v => { const s = raw(v, 'yt', 'stayed'); return `<li><button data-j="${v.id}"><span>${esc(name(v))}</span><i><u style="width:${s}%${s >= 70 ? '' : ';background:var(--dim)'}"></u></i><b>${pct(s)}</b><em>${n0(raw(v, 'yt', 'views'))}${low(v, 'yt') ? '+' : ''}</em></button></li>` }).join('')}</ol><p class="mid">Yellow is 70% or more. The number on the right is YouTube views.</p>${l.length > cap + 2 ? `<button class="btn" id="mk">${cut ? `Show all ${l.length}` : 'Show fewer'}</button>` : ''}`;
+  $('kept').onclick = e => { if (e.target.id === 'mk') { S.allk = !S.allk; kept(); $('mk').focus({ preventScroll: true }); return } const b = e.target.closest('[data-j]'); if (b) jump(b.dataset.j) };
 }
 // who's watching
 function who() {
   const A = D.aud, a = S.who, y = A[a], d = t => when(t, { month: 'short', day: 'numeric' });
-  const block = (t, rows) => `<div><h3>${t}</h3><ol class="bars">${rows.map(([l, p]) => `<li><div><span>${l}</span><i><u style="width:${p}%"></u></i><b>${p % 1 ? p.toFixed(1) : p}%</b></div></li>`).join('')}</ol></div>`;
+  const block = (t, rows, one = rows.some(r => r[1] % 1)) => `<div><h3>${t}</h3><ol class="bars">${rows.map(([l, p]) => `<li><div><span>${l}</span><i><u style="width:${p}%"></u></i><b>${one ? p.toFixed(1) : p}%</b></div></li>`).join('')}</ol></div>`;
   const facts = l => `<div><h3>The people</h3><dl>${l.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>`;
+  $('aud').className = a === 'ig' ? 'few' : '';
   $('aud').innerHTML = a === 'yt' ? facts([['People, ' + y.span, n0(y.people)], ['New to NerfChess', y.new + '%'], ['Watch time from subscribers', y.subbed + '%'], ['Subscribers', n0(D.fans.yt)]]) + block('Where they find it', y.found) + block('What they watch on', y.device) + block('Age', y.age) + block('Top countries', y.country)
     : a === 'tt' ? facts([['Views, ' + y.span, n0(y.views)], ['Opened the profile', n0(y.profile)], ['New to NerfChess', y.who.new + '%'], ['Followers', n0(D.fans.tt)]]) + block('Where they find it', y.found) + block('Age', y.who.age) + block('Top countries', y.who.country)
     : facts([['People, ' + y.span, n0(y.people)], ['Not followers', y.nonfollow + '%'], ['Liked, commented or shared', n0(y.engaged)], ['Opened the profile', n0(y.profile)], ['Followers', n0(D.fans.ig)]]);
@@ -172,4 +187,4 @@ async function load() {
   if (a && (!D || a.F.ts.yt > F.ts.yt)) { D = a; F = a.F; V = a.videos; page() } else if (!D) $('when').textContent = "The numbers didn't load. Check your internet, then refresh.";
 }
 load(); setInterval(() => document.hidden || load().then(() => D && fresh()), 60e3 * 5);
-let w = innerWidth, to; addEventListener('resize', () => { if (!D || innerWidth === w) return; w = innerWidth; clearTimeout(to); to = setTimeout(() => { chart(); if (S.open) table() }, 100) });
+let w = innerWidth, to; addEventListener('resize', () => { if (!D || innerWidth === w) return; w = innerWidth; clearTimeout(to); to = setTimeout(() => { chart(); table(); kept(); apps() }, 100) });
