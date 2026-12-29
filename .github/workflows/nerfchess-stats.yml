@@ -3,7 +3,7 @@ name: NerfChess view counts
 on:
   schedule: [{ cron: "3,13,28,43,53 * * * *" }]
   workflow_dispatch:
-  push: { branches: [main], paths: [".github/workflows/nerfchess-stats.yml", ".github/nerfchess-stats/tick.py"] }
+  push: { branches: [main, nerfchess-count], paths: [".github/workflows/nerfchess-stats.yml", ".github/nerfchess-stats/**"] }  # nerfchess-count: the hourly run pushes there to start an hour of counting
 permissions: { contents: write }
 concurrency: { group: nerfchess-stats, cancel-in-progress: true }
 jobs:
