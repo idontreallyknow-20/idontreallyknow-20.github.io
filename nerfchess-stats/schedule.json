@@ -4,7 +4,5 @@
   "next": [
     { "date": "2026-12-29", "time": "17:00", "title": "Chess is too fair", "caption": "we fixed chess #chess", "comment": "nerfchess.com", "ai": true }
   ],
-  "posted": [
-    { "title": "Can you castle from here?", "when": "Dec 29, early afternoon", "date": "2026-12-29", "links": {} }
-  ]
+  "posted": []
 }
