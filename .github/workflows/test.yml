@@ -1,0 +1,16 @@
+name: NerfChess count test
+on: { push: { branches: [nerfchess-count-test] } }
+permissions: { contents: write }
+jobs:
+  t:
+    if: "!contains(github.event.head_commit.message, 'result')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for i in 1 2 3; do
+          for u in "https://www.youtube.com/feeds/videos.xml?channel_id=UCvOXquFZ5c53toCF4VpAQQQ" "https://www.youtube.com/@OfficialNerfChess/shorts" "https://www.youtube.com/channel/UCvOXquFZ5c53toCF4VpAQQQ" "https://www.tiktok.com/embed/@nerfchess" "https://www.tiktok.com/@nerfchess" "https://www.tiktok.com/@nerfchess/video/7724687658366045458"; do
+          c=$(curl -sL -m 40 -A stats-check/1.0 -o p -w '%{http_code}' "$u"); echo "$i $c $(wc -c <p) views:$(grep -o 'statistics views="[0-9]*"' p | head -2 | tr '\n' ' ') play:$(grep -o '"playCount":[0-9]*' p | head -3 | tr '\n' ' ') foll:$(grep -o '"followerCount":[0-9]*' p | head -1) short:$(grep -o 'views - play Short' p | wc -l) $u" >> out.txt; done; sleep 15; done; date >> out.txt
+          git config user.name nerfchess-stats; git config user.email nerfchess-stats@users.noreply.github.com
+          git add out.txt; git commit -qm result; git push
