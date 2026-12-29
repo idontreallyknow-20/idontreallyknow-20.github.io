@@ -1,8 +1,0 @@
-{
-  "note": "Nothing goes up on its own right now, so each one is posted by hand.",
-  "slots": ["11:00", "14:00", "17:00", "20:00"],
-  "next": [],
-  "posted": [
-    { "title": "Can you castle from here?", "when": "Dec 29, early afternoon", "date": "2026-12-29", "links": {} }
-  ]
-}

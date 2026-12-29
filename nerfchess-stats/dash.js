@@ -1,5 +1,4 @@
 'use strict';
-// The Schedule tab is in schedule.js and schedule.json. If this file is rebuilt elsewhere, keep every line that mentions schedule.
 // Newest numbers live on their own branch (updated a few times an hour); the copy beside this page is the fallback.
 const LIVE = 'https://raw.githubusercontent.com/idontreallyknow-20/idontreallyknow-20.github.io/nerfchess-stats-data/data.json';
 const $ = i => document.getElementById(i), n0 = n => Math.round(n).toLocaleString('en-CA'), NB = '\u00a0';
@@ -68,7 +67,7 @@ const legend = (apps, notes = []) => `<div class="legend">${apps.length > 1 ? ap
 const pick = (id, list, key) => `<div class="pick" id="${id}">${list.map(([k, l]) => `<button data-k="${k}" aria-pressed="${S[key] === k}">${l}</button>`).join('')}</div>`;
 const wire = (id, key, then) => { const el = $(id); if (el) el.onclick = e => { const b = e.target.closest('button'); if (!b) return; S[key] = b.dataset.k; el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); then() } };
 const barlist = (l, cls = '', max = 100, f = pc) => `<ul class="bars ${cls}">${l.map(([n, x, link]) => `<li><span>${link ? `<a href="${link}">${esc(n)}</a>` : esc(n)}</span><i><u style="width:${Math.min(100, 100 * x / max)}%"></u></i><b>${f(x)}</b></li>`).join('')}</ul>`;
-const tabs = (cur, link) => `<nav class="tabs" aria-label="${link('schedule') === '#/schedule' ? 'Pages' : 'App'}">${[['all', 'All apps'], ...APPS, ...(link('schedule') === '#/schedule' ? [['schedule', 'Schedule']] : [])].filter(([a]) => a === 'all' || link(a)).map(([a, l]) => `<a href="${link(a)}" data-swap${a === cur ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>`;
+const tabs = (cur, link) => `<nav class="tabs" aria-label="App">${[['all', 'All apps'], ...APPS].filter(([a]) => a === 'all' || link(a)).map(([a, l]) => `<a href="${link(a)}" data-swap${a === cur ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>`;
 
 /* ---------- the overview ---------- */
 const FANS = () => D.fans;
@@ -103,7 +102,7 @@ const side = (v, a) => a === 'ig' ? [get(v, 'ig', 'avgsec'), secs, 'Not read yet
 function list(a, has) {
   const q = S.q.trim().toLowerCase(), key = v => S.sort === 'new' ? v.at : sum(v, a, S.sort) ?? -1, l = has.filter(v => v.name.toLowerCase().includes(q)).sort((x, y) => key(y) - key(x) || y.at - x.at), cap = 10, cut = !S.all && !q && l.length > cap + 2, mx = Math.max(...has.map(v => sum(v, a, 'views')));
   $('list').innerHTML = (cut ? l.slice(0, cap) : l).map(v => { const g = sum(v, a, 'gain'), w = sum(v, a, 'watch'), [s, f, no] = side(v, a), n = sum(v, a, 'views'), lb = { all: 'Stayed on YT', yt: 'Stayed', ig: 'Avg per person', tt: 'Finished' }[a];
-    return `<a class="row vid" href="${href(v, a)}"><span class="a">${pic(v, 54, 96)}<span><span class="t">${esc(name(v))}</span><span class="mid sm">${v.posted}${v.secs ? ` · ${v.secs} s` : ''}</span></span></span><span class="vw"><span class="n">${n0(n)}${least(v, a)}</span><span class="split" style="width:${Math.max(3, 100 * n / mx)}%">${use(a).filter(z => get(v, z, 'views')).map(z => `<i class="${z}" style="flex:${get(v, z, 'views')}"></i>`).join('')}</span></span><span class="st"><span><span class="lb">Last 24 h</span>${g == null ? '<span class="mid sm">Too small to see</span>' : g ? plus(g) : 'None'}</span><span><span class="lb">Watch time</span>${w == null ? '<span class="mid sm">Not read yet</span>' : til(v, a) + dur(w)}</span><span><span class="lb">${lb}</span>${s == null ? `<span class="mid sm">${no}</span>` : f(s)}</span><span class="lk"><span class="lb">Likes</span>${n0(sum(v, a, 'likes') ?? 0)}</span></span></a>` }).join('') || '<p class="mid" style="padding:20px 0">No video has that in its name.</p>';
+    return `<a class="row vid" href="${href(v, a)}"><span class="a">${pic(v, 54, 96)}<span><span class="t">${esc(name(v))}</span><span class="mid sm">${v.posted}${v.secs ? ` · ${v.secs} s` : ''}${use(a).some(z => on(v, z)) && use(a).every(z => !live(v, z)) ? ' · Taken down' : ''}</span></span></span><span class="vw"><span class="n">${n0(n)}${least(v, a)}</span><span class="split" style="width:${Math.max(3, 100 * n / mx)}%">${use(a).filter(z => get(v, z, 'views')).map(z => `<i class="${z}" style="flex:${get(v, z, 'views')}"></i>`).join('')}</span></span><span class="st"><span><span class="lb">Last 24 h</span>${g == null ? '<span class="mid sm">Too small to see</span>' : g ? plus(g) : 'None'}</span><span><span class="lb">Watch time</span>${w == null ? '<span class="mid sm">Not read yet</span>' : til(v, a) + dur(w)}</span><span><span class="lb">${lb}</span>${s == null ? `<span class="mid sm">${no}</span>` : f(s)}</span><span class="lk"><span class="lb">Likes</span>${n0(sum(v, a, 'likes') ?? 0)}</span></span></a>` }).join('') || '<p class="mid" style="padding:20px 0">No video has that in its name.</p>';
   if (cut) { const b = document.createElement('button'); b.className = 'btn'; b.textContent = `Show all ${l.length} videos`; b.onclick = () => { S.all = true; list(a, has) }; $('list').append(b) }
 }
 function who(a) {
@@ -118,12 +117,13 @@ function who(a) {
 /* ---------- one video ---------- */
 const ord = n => n + ([, 'st', 'nd', 'rd'][n % 100 >> 3 ^ 1 && n % 10] || 'th');
 const out = (v, a) => a === 'yt' ? `https://www.youtube.com/shorts/${v.id}` : a === 'tt' ? `https://www.tiktok.com/@nerfchess/video/${v.tt.id}` : `https://www.instagram.com/reel/${v.ig.id}/`;
+const live = (v, a) => on(v, a) && !v[a].gone, offs = v => APPS.filter(([z]) => on(v, z) && v[z].gone), both = l => l.length > 2 ? l.slice(0, -1).join(', ') + ' and ' + l.at(-1) : l.join(' and ');
 const WAIT = 'Not read yet. It fills in here when it is.';
 function video(v, a) {
   const apps = use(a).filter(z => on(v, z)), n = sum(v, a, 'views'), pool = V.filter(x => sum(x, a, 'views') != null), rank = pool.filter(x => sum(x, a, 'views') > n).length + 1, w = sum(v, a, 'watch'), g = sum(v, a, 'gain'), fol = sum(v, a, 'subs');
   const M = [['Views', n0(n) + least(v, a)], ['Last 24 hours', g == null ? 'Too small' : g ? plus(g) : 'None'], ['Watch time', w == null ? 'Not yet' : til(v, a) + dur(w)], a === 'all' ? ['Likes', n0(sum(v, a, 'likes') ?? 0)] : ['Average watch', get(v, a, 'avgsec') == null ? 'Not yet' : secs(get(v, a, 'avgsec'))]];
   const place = pool.length > 1 ? `${rank === 1 ? 'The most watched' : ord(rank) + ' most watched'} of ${pool.length}${a === 'all' ? '' : ' on ' + LAB[a]}.` : '';
-  $('m').innerHTML = `<p style="margin-top:22px"><a href="#/" id="back">← All videos</a></p><div class="vh">${pic(v, 96, 170, 0)}<div><h1>${esc(name(v))}</h1><p class="mid">Posted ${v.posted}${v.secs ? `, ${v.secs} seconds long` : ''}. ${place}</p><div class="go">${APPS.filter(([z]) => on(v, z)).map(([z, l]) => `<a class="${z}" href="${out(v, z)}" target="_blank" rel="noopener"><i class="k"></i>Open on ${l}</a>`).join('')}</div></div></div>
+  $('m').innerHTML = `<p style="margin-top:22px"><a href="#/" id="back">← All videos</a></p><div class="vh">${pic(v, 96, 170, 0)}<div><h1>${esc(name(v))}</h1><p class="mid">Posted ${v.posted}${v.secs ? `, ${v.secs} seconds long` : ''}. ${place}</p><div class="go">${APPS.filter(([z]) => live(v, z)).map(([z, l]) => `<a class="${z}" href="${out(v, z)}" target="_blank" rel="noopener"><i class="k"></i>Open on ${l}</a>`).join('')}</div>${offs(v).length ? `<p class="mid sm" style="margin-top:12px">Taken down on ${both(offs(v).map(z => z[1]))}. Its views stay at the last count.</p>` : ''}</div></div>
 ${tabs(a, z => z === 'all' ? href(v) : on(v, z) ? href(v, z) : '')}<div class="big"><div class="met">${M.map(([l, x]) => `<div><span>${l}</span><b>${x}</b></div>`).join('')}</div><div class="body"><h3>Views since it went up</h3><div class="plot" id="p"></div><div id="pl"></div></div></div>${a === 'all' ? every(v) : { yt: ytube, ig: insta, tt: tik }[a](v)}`;
   $('back').onclick = e => { if (at0) { e.preventDefault(); history.back() } };
   grow(v, apps); if (a === 'yt' || a === 'tt') keep(v, a);
@@ -166,7 +166,7 @@ let page = '', spot = 0;
 function go(redraw) {
   const [, a = '', b, c] = location.hash.split('/'), v = a === 'video' && V.find(x => x.id === b), key = v ? 'v' + b : 'home', swap = key === page;
   if (page === 'home' && v) { spot = scrollY; at0 = 1 }
-  if (v) { const z = LAB[c] && c !== 'keep' && on(v, c) ? c : 'all'; document.title = name(v) + ' · NerfChess stats'; video(v, z) } else if (a === 'schedule') { document.title = 'Schedule · NerfChess stats'; schedule() } else { document.title = 'NerfChess stats'; overview(LAB[a] && a !== 'keep' && a !== 'all' ? a : 'all') }
+  if (v) { const z = LAB[c] && c !== 'keep' && on(v, c) ? c : 'all'; document.title = name(v) + ' · NerfChess stats'; video(v, z) } else { document.title = 'NerfChess stats'; overview(LAB[a] && a !== 'keep' && a !== 'all' ? a : 'all') }
   if (!swap && !redraw) scrollTo(0, v ? 0 : spot); page = key;
 }
 addEventListener('scroll', () => { if (page === 'home' && !location.hash.startsWith('#/video')) spot = scrollY }, { passive: true });
@@ -176,7 +176,6 @@ history.scrollRestoration = 'manual';
 let rw = innerWidth, rt; addEventListener('resize', () => { if (innerWidth === rw) return; rw = innerWidth; clearTimeout(rt); rt = setTimeout(() => go(1), 120) });
 
 async function load() {
-  loadSchedule();
   const j = async u => { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) throw r.status; return r.json() }, l = (await Promise.allSettled([j(LIVE), j('data.json')])).filter(r => r.status === 'fulfilled' && r.value.igreal).map(r => r.value);
   if (!l.length) { $('when').textContent = "The numbers didn't load. Reload the page to try again."; return }
   const d = l.sort((a, b) => b.F.ts.yt - a.F.ts.yt)[0]; if (D && d.F.ts.yt <= F.ts.yt) return; const first = !D; D = d; F = d.F; V = d.videos;
