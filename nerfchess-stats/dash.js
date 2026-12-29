@@ -1,5 +1,4 @@
 'use strict';
-// The Schedule tab is in schedule.js and schedule.json. If this file is rebuilt elsewhere, keep every line that mentions schedule.
 // Newest numbers live on their own branch (updated a few times an hour); the copy beside this page is the fallback.
 const LIVE = 'https://raw.githubusercontent.com/idontreallyknow-20/idontreallyknow-20.github.io/nerfchess-stats-data/data.json';
 const $ = i => document.getElementById(i), n0 = n => Math.round(n).toLocaleString('en-CA'), NB = '\u00a0';
@@ -68,7 +67,7 @@ const legend = (apps, notes = []) => `<div class="legend">${apps.length > 1 ? ap
 const pick = (id, list, key) => `<div class="pick" id="${id}">${list.map(([k, l]) => `<button data-k="${k}" aria-pressed="${S[key] === k}">${l}</button>`).join('')}</div>`;
 const wire = (id, key, then) => { const el = $(id); if (el) el.onclick = e => { const b = e.target.closest('button'); if (!b) return; S[key] = b.dataset.k; el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); then() } };
 const barlist = (l, cls = '', max = 100, f = pc) => `<ul class="bars ${cls}">${l.map(([n, x, link]) => `<li><span>${link ? `<a href="${link}">${esc(n)}</a>` : esc(n)}</span><i><u style="width:${Math.min(100, 100 * x / max)}%"></u></i><b>${f(x)}</b></li>`).join('')}</ul>`;
-const tabs = (cur, link) => `<nav class="tabs" aria-label="${link('schedule') === '#/schedule' ? 'Pages' : 'App'}">${[['all', 'All apps'], ...APPS, ...(link('schedule') === '#/schedule' ? [['schedule', 'Schedule']] : [])].filter(([a]) => a === 'all' || link(a)).map(([a, l]) => `<a href="${link(a)}" data-swap${a === cur ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>`;
+const tabs = (cur, link) => `<nav class="tabs" aria-label="App">${[['all', 'All apps'], ...APPS].filter(([a]) => a === 'all' || link(a)).map(([a, l]) => `<a href="${link(a)}" data-swap${a === cur ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>`;
 
 /* ---------- the overview ---------- */
 const FANS = () => D.fans;
@@ -167,7 +166,7 @@ let page = '', spot = 0;
 function go(redraw) {
   const [, a = '', b, c] = location.hash.split('/'), v = a === 'video' && V.find(x => x.id === b), key = v ? 'v' + b : 'home', swap = key === page;
   if (page === 'home' && v) { spot = scrollY; at0 = 1 }
-  if (v) { const z = LAB[c] && c !== 'keep' && on(v, c) ? c : 'all'; document.title = name(v) + ' · NerfChess stats'; video(v, z) } else if (a === 'schedule') { document.title = 'Schedule · NerfChess stats'; schedule() } else { document.title = 'NerfChess stats'; overview(LAB[a] && a !== 'keep' && a !== 'all' ? a : 'all') }
+  if (v) { const z = LAB[c] && c !== 'keep' && on(v, c) ? c : 'all'; document.title = name(v) + ' · NerfChess stats'; video(v, z) } else { document.title = 'NerfChess stats'; overview(LAB[a] && a !== 'keep' && a !== 'all' ? a : 'all') }
   if (!swap && !redraw) scrollTo(0, v ? 0 : spot); page = key;
 }
 addEventListener('scroll', () => { if (page === 'home' && !location.hash.startsWith('#/video')) spot = scrollY }, { passive: true });
@@ -177,7 +176,6 @@ history.scrollRestoration = 'manual';
 let rw = innerWidth, rt; addEventListener('resize', () => { if (innerWidth === rw) return; rw = innerWidth; clearTimeout(rt); rt = setTimeout(() => go(1), 120) });
 
 async function load() {
-  loadSchedule();
   const j = async u => { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) throw r.status; return r.json() }, l = (await Promise.allSettled([j(LIVE), j('data.json')])).filter(r => r.status === 'fulfilled' && r.value.igreal).map(r => r.value);
   if (!l.length) { $('when').textContent = "The numbers didn't load. Reload the page to try again."; return }
   const d = l.sort((a, b) => b.F.ts.yt - a.F.ts.yt)[0]; if (D && d.F.ts.yt <= F.ts.yt) return; const first = !D; D = d; F = d.F; V = d.videos;
