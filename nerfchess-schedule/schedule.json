@@ -1,0 +1,8 @@
+{
+  "note": "Instagram goes up on its own, and its first comment is added by hand. YouTube and TikTok are posted by hand.",
+  "slots": ["11:00", "14:00", "17:00", "20:00"],
+  "next": [
+    { "date": "2026-12-29", "time": "17:00", "title": "Chess is too fair", "caption": "we fixed chess #chess", "comment": "nerfchess.com", "ai": true }
+  ],
+  "posted": []
+}
