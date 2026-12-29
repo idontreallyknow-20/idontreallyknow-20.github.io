@@ -1,5 +1,5 @@
 'use strict';
-// Newest numbers live on their own branch (updated hourly); the copy beside this page is the fallback.
+// Newest numbers live on their own branch (updated a few times an hour); the copy beside this page is the fallback.
 const LIVE = 'https://raw.githubusercontent.com/idontreallyknow-20/idontreallyknow-20.github.io/nerfchess-stats-data/data.json';
 const $ = i => document.getElementById(i), n0 = n => Math.round(n).toLocaleString('en-CA'), NB = '\u00a0';
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -179,7 +179,7 @@ async function load() {
   if (!l.length) { $('when').textContent = "The numbers didn't load. Reload the page to try again."; return }
   const d = l.sort((a, b) => b.F.ts.yt - a.F.ts.yt)[0]; if (D && d.F.ts.yt <= F.ts.yt) return; const first = !D; D = d; F = d.F; V = d.videos;
   $('when').textContent = `Counted ${full(Math.max(F.ts.yt, F.ts.tt))}`;
-  $('foot').innerHTML = `<p>Counts everything every hour. Last looks: YouTube ${full(F.ts.yt)}, TikTok ${full(F.ts.tt)}, Instagram ${full(F.ts.ig)}. Times are Toronto time. A + means at least that many, because YouTube rounds some counts down. A ~ means estimated.</p>`;
+  $('foot').innerHTML = `<p>YouTube and TikTok views are counted a few times an hour, everything else about once an hour. New Shorts use YouTube Studio's own count when it's ahead of the public one. Last looks: YouTube ${full(F.ts.yt)}, TikTok ${full(F.ts.tt)}, Instagram ${full(F.ts.ig)}. Times are Toronto time. A + means at least that many, because YouTube rounds some counts down. A ~ means estimated.</p>`;
   const y = scrollY; go(first ? 0 : 1); if (!first) scrollTo(0, y);
 }
-load(); setInterval(() => document.hidden || load(), 3e5); document.addEventListener('visibilitychange', () => document.hidden || load());
+load(); setInterval(() => document.hidden || load(), 12e4); document.addEventListener('visibilitychange', () => document.hidden || load());
