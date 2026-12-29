@@ -9,7 +9,7 @@ The built files behind [idontreallyknow-20.github.io](https://idontreallyknow-20
 | `/habit-squads` | Habit Squads, a habit tracker for groups |
 | `/jarvis` | JARVIS, a voice assistant with a memory you can see |
 | `/lichess-friend-watcher` | Live status and stats for any Lichess player |
-| `/nerfchess-stats` | Views on every NerfChess video, counted each hour (numbers on the `nerfchess-stats-data` branch). The posting schedule is `schedule.json`, edited by hand |
+| `/nerfchess-stats` | Views on every NerfChess video, counted each hour (numbers on the `nerfchess-stats-data` branch). Its Schedule tab is `/nerfchess-schedule`, edited by hand |
 | `/orbit` | Orbit, a personal dashboard set over live weather |
 | `/trustlayer` | The TrustLayer pricing model from The Boardroom 2026 |
 

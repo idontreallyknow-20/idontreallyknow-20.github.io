@@ -1,0 +1,29 @@
+name: Keep the NerfChess Schedule tab
+# Each view count update replaces the nerfchess-stats folder, which drops the line that loads /nerfchess-schedule/tab.js. This puts it back.
+on:
+  push: { branches: [main], paths: ["nerfchess-stats/index.html", ".github/nerfchess-schedule/**", ".github/workflows/nerfchess-schedule.yml"] }
+  workflow_dispatch:
+permissions: { contents: write, pages: write }
+concurrency: { group: nerfchess-schedule, cancel-in-progress: false }
+jobs:
+  keep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 1, sparse-checkout: "nerfchess-stats\n.github/nerfchess-schedule" }
+      - name: Put the line back if it's gone
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3; do
+            python3 -I .github/nerfchess-schedule/keep_tab.py nerfchess-stats/index.html
+            git diff --quiet && exit 0
+            git commit -qam "Put the NerfChess Schedule tab back"
+            if git push -q origin HEAD:main; then
+              # A push made with this token doesn't publish the site by itself
+              gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status; exit 0
+            fi
+            git fetch -q --depth 1 origin main; git reset -q --hard FETCH_HEAD
+          done
+          exit 1
