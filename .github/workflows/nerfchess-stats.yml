@@ -1,7 +1,7 @@
 name: NerfChess view counts
-# Every 10 minutes or so (GitHub decides the exact moment): freshens data.json on branch nerfchess-stats-data with the public YouTube and TikTok counts.
+# GitHub starts this late and not every time, so each start counts every 10 minutes for about an hour, and a newer start takes over: freshens data.json on branch nerfchess-stats-data with the public YouTube and TikTok counts.
 on:
-  schedule: [{ cron: "7,17,27,37,47,57 * * * *" }]
+  schedule: [{ cron: "3,13,28,43,53 * * * *" }]
   workflow_dispatch:
   push: { branches: [main], paths: [".github/workflows/nerfchess-stats.yml", ".github/nerfchess-stats/tick.py"] }
 permissions: { contents: write }
@@ -9,7 +9,7 @@ concurrency: { group: nerfchess-stats, cancel-in-progress: true }
 jobs:
   count:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 65
     steps:
       - uses: actions/checkout@v4
         with: { path: code, sparse-checkout: .github/nerfchess-stats, fetch-depth: 1 }
@@ -17,8 +17,14 @@ jobs:
         with: { path: data, ref: nerfchess-stats-data, fetch-depth: 1 }
       - name: Count and save
         run: |
-          python3 -I code/.github/nerfchess-stats/tick.py data/data.json || { [ $? = 3 ] && echo "Neither app answered, nothing changed" && exit 0; exit 1; }
-          cd data; old=$(git rev-parse HEAD)
+          cd data
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -q --amend --reset-author -am "Update NerfChess view numbers"
-          git push -q --force-with-lease=nerfchess-stats-data:$old origin HEAD:nerfchess-stats-data || echo "The hourly run got there first, its numbers stay"
+          for n in 1 2 3 4 5 6; do
+            [ $n = 1 ] || sleep 600
+            git fetch -q --depth 1 origin +nerfchess-stats-data:refs/remotes/origin/nerfchess-stats-data && git reset -q --hard refs/remotes/origin/nerfchess-stats-data || continue
+            old=$(git rev-parse HEAD)
+            python3 -I ../code/.github/nerfchess-stats/tick.py data.json || { [ $? = 3 ] && echo "Neither app answered, nothing changed" && continue; exit 1; }
+            git diff --quiet && continue
+            git commit -q --amend --reset-author -am "Update NerfChess view numbers"
+            git push -q --force-with-lease=nerfchess-stats-data:$old origin HEAD:nerfchess-stats-data || echo "The hourly run got there first, its numbers stay"
+          done
