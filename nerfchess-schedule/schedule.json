@@ -1,5 +1,5 @@
 {
-  "note": "Instagram goes up on its own, and its first comment is added by hand. YouTube and TikTok are posted by hand.",
+  "note": "Instagram and TikTok can go up on their own. The Instagram first comment and YouTube are done by hand.",
   "slots": ["11:00", "14:00", "17:00", "20:00"],
   "next": [],
   "posted": []
