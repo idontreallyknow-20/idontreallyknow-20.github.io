@@ -110,7 +110,7 @@ function who(a) {
   if (k === 'ig') { // every reel's own age split, weighted by how many people saw it
     const l = V.filter(v => v.ig && v.deep.ig), n = l.reduce((s, v) => s + v.ig.viewers, 0), mix = key => l[0].deep.ig[key].map(([z], i) => [z, l.reduce((s, v) => s + v.deep.ig[key][i][1] * v.ig.viewers, 0) / n]);
     o = `<p class="mid sm">All ${l.length} reels together. ${n0(A.people)} people saw one in 30 days, and ${A.nonfollow}% of them don't follow NerfChess.</p>` + barlist([...mix('age'), ...mix('gender')], 'ig');
-  } else o = `<p class="mid sm">${k === 'yt' ? `${n0(A.people)} people in the ${A.span}, ${A.new}% of them new.` : `${n0(w.people)} people on ${w.video}, ${w.new}% of them new.`} Read ${dayOf(A.at)}.</p>` + [['Age', w.age], ['Where', w.country], ['Found it through', A.found]].map(([t, l]) => `<h3 style="margin-top:20px">${t}</h3>${barlist(l, k)}`).join('');
+  } else o = `<p class="mid sm">${k === 'yt' ? `${n0(A.people)} people in the ${A.span}, ${A.new}% of them new.` : `From ${w.video}: ${w.new}% of the people who saw it were new.`} Read ${dayOf(A.at)}.</p>` + [['Age', w.age], ['Where', w.country], ['Found it through', A.found]].map(([t, l]) => `<h3 style="margin-top:20px">${t}</h3>${barlist(l, k)}`).join('');
   $('who').innerHTML = `<div class="bar"><h2>Who's watching</h2>${a === 'all' ? pick('wp', APPS, 'who') : ''}</div>` + o; wire('wp', 'who', () => who(a));
 }
 
