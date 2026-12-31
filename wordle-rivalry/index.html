@@ -86,7 +86,6 @@ svg{display:block;width:100%}svg text{font:500 15px Rubik,Arial,sans-serif;fill:
 <li>Fewer guesses wins the day. The same number is a draw.</li>
 <li>If one player solves it and the other stopped without solving, the solver wins only when the other had already used at least as many guesses. Stopping earlier means no point for anyone.</li>
 <li id="nr"></li><li id="so"></li>
-<li>Take out the three days crabE said they knew the answer and it's still <b id="ast">58 to 51</b>.</li>
 <li id="lk"></li>
 <li>Everything up to December 31, 2026 was counted twice: once from the result pictures, once from Discord's own daily results. Updated through <b id="ud"></b>.</li></ul></section>
 <script>
@@ -179,7 +178,6 @@ const gr=d=>[...d].filter(c=>c=='G').length,fg=p=>days.filter(d=>d[p]).map(d=>gr
 const c4=fg('C').filter(x=>x>3).length,o4=[...fg('M'),...fg('R')];$('big4').textContent=`The strangest number on this page: the first guess from C. had at least four greens ${c4} times in ${fg('C').length} games. crabE and ruylopezsolos have done that ${o4.filter(x=>x>3).length} ${o4.filter(x=>x>3).length==1?'time':'times'} in ${o4.length} games between them.`}
 $('nr').innerHTML=`On ${NM+NR} days one of them stopped early while the other solved it: ${days.filter(d=>d.w=='N').map(fd).join(', ')}.${NR?'':' It was crabE every time.'} No point under these rules. Discord marks those as failures, so by Discord's count it's <b>${wM+NR} to ${wR+NM}</b>.`;
 const so=days.filter(d=>d.w=='solo');$('so').textContent=`${so.length} days don't count because only one of them played: ${so.filter(d=>d.M).length} for crabE, ${so.filter(d=>d.R).length} for ruylopezsolos.`;
-$('ast').textContent=`${cnt('M',d=>!['fence','legal','nutty'].includes(d.ans))} to ${wR}`;
 {const n=wM+wR,k=Math.max(wM,wR);let l=-n*Math.log(2),p=0;for(let i=0;i<=n;i++){if(i>=k)p+=Math.exp(l);l+=Math.log((n-i)/(i+1))}p=Math.min(1,2*p);$('lk').textContent=`Two equally good players would end up at least ${Math.abs(wM-wR)} apart after ${n} decided days about ${p<.01?'less than 1':Math.round(p*100)}% of the time.${p>.05?' So this could still be luck.':''}`;$('ud').textContent=fd(days[nD-1])+', '+days[nD-1].t.getFullYear()}
 ro.observe($('map'));ro.observe($('roll'));roll();
 }
