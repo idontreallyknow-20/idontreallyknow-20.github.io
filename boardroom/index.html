@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boardroom calls</title>
+<meta name="robots" content="noindex,nofollow"><meta name="description" content="Every boardroom call, by day.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500&family=Instrument+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#1a1918);--ink:light-dark(#141413,#f3f1ea);--dim:light-dark(#5e5c55,#b3b0a6);--line:light-dark(#dedbd0,#3b3935);--in:light-dark(#cc5a33,#e88a64);--out:light-dark(#8fa3b8,#5f7690);--soft:light-dark(#f0eee6,#262523)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+section{max-width:1040px;margin:auto;padding:clamp(30px,5vw,64px) max(4vw,16px)}section+section{border-top:1px solid var(--line)}
+h1,h2,.big{font-family:"Source Serif 4",Georgia,serif;font-weight:500;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,56px)}h2{font-size:clamp(27px,3.6vw,38px)}h3{font-size:18px;font-weight:600;margin:0}
+p{margin:0;max-width:62ch}.dim{color:var(--dim)}small{font-size:15px}
+#now{font-size:18px;margin-top:14px}#now i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--out);margin-right:9px}#now.on i{background:var(--in)}
+.top{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;margin:30px 0 8px}
+.key{display:flex;flex-wrap:wrap;gap:6px 24px;font-weight:600;font-size:16px}.key i{display:inline-block;width:18px;height:18px;border-radius:4px;vertical-align:-3px;margin-right:8px}
+.sw{display:flex;border:1px solid var(--dim);border-radius:7px;overflow:hidden}.sw button{all:unset;box-sizing:border-box;cursor:pointer;height:44px;line-height:44px;padding:0 16px;font-weight:600;font-size:16px}.sw button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.sw button:focus-visible{outline:3px solid var(--in);outline-offset:-3px}
+#hours{display:flex;gap:var(--g,8px);height:clamp(300px,40vw,430px);padding-top:34px}
+#hours div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;position:relative}#hours b{font-size:clamp(14px,1.9vw,20px);line-height:1.5}#hours i{display:block;border-radius:0}#hours i:first-of-type{border-radius:5px 5px 0 0}
+#hours .z{color:var(--dim);font-weight:400}#hours span{border-top:2px solid var(--ink);padding-top:7px;font-size:14px;line-height:1.25;height:48px;white-space:nowrap}#hours.all span{font-size:13px;overflow:visible}#hours.all b{display:none}#hours.all .pk b{display:block;position:relative;left:50%;transform:translateX(-50%);width:max-content}
+.in{background:var(--in)}.out{background:var(--out)}.unk{background:var(--dim);opacity:.45}.live{background:repeating-linear-gradient(135deg,var(--in) 0 6px,transparent 6px 11px);outline:2px solid var(--in);outline-offset:-2px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:30px 20px}.big{font-size:clamp(42px,5.4vw,60px);margin-bottom:6px}
+#rows{margin-top:26px}.ax,.r{display:grid;grid-template-columns:104px 1fr 62px;gap:14px;align-items:center}
+.ax{font-size:14px;color:var(--dim);height:26px}.ax div{position:relative;height:20px}.ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.day{border-top:1px solid var(--line);padding:13px 0}.r time{font-weight:600;font-size:16px}.r>b{text-align:right;font-size:18px}
+.tr{position:relative;height:34px;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/16.6667% 100%,var(--soft);border-radius:5px;overflow:hidden}.tr i{position:absolute;top:4px;bottom:4px;border-radius:4px;min-width:4px}
+.say{margin:9px 76px 0 118px}.say p{font-size:16px}.say small{display:block;color:var(--dim);margin-top:3px}
+.bar{display:grid;grid-template-columns:92px 1fr 40px;gap:14px;align-items:center;padding:6px 0;font-size:18px}.bar i{display:block;height:34px;border-radius:5px;background:var(--in)}
+.fun{columns:2 380px;column-gap:56px;margin-top:26px}.fun article{break-inside:avoid;padding:18px 0;border-top:1px solid var(--line)}.fun q{display:block;quotes:none;margin-top:6px;overflow-wrap:anywhere}.fun q span{color:var(--dim);margin-right:8px}.fun p{margin-top:8px;font-size:16px}
+@media(max-width:620px){.ax,.r{grid-template-columns:64px 1fr 46px;gap:9px}.r time{font-size:14px;line-height:1.2}.say{margin:8px 0 0}.fun{columns:1}.ax .m{display:none}#hours span{font-size:13px}#hours b{font-size:13px}}
+</style></head><body>
+<section>
+<h1 id="h">Boardroom calls</h1>
+<p id="now" aria-live="polite"><i></i><span></span></p>
+<div class="top"><div class="key"><span><i class="in"></i>crabE was in it</span><span><i class="out"></i>crabE wasn't in it</span><span id="kl" hidden><i class="live"></i>Going on now</span><span id="ku" hidden><i class="unk"></i>Not sure yet</span></div>
+<div class="sw"><button id="s14" aria-pressed="true">Last 2 weeks</button><button id="sall" aria-pressed="false">Since the start</button></div></div>
+<h3>Hours on call each day</h3>
+<div id="hours" role="img" aria-label="Bar chart of hours on call each day"></div>
+</section>
+<section><div class="figs" id="figs"></div></section>
+
+<section><h2>When each call was</h2><p class="dim" style="margin-top:8px">One line per day, 9 AM on the left to 3 AM on the right. A call after midnight counts for the night before.</p>
+<div id="rows"></div><button id="more" class="sw" style="margin-top:20px;height:48px;padding:0 20px;background:none;color:inherit;font:600 16px inherit;cursor:pointer">Show every day since Nov 16</button></section>
+
+<section><small class="dim" id="foot">Discord rounds how long a call lasted, so hours before Dec 31 are close, not to the minute. Start times are exact. Calls that rang out in seconds aren't counted.</small></section>
+<script>{
+const DATA={"at":1798754400,"calls":[[1794880981,1794884581,1],[1795047731,1795049111,0],[1795485456,1795496256,1],[1795567888,1795582288,1],[1795647572,1795665572,1],[1795741202,1795748402,1],[1795748911,1795752511,1],[1795833475,1795833715,0],[1795833775,1795840975,1],[1795918451,1795925651,1],[1795971526,1796011126,1],[1796079376,1796090176,1],[1796092460,1796099660,1],[1796172554,1796179754,1],[1796261091,1796271891,1],[1796341982,1796352782,1],[1796443336,1796454136,1],[1796512118,1796519318,1],[1796523418,1796530618,1],[1796606957,1796617757,1],[1796681584,1796685184,0],[1796691066,1796701866,1],[1796774505,1796792505,1],[1796865298,1796865718,0],[1796866370,1796877170,1],[1796941497,1796945097,0],[1796952707,1796959907,1],[1797043206,1797054006,0],[1797087622,1797090622,1],[1797090668,1797091748,1],[1797094377,1797101577,1],[1797194990,1797220190,1],[1797286050,1797307650,1],[1797373439,1797391439,1],[1797458096,1797458996,1],[1797466854,1797477654,1],[1797543494,1797568694,1],[1797644639,1797654959,1],[1797720154,1797741754,1],[1797787620,1797789060,0],[1797804861,1797825561,1],[1797825604,1797829204,1],[1797875627,1797879227,0],[1797887710,1797891310,0],[1797892837,1797894637,0],[1797903575,1797907175,1],[1797908076,1797915276,1],[1797958227,1797983427,1],[1797996309,1798003509,0],[1798067764,1798068784,1],[1798081505,1798088705,0],[1798150606,1798165006,0],[1798168139,1798168799,0],[1798172319,1798175919,0],[1798234532,1798245332,0],[1798250573,1798264973,0],[1798318397,1798347197,1],[1798395052,1798405852,0],[1798412184,1798422984,0],[1798426804,1798434004,0],[1798480902,1798498902,0],[1798509897,1798520637,1],[1798520653,1798524253,0],[1798564897,1798590097,0],[1798599067,1798602667,0],[1798604729,1798608329,0],[1798647372,1798694172,1],[1798748715,null,null]]};
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),D0=new Date(2026,10,16),TOP=9,SPAN=18;
+let S=DATA,wide=false,open=false;
+const date=s=>new Date(s*1000),clock=s=>date(s).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),at0=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const dn=s=>{const d=date(s);d.setHours(d.getHours()-5);return Math.round((at0(d,0)-D0)/864e5)},day=i=>at0(D0,i),key=i=>{const d=day(i);return d.getMonth()+1+'/'+d.getDate()};
+const lab=(d,o)=>d.toLocaleDateString('en-US',o),hrs=s=>s<3570?Math.max(1,Math.round(s/60))+'m':String(Math.round(s/360)/10)+'h',say=s=>{const m=Math.round(s/60),h=Math.floor(m/60);return(h?h+' h ':'')+(m%60||!h?m%60+' min':'')};
+const fill=()=>{const nowS=S.at,C=S.calls.map(c=>({s:c[0],e:c[1]||nowS,live:!c[1],me:c[2],by:c[3]||'',n:dn(c[0])})).filter(c=>c.live||c.e-c.s>=60),last=Math.max(dn(nowS),...C.map(c=>c.n)),T=[];
+for(let i=0;i<=last;i++){const L=C.filter(c=>c.n===i),f=a=>a.reduce((x,c)=>x+c.e-c.s,0);T.push({i,L,a:f(L.filter(c=>c.live)),b:f(L.filter(c=>!c.live&&c.me)),c:f(L.filter(c=>!c.live&&c.me===0)),u:f(L.filter(c=>!c.live&&c.me===null))})}
+let k=0,j=last;if(!T[j].L.length)j--;while(j>=0&&T[j].L.length){k++;j--}
+$('h').textContent=k>1?k+' days in a row with a boardroom call':'Boardroom calls';
+const old=Date.now()/1000-S.at>2100,live=C.find(c=>c.live);$('now').className=live&&!old?'on':'';
+$('now').lastChild.textContent=old?(live?'A call was going':'No call was going')+' when this was last checked, '+lab(date(S.at),{month:'short',day:'numeric'})+' at '+clock(S.at)+'.':live?'On a call right now. Started at '+clock(live.s)+', '+say(Date.now()/1000-live.s)+' so far.':'No call right now. Checked at '+clock(S.at)+'.';
+const V=wide?T:T.slice(-14),max=Math.max(3600,...V.map(t=>t.a+t.b+t.c+t.u));$('hours').className=wide?'all':'';$('hours').style.setProperty('--g',wide?'2px':'clamp(3px,1vw,12px)');
+const px=x=>x?`height:${x/max*100}%`:'';
+$('hours').innerHTML=V.map((t,q)=>{const s=t.a+t.b+t.c+t.u,d=day(t.i),dd=wide?(q%7===0&&q<V.length-3?lab(d,{month:'short',day:'numeric'}):'&nbsp;'):lab(d,{weekday:'narrow'})+'<br>'+(q===0||d.getDate()===1?'<b style="font-size:inherit">'+d.getDate()+'</b>':d.getDate());return`<div class="${s===max?'pk':''}" title="${lab(d,{weekday:'long',month:'long',day:'numeric'})}: ${s?hrs(s):'no call'}"><div style="flex:1;justify-content:flex-end">${s?`<b>${innerWidth<620&&s>3570?Math.round(s/3600)+'h':hrs(s)}</b>`:'<b class="z">0</b>'}${t.a?`<i class="live" style="${px(t.a)}"></i>`:''}${t.u?`<i class="unk" style="${px(t.u)}"></i>`:''}${t.c?`<i class="out" style="${px(t.c)}"></i>`:''}${t.b?`<i class="in" style="${px(t.b)}"></i>`:''}</div><span>${dd}</span></div>`}).join('');
+const F=C.filter(c=>!c.live),sum=F.reduce((x,c)=>x+c.e-c.s,0),long=F.reduce((a,c)=>c.e-c.s>a.e-a.s?c:a),mine=F.filter(c=>c.me).length,known=F.filter(c=>c.me!==null).length;
+$('figs').innerHTML=[[C.length,'calls since Nov 16'],[Math.round(sum/3600)+' h','on call in total'],[Math.round((long.e-long.s)/3600)+' h','the longest call, '+lab(date(long.s),{month:'short',day:'numeric'})],[mine+' of '+known,'finished calls crabE was in']].map(([a,b])=>`<div><div class="big">${a}</div>${b}</div>`).join('');
+const rows=T.slice().reverse().slice(0,open?999:14);
+$('rows').innerHTML='<div class="ax"><b></b><div>'+[9,12,15,18,21,24,27].map((x,i)=>`<span class="${i%2?'m':''}" style="left:${(x-TOP)/SPAN*100}%">${x%12||12} ${x%24<12?'AM':'PM'}</span>`).join('')+'</div></div>'+rows.map(t=>{const N=typeof DAYS==='object'&&DAYS[key(t.i)],s=t.a+t.b+t.c+t.u,d=day(t.i);
+return`<div class="day"><div class="r"><time>${lab(d,{weekday:'short'})} <br>${lab(d,{month:'short',day:'numeric'})}</time><div class="tr">${t.L.map(c=>{const a=Math.max(0,((c.s-d/1000)/3600-TOP)/SPAN*100),z=Math.min(100,((c.e-d/1000)/3600-TOP)/SPAN*100);return`<i class="${c.live?'live':c.me?'in':c.me===0?'out':'unk'}" style="left:${a}%;width:${Math.max(0,z-a)}%"></i>`}).join('')}</div><b>${s?hrs(s):'<span class="dim">0</span>'}</b></div><div class="say">${N?`<h3>${E(N[0])}</h3><p>${E(N[1])}</p>`:''}${t.L.map(c=>`<small>${clock(c.s)}, ${c.live?'still going':say(c.e-c.s)}${c.by?', '+E(c.by)+' started it':''}${c.live||c.me!==0?'':", crabE wasn't in it"}</small>`).join('')}</div></div>`}).join('');
+$('more').hidden=open;$('kl').hidden=!C.some(c=>c.live);$('ku').hidden=!C.some(c=>!c.live&&c.me===null);
+};
+const set=v=>{wide=v;$('s14').setAttribute('aria-pressed',!v);$('sall').setAttribute('aria-pressed',v);fill()};$('s14').onclick=()=>set(false);$('sall').onclick=()=>set(true);$('more').onclick=()=>{open=true;fill()};
+
+fill();
+const URLD='https://raw.githubusercontent.com/idontreallyknow-20/idontreallyknow-20.github.io/boardroom-data/boardroom.json';
+const get=async()=>{try{const r=await fetch(URLD+'?t='+Math.floor(Date.now()/6e4),{cache:'no-store'});if(r.ok){const d=await r.json();if(d.at>=S.at&&Array.isArray(d.calls)&&d.calls.length&&d.calls.every(c=>Number.isFinite(c[0])))S=d}}catch(e){}fill()};get();setInterval(get,6e4);
+}</script></body></html>
